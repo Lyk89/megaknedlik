@@ -5,7 +5,7 @@
 ## Jak hrát
 
 - **Sám:** vyber hrdinu, napiš jméno a dej *Hrát sám*.
-- **Online s kamarády (max. 4):** jeden hráč dá *Založit online hru* a pošle ostatním pětimístný kód. Ostatní si vyberou hrdinu, zadají kód a dají *Připojit se*. Hostitel spustí hru tlačítkem *Start*. Online hra se nepauzuje. Když kamarád padne, stůj u něj 3 sekundy a oživíš ho.
+- **Online s kamarády (max. 4):** jeden hráč dá *Založit online hru* a pošle ostatním pětimístný kód. Ostatní si vyberou hrdinu, zadají kód a dají *Připojit se*. Hostitel spustí hru tlačítkem *Start*. Když si kdokoli vybírá vylepšení, hra se všem zastaví (nejdéle 20 s, pak se vybere první karta). Když kamarád padne, stůj u něj 3 sekundy a oživíš ho.
 - Po hře si můžeš uložit skóre do **žebříčku** (jméno, čas, body a postava).
 
 Online hra běží přes WebRTC (knihovna PeerJS) přímo mezi prohlížeči a funguje na GitHub Pages. V náhledu v Claude chatu nefunguje, protože ten blokuje síťová spojení.

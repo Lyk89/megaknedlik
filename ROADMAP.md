@@ -17,6 +17,7 @@
 - [x] Bankovky, truhly za peníze, 14 předmětů s efekty, nabíjecí svatyně, sloty 3+3
 - [x] Dvojskok, momentum, kopce, rampy, střechy, rozbitelné popelnice a květináče
 - [x] Výzvy na mapách, statistiky, bestiář a sbírka
+- [x] **v0.4.1**: vyvážení pozdní hry (stropy rychlosti, poškození a velikosti útoků, silnější nepřátelé), v online hře se při výběru vylepšení hra všem zastaví
 - [x] GitHub Pages: https://lyk89.github.io/megaknedlik/
 
 ## Další kroky
