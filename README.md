@@ -24,6 +24,9 @@ Otevři `index.html` v prohlížeči. Hra je celá v jednom souboru a 3D knihovn
 - **Pan Vrchní**: rozlité pivo, které zpomaluje
 - **Děda Libšo**: staré auto a jedovatý výfuk
 - **Paní Úřednice**: razítko ZAMÍTNUTO, nepřátelé kolem ní zpomalují
+- **Fílda s dobrým účesem**: létající klávesnice, každých 12 s RAGE QUIT
+- **Míša Kulička**: hodně životů, dupák a rázová vlna po skoku
+- **Kungfu Adam**: bleskové kungfu kopy, nejrychlejší útoky
 
 ## Bossové
 
