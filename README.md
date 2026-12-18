@@ -47,7 +47,38 @@ Na začátku jsou odemčení 4 hrdinové, ostatní se odemykají výzvami nebo z
 | Prodavačka z večerky | drobné jako brokovnice | vyhraj Tržnici |
 | Rybář Pepa | udice, přitahuje nepřátele, „Záběr!“ | vyhraj Koupaliště |
 | Instalatér Mirek | hasák jako bumerang, při skluzu teče voda | odehraj 25 her |
-| Paní s ježečky | dva ježečci, koušou a střílejí bodliny | vyhraj Školní hřiště |
+| Paní s jezevčíkama | jezevčíci Flek a Buřtík koušou a metají kosti | vyhraj Školní hřiště |
+
+### Classy hrdinů
+
+Každá karta hrdiny má ikonu hlavní role. Role pomáhá s výběrem a sestavením co-op družstva, ale sama o sobě nemění statistiky.
+
+- 🛡️ **Tank:** Sekuriťák, Babička, Míša
+- ⚔️ **DPS:** Pan Vrchní, Fílda, Kungfu Adam, Řidič autobusu, Paní s jezevčíkama
+- 💚 **Support:** Paní z jídelny, Hasič, Trenér
+- 🌀 **Kontrola:** Děda Libšo, Úřednice, Uklízečka, Třídní učitel, Rybář, Instalatér
+- 💰 **Ekonomika:** Ředitel, Paní z pošty, Prodavačka
+
+### Verze 0.8 – balanc a opravy
+
+- Děda Libšo: menší kolizní rádius (1,0 → 0,65) a o 25 % větší kouř z jeho výfuku.
+- Kungfu Adam: dosah kopů na úrovni 1 / 6 z 2,8 / 3,8 na 3,7 / 5,2.
+- Míša: +3 brnění místo +1, postih rychlosti jen 3 % místo 8 %.
+- Pan Vrchní: +15 % max. životů.
+- Rybář: hromadné přitažení omračuje na 1,3 s; hasák instalatéra letí až k vybranému cíli.
+- Paní s ježečky se mění na Paní s jezevčíkama, původní odemčení, XP a skiny zůstávají kompatibilní. Kosti nahrazují bodliny. Oddělený cooldown orbitálních zbraní.
+- Opraven čas prvního speciálu nových hrdinů, léčení soupeřů v PvP, kritické zásahy v PvP a zaokrouhlování bankovek.
+
+### Ladicí simulátor
+
+V konzoli prohlížeče v hlavním menu (sólo) je dostupný izolovaný test bez ukládání postupu a odměn:
+
+```js
+__game.simRun('adam', 'sidliste', 1, 300, 'balanced', {seed: 42})
+await __game.simBatch({heroes:['adam','libso','misa','vrchni'], runs:3, seed:42})
+```
+
+Strategie: `defensive`, `aggressive`, `balanced`. Pro měření útoku lze zvolit `immortal: true`. Stejné seedy slouží pro opakované porovnání verzí; výsledky zahrnují čas, zabití, úroveň, výhru, poškození bossům a utrpěné poškození. Dlouhé dávky mohou zatížit prohlížeč, nejprve zkus krátké testy. Jde o orientační burndown simulaci, ne náhradu lidských playtestů.
 
 ### Strom dovedností
 Každý hrdina sbírá za hry XP hrdiny (za zabití, čas a výhru) a postupuje až na úroveň 10. Za každou úroveň dostane bod do dovedností: Síla, Výdrž, Tempo, Štěstí a Mistr zbraně (startovní zbraň začíná o úroveň výš). Strom otevřeš tlačítkem 🌳 na kartě hrdiny a body jdou kdykoliv vrátit.
