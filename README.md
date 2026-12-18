@@ -57,16 +57,36 @@ Každá další mapa má silnější nepřátele a násobí body (×1,5 a ×2).
 
 Holub, revizor, turista, exekutor, kuna (rychlá), pes bez vodítka (skáče), dělník s vrtačkou (střílí zvukové vlny), puberťák s petardami (červený kruh = utíkej nebo skoč), paní s nákupním vozíkem (zepředu krytá), popelářské auto (projede mapou). Každý nepřítel může být **elitní** (zlatý, silnější, vždy upustí loot).
 
+## Obtížnost
+
+- **Stupně 1–3** na každé mapě. Vyšší stupeň má silnější a rychlejší nepřátele, ale násobí body (×1,6 / ×2,5) i zlaté knedlíky. Stupeň se odemkne vítězstvím na předchozím.
+- **😈 Svatyně chamtivosti:** dá 25 💵 a loot, ale natrvalo zvýší obtížnost kola o 10 %. **📕 Prokletá kniha** (předmět) dává víc zkušeností a bankovek za +12 % obtížnosti.
+- **☠ Smrtka:** po porážce finálního bosse je výhra jistá a můžeš hrát dál (nekonečný režim, body dál přibývají). Za 30 s ale přijde nezničitelný Exekutor Smrtka a každých 40 s další. Kolo ukončíš v pauze (P) tlačítkem *Ukončit hru*.
+
 ## Roguelike prvky
 
-- **Evoluce zbraní:** zbraň na max. úrovni + správný předmět = legendární evoluce (např. Obušek + Pracovní helma = Teleskopický obušek). Na kartě zbraně je napsáno, s čím se vyvíjí.
-- **Přehodit / zakázat kartu:** 2 přehození a 1 zákaz za hru (víc v obchodě). Klávesa R přehodí nabídku.
-- **Objekty na mapě:** 🎰 Automat štěstí, 🪑 Prokletá lavička (60 s víc nepřátel, pak legendární odměna), 🏪 Kiosek (karty jako z truhly). Stačí u nich chvíli stát.
-- **Náhodné události:** výpadek proudu, liják, holubi z nebe, dvojité koruny.
+- **💵 Bankovky** padají z nepřátel, elit, bossů a popelnic. Platí se jimi **🧰 truhly** na mapě (každá další je dražší), automat a kiosek.
+- **Předměty z truhel** (14 kusů podle vzácnosti), např. Kreditka, Energy drink, Kaktus z okna, Teflonová pánev, Kanystr, Svatý obrázek, Zlatý knedlík.
+- **🔆 Nabíjecí svatyně:** stůj v kruhu 6 s a vyber si 1 ze 3 vylepšení statů.
+- **Omezené sloty:** 3 zbraně a 3 předměty z level-upu; další sloty se kupují v obchodě.
+- **Evoluce zbraní:** zbraň na max. úrovni + správný předmět = legendární evoluce. Na kartě zbraně je napsáno, s čím se vyvíjí.
+- **Přehodit / zakázat kartu** (klávesa R, tlačítko 🚫).
+- **Objekty a události:** 🎰 automat, 🪑 prokletá lavička, 🏪 kiosek; výpadek proudu, liják, holubi z nebe, dvojité koruny.
+
+## Pohyb a mapa
+
+- **Dvojskok** (mezerník 2×), **skluz** (Shift) nabere rychlost a skokem ze skluzu si ji udržíš (bunny hop).
+- Dá se vylézt na **auta, garáže (po rampě), vagony, sklady s rampou a posedy**. Malí nepřátelé (kuny, psi) na střechu nedosáhnou, holubi a lidi ano.
+- **Kopce** na Chatové osadě.
+- **Popelnice a květináče** se rozbijí útokem nebo dotykem a padají z nich koruny, bankovky, jídlo i loot.
+
+## Výzvy a sbírka
+
+Každá mapa má 3 výzvy (např. vydrž 90 s bez zásahu, otevři 4 truhly, poraz bosse rychle) s odměnou ve zlatých knedlících. V menu **📊 Statistiky** najdeš celkové statistiky, výzvy, bestiář, nalezené evoluce, předměty a výhry hrdinů.
 
 ## Mezi hrami: obchod
 
-Za každou hru dostaneš 🥟 zlaté knedlíky (podle bodů, bossů a výhry). V obchodě za ně koupíš trvalá vylepšení: síla, zdraví, tempo, rychlé nohy, brnění, štěstí, magnet, přehození, zákaz, druhá šance a spořitelna. Postup se ukládá v prohlížeči.
+Za každou hru dostaneš 🥟 zlaté knedlíky (podle bodů, bossů a výhry). V obchodě za ně koupíš trvalá vylepšení: síla, zdraví, tempo, rychlé nohy, brnění, štěstí, magnet, přehození, zákaz, druhá šance spořitelna, slot na zbraň a slot na předmět. Postup se ukládá v prohlížeči.
 
 ## Hraní online přes GitHub Pages
 

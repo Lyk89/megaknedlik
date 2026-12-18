@@ -13,6 +13,10 @@
 - [x] Evoluce zbraní, přehození a zákaz karet, objekty na mapě, náhodné události
 - [x] Zlaté knedlíky, obchod s trvalými vylepšeními, odemykání hrdinů a map
 - [x] Stejné rozložení mapy pro všechny hráče v online hře
+- [x] **v0.4**: stupně obtížnosti 1–3, svatyně chamtivosti, prokletá kniha, Smrtka a nekonečný režim
+- [x] Bankovky, truhly za peníze, 14 předmětů s efekty, nabíjecí svatyně, sloty 3+3
+- [x] Dvojskok, momentum, kopce, rampy, střechy, rozbitelné popelnice a květináče
+- [x] Výzvy na mapách, statistiky, bestiář a sbírka
 - [x] GitHub Pages: https://lyk89.github.io/megaknedlik/
 
 ## Další kroky
