@@ -1,0 +1,32 @@
+# Roadmapa – Megaknedlík
+
+## Hotovo
+
+- [x] 3D hra v prohlížeči, sídliště s paneláky, hospodou a večerkou
+- [x] 9 hrdinů: Sekuriťák, Ředitel ze školy, Babička Margita, Pan Vrchní, Děda Libšo, Paní Úřednice, Fílda s dobrým účesem, Míša Kulička, Kungfu Adam
+- [x] 11 zbraní, 10 vylepšení, 4 druhy nepřátel, 3 bossové
+- [x] **Online co-op přes peer-to-peer (WebRTC/PeerJS)**: místnost s kódem, max. 4 hráči, hostitel počítá svět, oživování spoluhráčů
+- [x] **Žebříček**: jméno, čas, body, postava (místně, online po zapojení Supabase)
+- [x] GitHub Pages: https://lyk89.github.io/megaknedlik/
+
+## Další kroky
+
+### Varianta 3: vlastní server na Orange Pi
+- [ ] Node.js server s WebSockety (svět počítá server, ne prohlížeč hostitele)
+- [ ] Hra pokračuje, i když hostitel odejde
+- [ ] Žebříček uložený na serveru (SQLite) s kontrolou skóre proti podvádění
+- [ ] Přesměrování portu na routeru, HTTPS (Let's Encrypt), běh jako služba (systemd)
+- [ ] Seznam veřejných místností
+
+### Hratelnost
+- [ ] Vyvážení zbraní a nepřátel podle zkušeností z hraní
+- [ ] Odemykání hrdinů za výzvy
+- [ ] Další mapy: chatová osada, okresní nádraží, tržnice
+- [ ] Ovládání na mobilu (virtuální joystick)
+- [ ] Hudba a lepší zvuky
+- [ ] Synergie zbraní (evoluce jako ve Vampire Survivors)
+
+### Online co-op (peer-to-peer)
+- [ ] Připojení do běžící hry
+- [ ] Předání role hostitele, když hostitel odejde
+- [ ] Chat / rychlé hlášky v místnosti

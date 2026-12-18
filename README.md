@@ -4,6 +4,12 @@
 
 ## Jak hrát
 
+- **Sám:** vyber hrdinu, napiš jméno a dej *Hrát sám*.
+- **Online s kamarády (max. 4):** jeden hráč dá *Založit online hru* a pošle ostatním pětimístný kód. Ostatní si vyberou hrdinu, zadají kód a dají *Připojit se*. Hostitel spustí hru tlačítkem *Start*. Online hra se nepauzuje. Když kamarád padne, stůj u něj 3 sekundy a oživíš ho.
+- Po hře si můžeš uložit skóre do **žebříčku** (jméno, čas, body a postava).
+
+Online hra běží přes WebRTC (knihovna PeerJS) přímo mezi prohlížeči a funguje na GitHub Pages. V náhledu v Claude chatu nefunguje, protože ten blokuje síťová spojení.
+
 Otevři `index.html` v prohlížeči. Hra je celá v jednom souboru a 3D knihovnu three.js si stáhne z internetu.
 
 | Klávesa | Akce |
@@ -43,3 +49,36 @@ V repozitáři otevři **Settings → Pages**. Jako Source nastav *Deploy from a
 ```
 scp index.html uzivatel@ip-serveru:/var/www/html/
 ```
+
+## Body
+
+zabití × 10 + přežité sekundy × 5 + poražený boss × 2 000 + výhra 5 000
+
+## Online žebříček (Supabase)
+
+Dokud není žebříček zapojený, skóre se ukládá jen v prohlížeči hráče. Zapojení:
+
+1. Založ si zdarma účet na [supabase.com](https://supabase.com) a vytvoř nový projekt.
+2. V projektu otevři **SQL Editor** a spusť:
+
+```sql
+create table public.scores (
+  id bigint generated always as identity primary key,
+  name text not null check (char_length(name) between 1 and 16),
+  hero text not null check (char_length(hero) <= 40),
+  time_s int not null check (time_s between 0 and 3600),
+  score int not null check (score between 0 and 10000000),
+  kills int not null default 0,
+  level int not null default 1,
+  mode text not null default 'solo' check (mode in ('solo','coop')),
+  created_at timestamptz not null default now()
+);
+alter table public.scores enable row level security;
+create policy "kdokoli muze cist" on public.scores for select to anon using (true);
+create policy "kdokoli muze pridat" on public.scores for insert to anon with check (true);
+```
+
+3. V **Project Settings → API** zkopíruj *Project URL* a veřejný klíč *anon public*.
+4. V `index.html` je vlož do řádku `const SCORE_API={url:'',key:''};`.
+
+Klíč `anon` je veřejný, smí být v kódu hry. Kdo umí trochu programovat, ale může poslat i vymyšlené skóre. Pořádnou ochranu přinese vlastní server (viz ROADMAP.md).
