@@ -4,8 +4,8 @@
 
 ## Jak hrát
 
-- **Sám:** vyber hrdinu, napiš jméno a dej *Hrát sám*.
-- **Online s kamarády (max. 4):** jeden hráč dá *Založit online hru* a pošle ostatním pětimístný kód. Ostatní si vyberou hrdinu, zadají kód a dají *Připojit se*. Hostitel spustí hru tlačítkem *Start*. Když si kdokoli vybírá vylepšení, hra se všem zastaví (nejdéle 20 s, pak se vybere první karta). Když kamarád padne, stůj u něj 3 sekundy a oživíš ho.
+- **Sám:** vyber mapu, stupeň a hrdinu, napiš jméno a dej *Hrát sám*.
+- **Online s kamarády (max. 4):** jeden hráč dá *Založit online hru* a pošle ostatním pětimístný kód. Ostatní si vyberou hrdinu, zadají kód a dají *Připojit se* (jde to i do už rozehrané hry, nový hráč dostane část úrovní automaticky). Hostitel spustí hru tlačítkem *Start*. Když si kdokoli vybírá vylepšení, hra se všem zastaví (nejdéle 20 s, pak se vybere první karta). Když kamarád padne, stůj u něj 3 sekundy a oživíš ho.
 - Po hře si můžeš uložit skóre do **žebříčku** (jméno, čas, body a postava).
 
 Online hra běží přes WebRTC (knihovna PeerJS) přímo mezi prohlížeči a funguje na GitHub Pages. V náhledu v Claude chatu nefunguje, protože ten blokuje síťová spojení.
@@ -50,6 +50,11 @@ Na začátku jsou odemčení 4 hrdinové, ostatní se odemykají výzvami nebo z
 | 🏢 Sídliště | Obří holub, Hlavní exekutor, Pan Domácí | od začátku |
 | 🏕️ Chatová osada | Obří kuna, Hlavní exekutor, Předseda osady | vyhraj Sídliště |
 | 🚉 Okresní nádraží | Obří kuna, Předseda osady, Výpravčí | vyhraj Chatovou osadu |
+| 🧺 Tržnice | Obří holub, Hlavní exekutor, Tržní inspektor | vyhraj Sídliště |
+| 🏫 Školní hřiště | Obří kuna, Předseda osady, Tělocvikář | vyhraj Chatovou osadu |
+| 🏊 Koupaliště | Obří kuna, Tržní inspektor, Hlavní plavčík | vyhraj Okresní nádraží |
+
+Bossové mají útoky, kterým se dá vyhnout (červené kruhy), přivolávají posily a pod polovinou životů se naštvou (2. fáze).
 
 Každá další mapa má silnější nepřátele a násobí body (×1,5 a ×2).
 
@@ -79,6 +84,12 @@ Holub, revizor, turista, exekutor, kuna (rychlá), pes bez vodítka (skáče), d
 - Dá se vylézt na **auta, garáže (po rampě), vagony, sklady s rampou a posedy**. Malí nepřátelé (kuny, psi) na střechu nedosáhnou, holubi a lidi ano.
 - **Kopce** na Chatové osadě.
 - **Popelnice a květináče** se rozbijí útokem nebo dotykem a padají z nich koruny, bankovky, jídlo i loot.
+
+## Skíny, nastavení, hudba
+
+- **Skíny hrdinů:** 🥇 Zlatý (vyhraj za daného hrdinu), 🌙 Noční a 🕹️ Retro (120 🥟). Skíny vidí i ostatní v online hře.
+- **⚙️ Nastavení:** hlasitost hudby a zvuků, kvalita grafiky, citlivost kamery, částice, čísla poškození, minimapa, hlášky nahlas.
+- Procedurální hudba pro každou mapu a bosse, částice, minimapa a **❓ návod** pro nové hráče.
 
 ## Výzvy a sbírka
 
@@ -110,6 +121,41 @@ Každá karta při level-upu i každá loot bedna má vzácnost:
 | Legendární | 3 % | ×3,5 | tři staty a plné životy, zbraň skočí o 3 úrovně |
 
 Loot bedny padají z nepřátel (holub 0,6 %, revizor 1 %, turista 2 %, exekutor 15 %) a každý boss upustí 3 bedny, nejméně vzácné. Stat **štěstí** (Stírací los, loot) zvyšuje šanci na lepší vzácnost. Truhla od bosse dává karty nejméně vzácné.
+
+## Online uložení postupu (Supabase)
+
+Postup se ukládá pod tajným kódem `MK-XXXX-XXXX-XXXX` (tlačítko **☁️ Uložení** v menu). Jednorázově spusť v Supabase **SQL Editoru**:
+
+```sql
+create table if not exists public.profiles (
+  code text primary key check (code ~ '^MK-[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}$'),
+  data jsonb not null,
+  updated_at timestamptz not null default now()
+);
+alter table public.profiles enable row level security;
+revoke all on public.profiles from anon, authenticated;
+
+create or replace function public.save_profile(p_code text, p_data jsonb) returns void
+language plpgsql security definer set search_path = public as $$
+begin
+  if p_code !~ '^MK-[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}$' then raise exception 'bad code'; end if;
+  if octet_length(p_data::text) > 200000 then raise exception 'too big'; end if;
+  insert into profiles(code, data, updated_at) values (p_code, p_data, now())
+  on conflict (code) do update set data = excluded.data, updated_at = now();
+end $$;
+
+create or replace function public.load_profile(p_code text) returns jsonb
+language sql security definer set search_path = public as $$
+  select data from profiles where code = p_code
+$$;
+
+revoke all on function public.save_profile(text, jsonb) from public;
+revoke all on function public.load_profile(text) from public;
+grant execute on function public.save_profile(text, jsonb) to anon;
+grant execute on function public.load_profile(text) to anon;
+```
+
+Tabulku nejde číst napřímo. Ke každému uložení se dostane jen ten, kdo zná jeho kód.
 
 ## Body
 

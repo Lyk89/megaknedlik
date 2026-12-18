@@ -18,6 +18,10 @@
 - [x] Dvojskok, momentum, kopce, rampy, střechy, rozbitelné popelnice a květináče
 - [x] Výzvy na mapách, statistiky, bestiář a sbírka
 - [x] **v0.4.1**: vyvážení pozdní hry (stropy rychlosti, poškození a velikosti útoků, silnější nepřátelé), v online hře se při výběru vylepšení hra všem zastaví
+- [x] **v0.5**: 3 nové mapy (Tržnice, Školní hřiště, Koupaliště), 4 noví nepřátelé, 3 noví bossové; bossové s útoky, posilami a 2. fází
+- [x] Nové zbraně (Sekáček, Plivající lama, Dechovka) s evolucemi, 4 nové předměty
+- [x] Skíny hrdinů, hudba, částice, minimapa, nastavení, návod
+- [x] Online uložení postupu pod kódem, připojení do rozehrané online hry
 - [x] GitHub Pages: https://lyk89.github.io/megaknedlik/
 
 ## Další kroky
@@ -31,13 +35,10 @@
 
 ### Hratelnost
 - [ ] Vyvážení zbraní a nepřátel podle zkušeností z hraní
-- [ ] Další mapy: tržnice, školní tělocvična
-- [ ] Uložení postupu na serveru (teď jen v prohlížeči)
 - [ ] Ovládání na mobilu (virtuální joystick)
-- [ ] Hudba a lepší zvuky
+- [ ] Ozvučené hlášky hrdinů (nahrané hlasy)
 - [ ] Synergie zbraní (evoluce jako ve Vampire Survivors)
 
 ### Online co-op (peer-to-peer)
-- [ ] Připojení do běžící hry
 - [ ] Předání role hostitele, když hostitel odejde
 - [ ] Chat / rychlé hlášky v místnosti
