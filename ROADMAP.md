@@ -8,6 +8,11 @@
 - [x] **Online co-op přes peer-to-peer (WebRTC/PeerJS)**: místnost s kódem, max. 4 hráči, hostitel počítá svět, oživování spoluhráčů
 - [x] **Online žebříček** (Supabase): jméno, čas, body, postava
 - [x] **Vzácnost vylepšení** (běžné, vzácné, epické, legendární) a loot bedny se staty
+- [x] **v0.3**: 3 mapy (Sídliště, Chatová osada, Okresní nádraží), 6 nových nepřátel + elity, 3 noví bossové
+- [x] 5 nových hrdinů: Paní z jídelny, Hasič dobrovolník, Trenér z florbalu, Uklízečka ze školy, Třídní učitel
+- [x] Evoluce zbraní, přehození a zákaz karet, objekty na mapě, náhodné události
+- [x] Zlaté knedlíky, obchod s trvalými vylepšeními, odemykání hrdinů a map
+- [x] Stejné rozložení mapy pro všechny hráče v online hře
 - [x] GitHub Pages: https://lyk89.github.io/megaknedlik/
 
 ## Další kroky
@@ -21,8 +26,8 @@
 
 ### Hratelnost
 - [ ] Vyvážení zbraní a nepřátel podle zkušeností z hraní
-- [ ] Odemykání hrdinů za výzvy
-- [ ] Další mapy: chatová osada, okresní nádraží, tržnice
+- [ ] Další mapy: tržnice, školní tělocvična
+- [ ] Uložení postupu na serveru (teď jen v prohlížeči)
 - [ ] Ovládání na mobilu (virtuální joystick)
 - [ ] Hudba a lepší zvuky
 - [ ] Synergie zbraní (evoluce jako ve Vampire Survivors)

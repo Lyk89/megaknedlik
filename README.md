@@ -24,21 +24,49 @@ Otevři `index.html` v prohlížeči. Hra je celá v jednom souboru a 3D knihovn
 
 ## Hrdinové
 
-- **Sekuriťák**: obušek, +3 brnění, každých 6 s „SEM NESMÍTE!“
-- **Ředitel ze školy**: samonaváděcí poznámky do žákovské
-- **Babička Margita**: vybuchující knedlíky, víc životů
-- **Pan Vrchní**: rozlité pivo, které zpomaluje
-- **Děda Libšo**: staré auto a jedovatý výfuk
-- **Paní Úřednice**: razítko ZAMÍTNUTO, nepřátelé kolem ní zpomalují
-- **Fílda s dobrým účesem**: létající klávesnice, každých 12 s RAGE QUIT
-- **Míša Kulička**: hodně životů, dupák a rázová vlna po skoku
-- **Kungfu Adam**: bleskové kungfu kopy, nejrychlejší útoky
+Na začátku jsou odemčení 4 hrdinové, ostatní se odemykají výzvami nebo za 250 🥟 zlatých knedlíků.
 
-## Bossové
+| Hrdina | Zbraň | Odemčení |
+|---|---|---|
+| Sekuriťák | obušek, „SEM NESMÍTE!“ | od začátku |
+| Ředitel ze školy | poznámky do žákovské | od začátku |
+| Babička Margita | knedlíky | od začátku |
+| Uklízečka ze školy | smeták a mop, smrdí | od začátku |
+| Pan Vrchní | pivo | dosáhni úrovně 15 |
+| Děda Libšo | výfuk starého auta | přežij 5 minut |
+| Paní Úřednice | razítko ZAMÍTNUTO | zabij celkem 1 500 nepřátel |
+| Fílda s dobrým účesem | létající klávesnice, RAGE QUIT | získej legendární vylepšení |
+| Míša Kulička | dupák, rázová vlna po skoku | poraz bosse |
+| Kungfu Adam | kungfu kopy | zabij 600 nepřátel v jedné hře |
+| Paní z jídelny | polévka (léčí spoluhráče) | vyhraj libovolnou mapu |
+| Hasič dobrovolník | hasičská hadice | odehraj 5 her |
+| Trenér z florbalu | odrážející se míčky, píšťalka | vyhraj Chatovou osadu |
+| Třídní učitel | zabavený mobil (bumerang), „Nejapuj mi tady!“ | zabij celkem 4 000 nepřátel |
 
-- 2:00 Obří holub
-- 5:00 Hlavní exekutor
-- 8:00 Pan Domácí (finále)
+## Mapy
+
+| Mapa | Bossové (2:00 / 5:00 / 8:00) | Odemčení |
+|---|---|---|
+| 🏢 Sídliště | Obří holub, Hlavní exekutor, Pan Domácí | od začátku |
+| 🏕️ Chatová osada | Obří kuna, Hlavní exekutor, Předseda osady | vyhraj Sídliště |
+| 🚉 Okresní nádraží | Obří kuna, Předseda osady, Výpravčí | vyhraj Chatovou osadu |
+
+Každá další mapa má silnější nepřátele a násobí body (×1,5 a ×2).
+
+## Nepřátelé
+
+Holub, revizor, turista, exekutor, kuna (rychlá), pes bez vodítka (skáče), dělník s vrtačkou (střílí zvukové vlny), puberťák s petardami (červený kruh = utíkej nebo skoč), paní s nákupním vozíkem (zepředu krytá), popelářské auto (projede mapou). Každý nepřítel může být **elitní** (zlatý, silnější, vždy upustí loot).
+
+## Roguelike prvky
+
+- **Evoluce zbraní:** zbraň na max. úrovni + správný předmět = legendární evoluce (např. Obušek + Pracovní helma = Teleskopický obušek). Na kartě zbraně je napsáno, s čím se vyvíjí.
+- **Přehodit / zakázat kartu:** 2 přehození a 1 zákaz za hru (víc v obchodě). Klávesa R přehodí nabídku.
+- **Objekty na mapě:** 🎰 Automat štěstí, 🪑 Prokletá lavička (60 s víc nepřátel, pak legendární odměna), 🏪 Kiosek (karty jako z truhly). Stačí u nich chvíli stát.
+- **Náhodné události:** výpadek proudu, liják, holubi z nebe, dvojité koruny.
+
+## Mezi hrami: obchod
+
+Za každou hru dostaneš 🥟 zlaté knedlíky (podle bodů, bossů a výhry). V obchodě za ně koupíš trvalá vylepšení: síla, zdraví, tempo, rychlé nohy, brnění, štěstí, magnet, přehození, zákaz, druhá šance a spořitelna. Postup se ukládá v prohlížeči.
 
 ## Hraní online přes GitHub Pages
 
