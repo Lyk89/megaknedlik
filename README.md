@@ -42,6 +42,15 @@ Na začátku jsou odemčení 4 hrdinové, ostatní se odemykají výzvami nebo z
 | Hasič dobrovolník | hasičská hadice | odehraj 5 her |
 | Trenér z florbalu | odrážející se míčky, píšťalka | vyhraj Chatovou osadu |
 | Třídní učitel | zabavený mobil (bumerang), „Nejapuj mi tady!“ | zabij celkem 4 000 nepřátel |
+| Řidič autobusu | autobus MHD, který projede davem | vyhraj Okresní nádraží |
+| Paní z pošty | balík, ze kterého se rozletí dopisy | otevři celkem 30 truhel |
+| Prodavačka z večerky | drobné jako brokovnice | vyhraj Tržnici |
+
+### Strom dovedností
+Každý hrdina sbírá za hry XP hrdiny (za zabití, čas a výhru) a postupuje až na úroveň 10. Za každou úroveň dostane bod do dovedností: Síla, Výdrž, Tempo, Štěstí a Mistr zbraně (startovní zbraň začíná o úroveň výš). Strom otevřeš tlačítkem 🌳 na kartě hrdiny a body jdou kdykoliv vrátit.
+
+### Mazlíčci
+Pes Alík (větší dosah sbírání, od začátku), Kočka Micka (škrábe nepřátele, 10 her), Křeček Pepík (štěstí a zkušenosti, 20 truhel), Ochočený holub (nosí bankovky, 2 000 holubů). Vybírají se v menu pod mapami.
 
 ## Mapy
 
@@ -57,6 +66,15 @@ Na začátku jsou odemčení 4 hrdinové, ostatní se odemykají výzvami nebo z
 Bossové mají útoky, kterým se dá vyhnout (červené kruhy), přivolávají posily a pod polovinou životů se naštvou (2. fáze).
 
 Každá další mapa má silnější nepřátele a násobí body (×1,5 a ×2).
+
+### Vánoční event: Vánoční trhy 🎄
+Mapa je otevřená v prosinci a lednu (kdo ji vyhraje, má ji napořád). Sníh, stánky se svařákem, vánoční strom, kluziště, čerti, sněhuláci a kapříci. Bossové: Obří sněhulák, Hlavní čert a nakonec Obří kapr. Místo truhel jsou dárky a během Vánoc je zdarma vánoční skin pro všechny hrdiny.
+
+## PvP aréna
+V online lobby může zakladatel přepnout režim na **⚔ PvP aréna**. Zbraně pak zraňují i ostatní hráče (na 30 %), nejde oživovat, zkušenosti dostane jen ten, kdo je sebere, a vyhrává poslední přeživší.
+
+## Ovládání na mobilu
+Na dotykovém zařízení se objeví joystick vlevo, tlačítka skoku a skluzu vpravo a pauza vlevo nahoře. Kamerou otáčíš tažením prstu po obrazovce.
 
 ## Nepřátelé
 

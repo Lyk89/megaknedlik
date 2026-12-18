@@ -22,6 +22,7 @@
 - [x] Nové zbraně (Sekáček, Plivající lama, Dechovka) s evolucemi, 4 nové předměty
 - [x] Skíny hrdinů, hudba, částice, minimapa, nastavení, návod
 - [x] Online uložení postupu pod kódem, připojení do rozehrané online hry
+- [x] **v0.6**: Vánoční event (mapa Vánoční trhy, čerti, sněhuláci, Obří kapr, dárky, vánoční skin), mazlíčci, strom dovedností hrdinů, 3 noví hrdinové (Řidič autobusu, Paní z pošty, Prodavačka z večerky), PvP aréna, ovládání na mobilu, rychlejší vykreslování (instancing, prostorová mřížka)
 - [x] GitHub Pages: https://lyk89.github.io/megaknedlik/
 
 ## Další kroky
@@ -35,7 +36,6 @@
 
 ### Hratelnost
 - [ ] Vyvážení zbraní a nepřátel podle zkušeností z hraní
-- [ ] Ovládání na mobilu (virtuální joystick)
 - [ ] Ozvučené hlášky hrdinů (nahrané hlasy)
 - [ ] Synergie zbraní (evoluce jako ve Vampire Survivors)
 

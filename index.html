@@ -2,7 +2,7 @@
 <html lang="cs">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Megaknedlík – Sídliště Survivors</title>
 <meta name="claude:search" content="Hratelný 3D prototyp akční roguelike hry pro jednoho i více hráčů online se třemi mapami, obchodem s vylepšeními a odemykáním hrdinů, ve stylu Megabonk a Vampire Survivors s českou memovou tematikou. Hráč si vybere jednoho ze šesti bizarních českých hrdinů, běhá po sídlišti mezi paneláky a přežívá vlny holubů, revizorů, turistů a exekutorů. Zbraně útočí automaticky, za koruny se postupuje na další úrovně a vybírají se vylepšení. Low-poly 3D grafika v prohlížeči.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -44,6 +44,10 @@ input{font:600 16px Rubik,sans-serif;min-height:44px;padding:8px 12px;border-rad
 #bar .sel{font-size:14px;opacity:.9}#bar .sel b{color:var(--yel)}
 .hero.sel{outline:4px solid var(--yel);outline-offset:2px}
 .hero{cursor:pointer}
+#pets{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;width:100%;max-width:1240px;margin:-6px 0 16px}
+.petb{background:var(--panel);color:var(--ink);border:3px solid #000;font-size:14px}.petb.sel{background:var(--yel);color:#111}.petb:disabled{opacity:.45}
+.perkb{font-size:13px;min-height:34px;padding:4px 10px;background:#2e7d32;color:#fff;border:2px solid #000}
+.tag.rival{color:#ff6b6b}
 .skins{display:flex;gap:6px;flex-wrap:wrap}.skb{min-height:34px;min-width:40px;padding:4px 8px;background:#11152e;color:#fff;border:2px solid #000;font-size:16px}
 .skb.sel{background:var(--yel)}.skb.lk{opacity:.45}
 #settings label{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.12);text-align:left;font-weight:600}
@@ -63,7 +67,7 @@ kbd{background:#000;border-radius:5px;padding:1px 6px;font:700 13px Rubik}
 <div id="menu">
   <h1>MEGAKNEDLÍK</h1>
   <div class="sub">Survivors po česku: přežij sídliště, chaty, nádraží, tržnici, školu i koupaliště.</div>
-  <div class="note">Verze 0.5 · vyber mapu, stupeň a hrdinu, pak jak chceš hrát</div>
+  <div class="note">Verze 0.6 · vyber mapu, stupeň a hrdinu, pak jak chceš hrát</div>
   <div id="bar">
     <label>Jméno <input id="nameIn" maxlength="16" placeholder="Tvoje jméno" autocomplete="nickname"></label>
     <span class="sel">Hrdina: <b id="selName"></b></span>
@@ -79,6 +83,7 @@ kbd{background:#000;border-radius:5px;padding:1px 6px;font:700 13px Rubik}
   </div>
   <div id="maps"></div>
   <div id="tiers"></div>
+  <div id="pets"></div>
   <div id="heroes"></div>
   <div id="keys"><kbd>WASD</kbd> pohyb · <kbd>Mezerník</kbd> skok (přes nepřátele) · <kbd>Shift</kbd> skluz · tah myší nebo <kbd>Q</kbd><kbd>E</kbd> otáčení kamery · <kbd>P</kbd> pauza · <kbd>M</kbd> zvuk. Útočí se samo. Sbírej koruny, vylepšuj se a přežij 3 bossy. Online hra: jeden hráč založí místnost a ostatní zadají její kód (max. 4 hráči).</div>
 </div>
@@ -117,6 +122,14 @@ kbd{background:#000;border-radius:5px;padding:1px 6px;font:700 13px Rubik}
 #hurt{position:fixed;inset:0;pointer-events:none;box-shadow:inset 0 0 140px 30px rgba(220,0,0,.8);opacity:0;transition:opacity .25s}
 .bubble{position:fixed;pointer-events:none;background:#fff;color:#111;font:700 15px Rubik;padding:6px 10px;border-radius:12px;border:3px solid #000;transform:translate(-50%,-100%);white-space:nowrap;opacity:0;transition:opacity .2s}
 .bubble::after{content:'';position:absolute;left:50%;bottom:-11px;border:8px solid transparent;border-top-color:#000;transform:translateX(-50%)}
+#touchUI{position:fixed;inset:0;pointer-events:none;z-index:5}
+#joy{position:absolute;left:24px;bottom:28px;width:140px;height:140px;border-radius:50%;background:rgba(255,255,255,.12);border:3px solid rgba(255,255,255,.35);pointer-events:auto;touch-action:none}
+#joyKnob{position:absolute;left:50%;top:50%;width:60px;height:60px;margin:-30px 0 0 -30px;border-radius:50%;background:rgba(255,212,0,.85);border:3px solid #000}
+#tJump,#tSlide,#tPause{position:absolute;pointer-events:auto;touch-action:none;border-radius:50%;border:3px solid #000;font-size:28px;padding:0}
+#tJump{right:28px;bottom:40px;width:86px;height:86px;background:rgba(255,212,0,.9)}#tSlide{right:128px;bottom:24px;width:66px;height:66px;background:rgba(255,255,255,.85)}
+#tPause{width:52px;height:52px;background:rgba(255,255,255,.8);font-size:20px}
+body.touch #bottom{left:auto;right:12px;bottom:auto;top:128px;width:min(240px,40vw)}body.touch #minimap{width:110px;height:110px}#tPause{left:12px;top:12px;right:auto!important}body.touch #help{display:none}body.touch #inv{display:none}
+body.touch #game canvas{touch-action:none}
 #minimap{position:fixed;right:12px;top:12px;width:170px;height:170px;border:3px solid #000;border-radius:12px;display:none;pointer-events:none}
 @media(max-width:600px){#minimap{width:110px;height:110px}}
 #tags{position:fixed;inset:0;pointer-events:none;overflow:hidden}
@@ -144,6 +157,7 @@ kbd{background:#000;border-radius:5px;padding:1px 6px;font:700 13px Rubik}
 <div id="hurt"></div>
 <div id="tags"></div>
 <canvas id="minimap" width="170" height="170" aria-label="Minimapa"></canvas>
+<div id="touchUI" class="hidden"><div id="joy"><div id="joyKnob"></div></div><button id="tJump" aria-label="Skok">⤒</button><button id="tSlide" aria-label="Skluz">»</button><button id="tPause" aria-label="Pauza">⏸</button></div>
 <div id="dmg"></div>
 <div id="toast" class="hidden"></div>
 <div id="loot"><b></b><span></span></div>
@@ -205,7 +219,7 @@ tr.me td{background:rgba(255,212,0,.18)}
 <div id="lobby" class="modal hidden"><div class="box" style="max-width:720px"><h2>ONLINE HRA</h2>
   <div style="margin-top:10px;font-weight:700">Kód místnosti</div><div id="lobbyCode">-----</div>
   <div class="row" style="margin-bottom:8px"><button id="copyBtn" class="btn2">Kopírovat kód</button></div>
-  <div id="lobbyMap" style="font-weight:700;margin-bottom:6px"></div><div id="lobbyStatus"></div><div id="lobbyList"></div>
+  <div id="lobbyMap" style="font-weight:700;margin-bottom:6px"></div><div id="modeRow" class="row hidden" style="margin-bottom:10px"><button id="modeCoop" class="tierb">🤝 Co-op</button><button id="modePvp" class="tierb">⚔ PvP aréna</button></div><div id="lobbyStatus"></div><div id="lobbyList"></div>
   <div class="row"><button id="startBtn" class="btn3">▶ Start</button><button id="leaveBtn" class="btn2">Odejít</button></div></div></div>
 <div id="shop" class="modal hidden"><div class="box" style="max-width:900px"><h2>🛒 OBCHOD</h2><p>Trvalá vylepšení platí pro všechny hrdiny a hry. Máš <b id="shopKn">0</b> 🥟 zlatých knedlíků.<br><span style="font-size:13px;opacity:.8">Knedlíky dostaneš za každou hru podle bodů a poražených bossů. Ukládají se v tomto prohlížeči.</span></p>
   <div id="shopList"></div><div class="row" style="margin-top:14px"><button id="shopClose">Zavřít</button></div></div></div>
@@ -229,6 +243,8 @@ tr.me td{background:rgba(255,212,0,.18)}
   <div style="margin-top:16px;font-weight:700">Načíst z jiného počítače</div>
   <div class="row" style="margin-top:6px"><input id="cloudIn" placeholder="MK-XXXX-XXXX-XXXX" maxlength="17" style="width:230px;text-transform:uppercase"><button id="cloudLoad" class="btn2">Načíst</button></div>
   <div id="cloudMsg"></div><div class="row"><button id="cloudClose">Zavřít</button></div></div></div>
+<div id="perkM" class="modal hidden"><div class="box" style="max-width:720px"><h2 id="perkTitle">🌳</h2><p id="perkInfo"></p><div id="perkList" style="display:grid;gap:10px;text-align:left"></div>
+  <div class="row" style="margin-top:14px"><button id="perkReset" class="btn2">Vrátit body</button><button id="perkClose">Hotovo</button></div></div></div>
 <div id="board" class="modal hidden"><div class="box" style="max-width:720px"><h2>🏆 ŽEBŘÍČEK</h2><div id="boardNote"></div>
   <div style="overflow-x:auto"><table><thead><tr><th>#</th><th>Jméno</th><th>Postava</th><th>Čas</th><th>Body</th></tr></thead><tbody id="boardBody"></tbody></table></div>
   <div class="row" style="margin-top:14px"><button id="boardClose">Zavřít</button></div></div></div>
@@ -255,7 +271,7 @@ function ensureAudio(){if(!AC){try{AC=new(window.AudioContext||window.webkitAudi
   if(AC&&AC.state==='suspended')AC.resume().catch(()=>{});}
 /* procedurální hudba: basa, melodie a bicí; jiná nálada pro každou mapu a pro bosse */
 const NOTE=n=>440*Math.pow(2,(n-69)/12);
-const MUSIC={sidliste:{root:57,scale:[0,3,5,7,10],bpm:112},chaty:{root:55,scale:[0,2,4,7,9],bpm:100},nadrazi:{root:52,scale:[0,3,5,6,7,10],bpm:120},
+const MUSIC={vanoce:{root:67,scale:[0,2,4,5,7,9,11],bpm:120},sidliste:{root:57,scale:[0,3,5,7,10],bpm:112},chaty:{root:55,scale:[0,2,4,7,9],bpm:100},nadrazi:{root:52,scale:[0,3,5,6,7,10],bpm:120},
   trznice:{root:60,scale:[0,2,4,7,9],bpm:116},skola:{root:62,scale:[0,2,4,5,7,9,11],bpm:124},koupaliste:{root:64,scale:[0,2,4,7,9],bpm:108},boss:{root:50,scale:[0,1,3,5,7,8],bpm:140}};
 let mus={on:false,next:0,step:0,mode:'sidliste',seed:1};
 function mtone(f,t,dur,type,vol,dest){const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+0.015);g.gain.exponentialRampToValueAtTime(0.0001,t+dur);o.connect(g);g.connect(dest);o.start(t);o.stop(t+dur+0.05);}
@@ -408,6 +424,13 @@ const HERO_MODELS={
   ucitel:{pants:0x2b2b2b,scale:1.15,parts:human({noLegs:true,shirt:0xff8fc0,extra:[
     B([0.22,0.14,0.03],[0,1.55,0.215],0xffffff),B([0.5,0.14,0.48],[0,2.14,0],0x4a3420),B([0.38,0.05,0.02],[0,1.93,0.245],0x222222),
     B([0.26,0.05,0.03],[0,1.75,0.24],0x4a3420),B([0.16,0.3,0.05],[0.58,0.92,0.18],0x111111),B([0.13,0.24,0.02],[0.58,0.92,0.21],0x3fa9f5)]})},
+  ridic:{pants:0x263238,parts:human({noLegs:true,shirt:0x81d4fa,extra:[B([0.52,0.12,0.5],[0,2.15,0],0x1a237e),B([0.5,0.04,0.24],[0,2.1,0.3],0x1a237e),
+    B([0.14,0.09,0.03],[0,2.16,0.26],0xffd400),B([0.42,0.11,0.03],[0,1.9,0.245],0x111111),B([0.09,0.5,0.03],[0,1.25,0.225],0x1a237e),B([0.3,0.08,0.04],[0,1.76,0.24],0x4e342e),
+    B([0.5,0.5,0.06],[0.55,1.0,0.25],0x222222,{t:'c',rx:Math.PI/2})]})},
+  postarka:{pants:0x1e3a8a,parts:human({noLegs:true,shirt:0xfdd835,arms:0x1e3a8a,extra:[B([0.72,0.1,0.44],[0,1.32,0],0x1e3a8a),B([0.54,0.2,0.52],[0,2.14,-0.02],0x8d5524),
+    B([0.54,0.45,0.14],[0,1.9,-0.24],0x8d5524),B([0.5,0.45,0.2],[-0.55,0.9,0],0x6d4c41),B([0.06,0.8,0.06],[-0.3,1.4,0.15],0x4e342e,{rz:0.6}),B([0.3,0.2,0.3],[0.55,0.85,0.15],0xc8a165)]})},
+  prodavacka:{pants:0x37474f,parts:human({noLegs:true,shirt:0xffffff,arms:0xffffff,extra:[B([0.6,0.75,0.03],[0,1.1,0.22],0xd32f2f),B([0.56,0.3,0.54],[0,2.1,-0.02],0xe65100),
+    B([0.36,0.36,0.36],[0,2.3,-0.2],0xe65100,{t:'s'}),B([0.14,0.04,0.02],[0,1.74,0.235],0xc0392b),B([0.3,0.25,0.15],[0.55,0.85,0.1],0x9e9e9e)]})},
   urednice:{pants:0x2d2d2d,parts:human({noLegs:true,shirt:0x8e44ad,extra:[
     B([0.54,0.2,0.52],[0,2.15,-0.02],0x6b3e1f),B([0.54,0.5,0.14],[0,1.9,-0.24],0x6b3e1f),B([0.34,0.34,0.34],[0,2.36,-0.06],0x6b3e1f,{t:'s'}),
     B([0.38,0.05,0.02],[0,1.93,0.245],0xe0332e),B([0.14,0.04,0.02],[0,1.74,0.235],0xc0392b),
@@ -420,10 +443,12 @@ const SKINS={
   gold:{name:'Zlatý',icon:'🥇',how:'Vyhraj za tohoto hrdinu'},
   night:{name:'Noční',icon:'🌙',price:120},
   retro:{name:'Retro',icon:'🕹️',price:120},
+  xmas:{name:'Vánoční',icon:'🎄',how:'Zdarma během Vánoc',event:true},
 };
 const _sc=new THREE.Color(),_gold=new THREE.Color(0xffc93c),_navy=new THREE.Color(0x1a2a6c);
 function skinColor(c,skin){if(!skin||skin==='normal'||SKIN_TONES.has(c))return c;_sc.set(c);
   if(skin==='gold')_sc.lerp(_gold,0.7);else if(skin==='night'){_sc.multiplyScalar(0.45).lerp(_navy,0.35);}
+  else if(skin==='xmas'){const h={};_sc.getHSL(h);_sc.setHSL(h.l>0.6?0:0.99,h.l>0.6?0:0.75,h.l>0.6?0.95:Math.max(0.3,h.l));}
   else if(skin==='retro'){const h={};_sc.getHSL(h);_sc.setHSL((h.h+0.5)%1,Math.min(1,h.s*1.2),h.l);}
   return _sc.getHex();}
 const skinParts=(parts,skin)=>parts.map(q=>Object.assign({},q,{c:skinColor(q.c,skin)}));
@@ -469,6 +494,13 @@ const HEROES=[
   {id:'ucitel',name:'Třídní učitel',role:'Třídní',weapon:'mobil',desc:'Má dva metry a hází zabaveným mobilem, který se vrací. Každých 9 s zařve a nepřátelé utečou.',
    quotes:['Nejapuj mi tady!','Nestůjte tady jak NPCčka!','Mobil dej sem!','To bude do žákovské!','Sedni si!'],mods:p=>{p.maxHp*=1.2;p.hp=p.maxHp;p.area+=0.1;}},
 ];
+HEROES.push(
+  {id:'ridic',name:'Řidič autobusu',role:'MHD',weapon:'autobus',desc:'Za ním jezdí autobus, který převálcuje všechno v cestě. +1 brnění, +10 % životů.',
+   quotes:['Nastupovat!','Přední dveře, prosím!','Jízdenku máte?','Ukončete výstup a nástup!','Konečná, vystupovat!'],mods:p=>{p.armor+=1;p.maxHp*=1.1;p.hp=p.maxHp;}},
+  {id:'postarka',name:'Paní z pošty',role:'Pošta',weapon:'balik',desc:'Balíky vybuchují a rozletí se z nich dopisy. +20 % štěstí, +10 % velikost útoků.',
+   quotes:['Máte tu balík!','Podpis tady a tady.','Přijďte si pro něj na poštu.','Okénko číslo 3!','Doporučeně!'],mods:p=>{p.luck+=0.2;p.area+=0.1;}},
+  {id:'prodavacka',name:'Prodavačka z večerky',role:'Večerka',weapon:'drobne',desc:'Střílí drobné jako brokovnice. +30 % bankovek, +5 % kritické zásahy.',
+   quotes:['Máte drobné?','Ještě něco k tomu?','Tašku chcete?','Kartou, nebo hotově?','Zavíráme!'],mods:p=>{p.goldMult+=0.3;p.crit+=0.05;}});
 const START_HEROES=['kotlar','frantisek','babicka','uklizecka'];
 const UNLOCK={
   vrchni:{t:'Dosáhni úrovně 15',ok:S=>S.st.maxLevel>=15},
@@ -481,8 +513,29 @@ const UNLOCK={
   hasic:{t:'Odehraj 5 her',ok:S=>S.st.games>=5},
   trener:{t:'Vyhraj Chatovou osadu',ok:S=>(S.maps.chaty|0)>=1},
   ucitel:{t:'Zabij celkem 4 000 nepřátel',ok:S=>S.st.kills>=4000},
+  ridic:{t:'Vyhraj Okresní nádraží',ok:S=>(S.maps.nadrazi|0)>=1},
+  postarka:{t:'Otevři celkem 30 truhel',ok:S=>(S.st.chests|0)>=30},
+  prodavacka:{t:'Vyhraj Tržnici',ok:S=>(S.maps.trznice|0)>=1},
 };
 const HERO_PRICE=250;
+const PETS={
+  none:{name:'Bez mazlíčka',icon:'—'},
+  pes:{name:'Pes Alík',icon:'🐕',desc:'+50 % dosah sbírání korun'},
+  kocka:{name:'Kočka Micka',icon:'🐈',desc:'Škrábe nejbližší nepřátele',t:'Odehraj 10 her',ok:S=>S.st.games>=10},
+  krecek:{name:'Křeček Pepík',icon:'🐹',desc:'+30 % štěstí, +10 % zkušeností',t:'Otevři celkem 20 truhel',ok:S=>(S.st.chests|0)>=20},
+  holub:{name:'Ochočený holub',icon:'🕊️',desc:'Každých 8 s přinese bankovku',t:'Zabij celkem 2 000 holubů',ok:S=>(S.kc.holub|0)>=2000},
+};
+const petUnlocked=k=>!PETS[k]||!PETS[k].ok||PETS[k].ok(SAVE);
+/* strom dovedností: hrdina sbírá XP za hry, za úrovně dostává body do perků */
+const PERKS=[
+  {id:'sila',name:'Síla',icon:'💪',max:3,desc:'+4 % poškození',ap:(p,r)=>{p.dmgMult+=0.04*r;}},
+  {id:'vydrz',name:'Výdrž',icon:'❤️',max:3,desc:'+10 max. životů',ap:(p,r)=>{p.maxHp+=10*r;p.hp=p.maxHp;}},
+  {id:'tempo',name:'Tempo',icon:'⚡',max:3,desc:'+3 % rychlost útoků',ap:(p,r)=>{p.cdMult*=1-0.03*r;}},
+  {id:'stesti',name:'Štěstí',icon:'🍀',max:3,desc:'+6 % štěstí',ap:(p,r)=>{p.luck+=0.06*r;}},
+  {id:'mistr',name:'Mistr zbraně',icon:'⭐',max:2,desc:'Startovní zbraň začíná o úroveň výš',ap:(p,r)=>{if(p.weapons[0])p.weapons[0].lv=Math.min(WEAPONS[p.weapons[0].id].max,1+r);}},
+];
+const heroLevel=h=>Math.min(10,Math.floor(Math.sqrt((SAVE.hxp[h]|0)/40)));
+const perkSpent=h=>Object.values(SAVE.perks[h]||{}).reduce((a,b)=>a+(b|0),0);
 const HERO_BY_ID=Object.fromEntries(HEROES.map(h=>[h.id,h]));
 
 /* ---------- NEPŘÁTELÉ ---------- */
@@ -542,6 +595,14 @@ const ENEMY_PARTS={
   smrtka:[B([1.1,1.9,0.9],[0,0.95,0],0x111111),B([0.6,0.6,0.6],[0,2.1,0],0x111111,{t:'s'}),B([0.42,0.46,0.3],[0,2.05,0.2],0xf2f2f2),
     B([0.1,0.12,0.05],[-0.1,2.1,0.36],0x000000),B([0.1,0.12,0.05],[0.1,2.1,0.36],0x000000),B([0.08,2.6,0.08],[0.75,1.4,0.1],0x5a3a1a),
     B([1.2,0.1,0.25],[0.25,2.65,0.1],0xcfd8dc,{rz:-0.3}),B([0.6,0.45,0.15],[-0.65,0.9,0.15],0x3e2723),B([0.5,0.1,0.02],[-0.65,0.95,0.235],0xffd400)],
+  cert:human({shirt:0x212121,pants:0x212121,skin:0xb71c1c,extra:[B([0.1,0.3,0.1],[-0.16,2.2,0],0x111111,{rz:0.4}),B([0.1,0.3,0.1],[0.16,2.2,0],0x111111,{rz:-0.4}),
+    B([0.08,0.08,0.7],[0,0.85,-0.5],0x111111,{rx:0.6}),B([0.12,0.12,0.12],[0,0.6,-0.8],0xd32f2f,{t:'s'}),B([0.2,0.6,0.04],[-0.45,1.0,0.2],0x5d4037),B([0.3,0.3,0.03],[0,1.75,0.24],0x3e2723)]}),
+  snehulak:[B([1.2,1.1,1.2],[0,0.55,0],0xffffff,{t:'s'}),B([0.9,0.85,0.9],[0,1.45,0],0xffffff,{t:'s'}),B([0.65,0.62,0.65],[0,2.15,0],0xffffff,{t:'s'}),
+    B([0.1,0.1,0.4],[0,2.15,0.42],0xff7a1a,{t:'k',rx:Math.PI/2}),B([0.07,0.07,0.03],[-0.12,2.25,0.3],0x111111),B([0.07,0.07,0.03],[0.12,2.25,0.3],0x111111),
+    B([0.5,0.06,0.5],[0,2.45,0],0x111111,{t:'c'}),B([0.34,0.4,0.34],[0,2.68,0],0x111111,{t:'c'}),B([0.95,0.15,0.95],[0,1.85,0],0xd32f2f,{t:'c'})],
+  kaprik:[B([0.5,0.7,1.3],[0,0.45,0],0x8d8d4a,{t:'s'}),B([0.1,0.5,0.4],[0,0.45,-0.8],0x6d6d3a),B([0.07,0.07,0.03],[-0.15,0.6,0.5],0x111111),B([0.07,0.07,0.03],[0.15,0.6,0.5],0x111111),
+    B([0.06,0.3,0.4],[0,0.85,0],0x6d6d3a)],
+  darek:[B([0.8,0.7,0.8],[0,0.35,0],0xd32f2f),B([0.82,0.1,0.2],[0,0.4,0],0xfdd835),B([0.2,0.1,0.82],[0,0.4,0],0xfdd835),B([0.3,0.2,0.3],[0,0.78,0],0xfdd835,{t:'s'})],
   popelnice:[B([0.8,1.1,0.8],[0,0.55,0],0x2e7d32,{t:'c'}),B([0.86,0.12,0.86],[0,1.15,0],0x1b5e20,{t:'c'}),B([0.3,0.08,0.1],[0,1.25,0],0x111111)],
   kvetinac:[B([0.7,0.6,0.7],[0,0.3,0],0xb5651d,{t:'c'}),B([0.6,0.5,0.6],[0,0.75,0],0x3f8a3a,{t:'s'}),B([0.15,0.15,0.15],[0.15,0.95,0.1],0xff4f7a,{t:'s'})],
 };
@@ -562,6 +623,13 @@ const ETYPES={
   kacenka:{hp:14,speed:6.4,dmg:8,r:0.6,xp:2,geo:'kacenka',scale:1,loot:0.01,ai:'lunge',reach:1.3},
   opalovac:{hp:260,speed:1.9,dmg:20,r:1.0,xp:14,geo:'opalovac',scale:1.1,loot:0.08,kb:0.1,reach:1.0},
   smrtka:{hp:1e12,speed:5.5,dmg:99999,r:1.0,xp:0,geo:'smrtka',scale:1.6,kb:0,reaper:true,reach:9},
+  cert:{hp:12,speed:6.2,dmg:9,r:0.5,xp:2,geo:'cert',scale:0.95,loot:0.01,reach:1.9},
+  snehulak:{hp:40,speed:3.2,dmg:11,r:0.7,xp:4,geo:'snehulak',scale:1,loot:0.03,ai:'ranged',shot:'snow',reach:2.2},
+  kaprik:{hp:10,speed:5.4,dmg:8,r:0.5,xp:2,geo:'kaprik',scale:1,loot:0.01,ai:'lunge',reach:1.0},
+  darek:{hp:1,speed:0,dmg:0,r:0.5,xp:0,geo:'darek',scale:1,kb:0,static:true},
+  obriSnehulak:{hp:3200,speed:3.8,dmg:26,r:2.4,xp:60,geo:'snehulak',scale:4,boss:'OBŘÍ SNĚHULÁK',abil:['rain','summon'],minion:'snehulak'},
+  certBoss:{hp:11000,speed:4.6,dmg:36,r:2.0,xp:120,geo:'cert',scale:3,boss:'HLAVNÍ ČERT',abil:['slam','summon','nova'],minion:'cert'},
+  obriKapr:{hp:30000,speed:4.2,dmg:46,r:2.6,xp:220,geo:'kaprik',scale:5,boss:'OBŘÍ KAPR',abil:['wave3','rain','summon','slam'],minion:'kaprik'},
   popelnice:{hp:1,speed:0,dmg:0,r:0.5,xp:0,geo:'popelnice',scale:1,kb:0,static:true},
   kvetinac:{hp:1,speed:0,dmg:0,r:0.45,xp:0,geo:'kvetinac',scale:1,kb:0,static:true},
   obriHolub:{hp:2900,speed:4.4,dmg:25,r:2.2,xp:60,geo:'holub',scale:4.5,boss:'OBŘÍ HOLUB',abil:['rain','summon'],minion:'holub'},
@@ -588,6 +656,9 @@ const WEAPONS={
   polevka:{name:'Polévka',icon:'🥣',max:6,desc:'Horká polévka pálí nepřátele a léčí kamarády, kteří v ní stojí.'},
   hadice:{name:'Hasičská hadice',icon:'🚒',max:6,desc:'Proud vody v řadě odhazuje a zpomaluje nepřátele.'},
   florbal:{name:'Florbalák',icon:'🏑',max:6,desc:'Míček se odráží od nepřítele k nepříteli.'},
+  autobus:{name:'Autobus MHD',icon:'🚌',max:6,desc:'Autobus projede kolem tebe a převálcuje nepřátele.'},
+  balik:{name:'Balík',icon:'📦',max:6,desc:'Balík vybuchne a rozletí se z něj samonaváděcí dopisy.'},
+  drobne:{name:'Drobné',icon:'🪙',max:6,desc:'Vějíř mincí jako z brokovnice.'},
   mop:{name:'Smeták a mop',icon:'🧹',max:6,desc:'Smeták mete všechno kolem, po mopu zůstane mokrá podlaha.'},
   sekacek:{name:'Sekáček na maso',icon:'🔪',max:6,desc:'Sekáčky létají do kruhu kolem tebe a prorazí všechno.'},
   lama:{name:'Plivající lama',icon:'🦙',max:6,desc:'Lama plive na nepřátele, sliny zpomalují.'},
@@ -635,6 +706,7 @@ const TIERS=[{name:'Stupeň 1',hp:1.15,dmg:1,spawn:1,sc:1,kn:1},{name:'Stupeň 2
 const CHALLENGES_EXTRA={
   trznice:[{id:'nohit',t:'Vydrž 100 s v kuse bez zásahu',kn:100,ok:R=>R.nh>=100},{id:'chests',t:'Otevři 6 truhel v jedné hře',kn:120,ok:R=>R.ch>=6},{id:'win',t:'Poraz Tržního inspektora',kn:150,ok:R=>R.w}],
   skola:[{id:'elites',t:'Zabij 20 elitních nepřátel v jedné hře',kn:150,ok:R=>R.el>=20},{id:'speed',t:'Poraz Tělocvikáře do 45 s od příchodu',kn:200,ok:R=>R.fk>0&&R.fk<=45},{id:'t2',t:'Vyhraj na stupni 2 nebo 3',kn:250,ok:R=>R.w&&R.t>=2}],
+  vanoce:[{id:'win',t:'Poraz Obřího kapra',kn:200,ok:R=>R.w},{id:'gifts',t:'Rozbal 6 dárků v jedné hře',kn:150,ok:R=>R.ch>=6},{id:'nohit',t:'Vydrž 120 s v kuse bez zásahu',kn:150,ok:R=>R.nh>=120}],
   koupaliste:[{id:'win',t:'Poraz Hlavního plavčíka',kn:250,ok:R=>R.w},{id:'endless',t:'Přežij 3 minuty proti Smrtce',kn:300,ok:R=>R.en>=180},{id:'t3',t:'Vyhraj na stupni 3',kn:500,ok:R=>R.w&&R.t>=3}],
 };
 const CHALLENGES={
@@ -678,6 +750,7 @@ const EVOS={
   razitko:{need:'magnet',name:'Razítko XXL',icon:'🏛️'},rohliky:{need:'becherovka',name:'Celá pekárna',icon:'🥐'},
   ponozky:{need:'helma',name:'Prádlo z celého paneláku',icon:'☣️'},polevka:{need:'caj',name:'Kotel gulášovky',icon:'🍲'},
   hadice:{need:'porce',name:'Vysokotlaká hadice',icon:'🌊'},florbal:{need:'kopirka',name:'Zlatý florbalák',icon:'🏆'},
+  autobus:{need:'botasky',name:'Kloubový autobus',icon:'🚍'},balik:{need:'magnet',name:'Expresní zásilka',icon:'🚚'},drobne:{need:'los',name:'Výplata',icon:'💰'},
   mop:{need:'becherovka',name:'Průmyslový čistič',icon:'🫧'},sekacek:{need:'rizek',name:'Řeznický mlýnek',icon:'🥩'},lama:{need:'caj',name:'Alpaka s rýmou',icon:'🤧'},dechovka:{need:'porce',name:'Celá vesnická kapela',icon:'🎷'},
   mobil:{need:'los',name:'Mobil s dvěma SIM',icon:'📲'},
 };
@@ -692,7 +765,11 @@ const MAPS=[
    bosses:[{t:120,type:'obriKuna'},{t:300,type:'predseda'},{t:480,type:'vypravci'}],horde:'revizor',
    pool:[[40,{holub:50,revizor:50}],[120,{revizor:40,holub:20,puberta:25,pes:15}],[240,{revizor:28,puberta:18,delnik:16,voziky:14,pes:12,exekutor:12}],[1e9,{revizor:22,puberta:16,delnik:18,voziky:16,pes:12,exekutor:16}]]},
 ];
+const IS_XMAS=(()=>{const m=new Date().getMonth();return m===11||m===0;})();
 MAPS.push(
+  {id:'vanoce',name:'Vánoční trhy',icon:'🎄',desc:'Sníh, stánky s punčem, čerti a Obří kapr. Vánoční event!',sky:0xcfe3f2,fog:[45,140],ground:'#eef3f7',hp:1.5,dmg:1.25,sc:1.6,event:true,
+   bosses:[{t:120,type:'obriSnehulak'},{t:300,type:'certBoss'},{t:480,type:'obriKapr'}],horde:'cert',
+   pool:[[40,{cert:60,kaprik:40}],[120,{cert:40,kaprik:25,snehulak:20,holub:15}],[240,{cert:30,snehulak:22,kaprik:18,turista:15,babka:15}],[1e9,{cert:26,snehulak:22,kaprik:16,babka:18,exekutor:18}]]},
   {id:'trznice',name:'Tržnice',icon:'🧺',desc:'Stánky, holubi a babky s taškami. Střední obtížnost.',sky:0xf3dcae,fog:[55,160],ground:'#b4a58a',hp:1.3,dmg:1.15,sc:1.4,unlock:'sidliste',
    bosses:[{t:120,type:'obriHolub'},{t:300,type:'hlavniExekutor'},{t:480,type:'inspektor'}],horde:'holub',
    pool:[[40,{holub:60,babka:20,turista:20}],[120,{holub:30,babka:25,turista:25,puberta:20}],[240,{babka:25,turista:20,puberta:18,revizor:15,voziky:12,exekutor:10}],[1e9,{babka:24,turista:16,puberta:16,revizor:14,voziky:16,exekutor:14}]]},
@@ -721,14 +798,15 @@ const SHOP={
 const SAVE_KEY='megaknedlik-save';
 function loadSave(){let s={};try{s=JSON.parse(localStorage.getItem(SAVE_KEY)||'{}')||{};}catch(e){}
   const maps={};for(const k in(s.maps||{}))maps[k]=s.maps[k]===true?1:(s.maps[k]|0);
-  return{kn:s.kn|0,skins:s.skins||{},skinSel:s.skinSel||{},tut:!!s.tut,up:s.up||{},unl:Array.isArray(s.unl)?s.unl:[],maps,ch:s.ch||{},kc:s.kc||{},evo:Array.isArray(s.evo)?s.evo:[],it:Array.isArray(s.it)?s.it:[],hw:s.hw||{},
-    st:Object.assign({kills:0,wins:0,games:0,bossKills:0,legend:0,maxLevel:0,bestTime:0,maxKillsRun:0,best:0},s.st||{})};}
+  return{kn:s.kn|0,hxp:s.hxp||{},perks:s.perks||{},petSel:s.petSel||'pes',skins:s.skins||{},skinSel:s.skinSel||{},tut:!!s.tut,up:s.up||{},unl:Array.isArray(s.unl)?s.unl:[],maps,ch:s.ch||{},kc:s.kc||{},evo:Array.isArray(s.evo)?s.evo:[],it:Array.isArray(s.it)?s.it:[],hw:s.hw||{},
+    st:Object.assign({chests:0,kills:0,wins:0,games:0,bossKills:0,legend:0,maxLevel:0,bestTime:0,maxKillsRun:0,best:0},s.st||{})};}
 let SAVE=loadSave();
 function writeSave(){try{localStorage.setItem(SAVE_KEY,JSON.stringify(SAVE));}catch(e){}}
-const skinOwned=(h,k)=>k==='normal'||(k==='gold'?(SAVE.hw[h]|0)>=1:(SAVE.skins[h]||[]).includes(k));
+const skinOwned=(h,k)=>k==='normal'||(k==='xmas'&&(IS_XMAS||(SAVE.skins[h]||[]).includes(k)))||(k==='gold'?(SAVE.hw[h]|0)>=1:k!=='xmas'&&(SAVE.skins[h]||[]).includes(k));
+const myMeta=()=>Object.assign({},SAVE.up,{_perk:SAVE.perks[selHero]||{},_pet:petUnlocked(SAVE.petSel)?SAVE.petSel:'none'});
 const mySkin=()=>{const k=SAVE.skinSel[selHero]||'normal';return skinOwned(selHero,k)?k:'normal';};
 const heroUnlocked=id=>START_HEROES.includes(id)||SAVE.unl.includes(id)||(UNLOCK[id]&&UNLOCK[id].ok(SAVE));
-const mapUnlocked=id=>{const m=MAP_BY_ID[id];return!m.unlock||(SAVE.maps[m.unlock]|0)>=1;};
+const mapUnlocked=id=>{const m=MAP_BY_ID[id];if(m.event)return IS_XMAS||(SAVE.maps[id]|0)>=1;return!m.unlock||(SAVE.maps[m.unlock]|0)>=1;};
 const tierUnlocked=(id,t)=>t<=1||(mapUnlocked(id)&&(SAVE.maps[id]|0)>=t-1);
 
 /* ================= SVĚT ================= */
@@ -755,7 +833,7 @@ function getGroundTex(M){
   if(groundTex[M.id])return groundTex[M.id];
   const gravel=M.id==='nadrazi';
   const t=canvasTex(256,256,(g,w,h)=>{g.fillStyle=M.ground;g.fillRect(0,0,w,h);
-    for(let i=0;i<1800;i++){const v=gravel?rand(90,150)|0:0;g.fillStyle=gravel?`rgba(${v},${v-4},${v-10},.5)`:`rgba(${rand(40,95)|0},${rand(105,160)|0},${rand(30,60)|0},.55)`;g.fillRect(rand(0,w),rand(0,h),gravel?3:2,gravel?3:rand(2,5));}});
+    for(let i=0;i<1800;i++){const v=gravel?rand(90,150)|0:0;g.fillStyle=M.id==='vanoce'?`rgba(${rand(190,225)|0},${rand(215,235)|0},255,.5)`:gravel?`rgba(${v},${v-4},${v-10},.5)`:`rgba(${rand(40,95)|0},${rand(105,160)|0},${rand(30,60)|0},.55)`;g.fillRect(rand(0,w),rand(0,h),gravel?3:2,gravel?3:rand(2,5));}});
   t.repeat.set(70,70);return groundTex[M.id]=t;
 }
 const walkTex=canvasTex(64,64,(g,w,h)=>{g.fillStyle='#a8a499';g.fillRect(0,0,w,h);g.fillStyle='#9e9a90';g.fillRect(0,0,w,2);g.fillRect(0,0,2,h);});
@@ -906,13 +984,29 @@ function buildKoupaliste(){
     const m=W(new THREE.Mesh(chair,vcMat));m.position.set(x,0,z);m.rotation.y=sr(0,6.28);colliders.push({x,z,hw:0.45,hd:0.45});}
   trees(50,treeGeo,15);breakables(40,['kvetinac','popelnice']);
 }
+function buildVanoce(){
+  strip(walkTex,0,0,8,300);strip(walkTex,0,0,300,8);
+  const tree=buildModel([B([0.8,2,0.8],[0,1,0],0x5d4037,{t:'c'}),B([9,6,9],[0,4.5,0],0x2e7d32,{t:'k'}),B([7,5,7],[0,8,0],0x388e3c,{t:'k'}),B([5,4,5],[0,11,0],0x43a047,{t:'k'}),
+    B([1.2,1.2,1.2],[0,13.4,0],0xffd600,{t:'s'}),...Array.from({length:22},(_,i)=>{const a=i*2.4,h=3+i*0.42,r=4.2-i*0.16;return B([0.45,0.45,0.45],[Math.sin(a)*r,h,Math.cos(a)*r],[0xd32f2f,0xffd600,0x1e88e5,0xffffff][i%4],{t:'s'});})]);
+  const tm=W(new THREE.Mesh(tree,vcMat));tm.position.set(0,0,-26);colliders.push({x:0,z:-26,hw:3.5,hd:3.5});
+  const rink=W(new THREE.Mesh(new THREE.CircleGeometry(14,32),new THREE.MeshLambertMaterial({color:0xb3e5fc})));rink.rotation.x=-Math.PI/2;rink.position.set(45,0.04,40);
+  let n=0,tries=0;while(n<45&&tries<800){tries++;const x=Math.round(sr(-130,130)/7)*7,z=Math.round(sr(-130,130)/9)*9;if(Math.hypot(x,z)<16||Math.hypot(x-45,z-40)<17||!free(x,z,2.2,1.6,1.6))continue;
+    const c=spick([0xc62828,0x2e7d32,0x8d6e63]),g=buildModel([B([4.2,1.0,2.8],[0,0.5,0],0x8d6e63),B([0.12,2.6,0.12],[-1.9,1.3,-1.2],0x5d4037),B([0.12,2.6,0.12],[1.9,1.3,-1.2],0x5d4037),
+      B([0.12,2.6,0.12],[-1.9,1.3,1.2],0x5d4037),B([0.12,2.6,0.12],[1.9,1.3,1.2],0x5d4037),B([4.6,0.4,3.2],[0,2.75,0],c),B([4.7,0.18,3.3],[0,3.0,0],0xffffff),
+      ...Array.from({length:6},(_,i)=>B([0.18,0.18,0.18],[-2+i*0.8,2.5,1.62],[0xffd600,0xff5252,0x69f0ae][i%3],{t:'s'})),B([0.5,0.5,0.5],[0.8,1.25,0],0xd84315,{t:'c'})]);
+    const m=W(new THREE.Mesh(g,vcMat));m.position.set(x,0,z);colliders.push({x,z,hw:2.1,hd:1.4,top:1.05});n++;}
+  for(let i=0;i<10;i++){const w=sr(6,8),d=sr(5,6.5),x=sr(-130,130),z=sr(-130,130);if(Math.hypot(x,z)<20||!free(x,z,w/2,d/2,4))continue;
+    const m=W(new THREE.Mesh(cabinGeo(w,d,3,spick([0xa1887f,0x8d6e63,0xbcaaa4]),0xffffff),vcMat));m.position.set(x,0,z);colliders.push({x,z,hw:w/2,hd:d/2});}
+  shop(-30,10,14,8,6,0xffebee,'SVAŘÁK A PUNČ','#b71c1c','#ffffff');
+  trees(80,pineGeo,14);breakables(45,['darek','darek','popelnice']);
+}
 const inPool=(x,z)=>curMap&&curMap.id==='koupaliste'&&POOLS.some(p=>Math.abs(x-p.x)<p.hw&&Math.abs(z-p.z)<p.hd);
 function buildWorld(mapId,seed){
   const M=MAP_BY_ID[mapId]||MAPS[0];
   if(worldGroup){scene.remove(worldGroup);worldGroup.traverse(o=>{if(!o.isMesh)return;if(!o.geometry.userData.shared)o.geometry.dispose();
     for(const m of[].concat(o.material)){if(m.userData.shared||m===vcMat)continue;if(m.map&&!Object.values(groundTex).includes(m.map)&&m.map.image)m.map.dispose();m.dispose();}});}
   worldGroup=new THREE.Group();scene.add(worldGroup);colliders.length=0;HILLS=[];RAMPS=[];BREAKS=[];curMap=M;seedRng(seed);
-  ({chaty:buildChaty,nadrazi:buildNadrazi,trznice:buildTrznice,skola:buildSkola,koupaliste:buildKoupaliste}[M.id]||buildSidliste)();
+  ({vanoce:buildVanoce,chaty:buildChaty,nadrazi:buildNadrazi,trznice:buildTrznice,skola:buildSkola,koupaliste:buildKoupaliste}[M.id]||buildSidliste)();
   const gg=new THREE.PlaneGeometry(320,320,HILLS.length?110:1,HILLS.length?110:1);
   if(HILLS.length){const pa=gg.attributes.position;for(let i=0;i<pa.count;i++)pa.setZ(i,terrainH(pa.getX(i),-pa.getY(i)));gg.computeVertexNormals();}
   const ground=W(new THREE.Mesh(gg,new THREE.MeshLambertMaterial({map:getGroundTex(M)})));ground.rotation.x=-Math.PI/2;
@@ -956,7 +1050,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const cleanName=s=>(String(s||'').replace(/\s+/g,' ').trim().slice(0,16))||'Hráč';
 const EKEYS=Object.keys(ETYPES),EIDX=Object.fromEntries(EKEYS.map((k,i)=>[k,i]));
 const CKINDS=['coin','parek','chest','loot','gold'],CIDX={coin:0,parek:1,chest:2,loot:3,gold:4};
-const QTYPES=['note','kb','knedlik','pivo','stamp','polevka','ball','mobil','wave','petarda','doc','cleaver','spit'],QIDX=Object.fromEntries(QTYPES.map((k,i)=>[k,i]));
+const QTYPES=['note','kb','knedlik','pivo','stamp','polevka','ball','mobil','wave','petarda','doc','cleaver','spit','bus','balik','pellet','snow'],QIDX=Object.fromEntries(QTYPES.map((k,i)=>[k,i]));
 const ZKINDS=['pivo','smoke','polevka','voda','sliny'],ZIDX={pivo:0,smoke:1,polevka:2,voda:3,sliny:4};
 
 /* ================= ONLINE ŽEBŘÍČEK =================
@@ -986,13 +1080,18 @@ function newPlayer(id,name,heroId,i,meta,skin){
   P.specT={filda:12,jidelna:18,hasic:14,trener:10,uklizecka:12,ucitel:9}[h.id]||6;
   P.spdCap=P.speed*1.6;P.skin=SKINS[skin]?skin:'normal';
   P.weapons.push({id:h.weapon,lv:1,cd:0.3,t:0,evo:false});
+  const pk=meta&&meta._perk;if(pk&&typeof pk==='object')for(const pd of PERKS){const r=Math.min(pd.max,Math.max(0,pk[pd.id]|0));if(r)pd.ap(P,r);}
+  P.pet=meta&&PETS[meta._pet]&&meta._pet!=='none'?meta._pet:null;P.petT=2;
+  if(P.pet==='pes')P.magnet*=1.5;else if(P.pet==='krecek'){P.luck+=0.3;P.xpMult+=0.1;}
   return P;
 }
-function newGame(list,mapId,tier){
+function newGame(list,mapId,tier,pvp){
   const M=MAP_BY_ID[mapId]||MAPS[0],t=clamp(tier|0||1,1,3);
   G={map:M,tier:t,T:TIERS[t-1],diff:1,greed:0,time:0,kills:0,bossKills:0,enemies:[],proj:[],eproj:[],zones:[],pickups:[],objs:[],ev:[],booms:[],hazards:[],nid:1,spawnAcc:0,bossIdx:0,boss:null,
      hordeT:60,truckT:170,objT:45,evtT:75,evt:null,curseT:0,win:false,winTime:0,reaperT:0,reapers:0,finalSpawnT:0,finalKill:0,over:false,
      players:list.map((q,i)=>newPlayer(q.id,q.name,q.hero,i,q.meta,q.skin))};
+  G.pvp=!!pvp;
+  if(G.pvp)G.players.forEach((P,i)=>{const a=i/G.players.length*Math.PI*2;P.x=Math.sin(a)*40;P.z=Math.cos(a)*40;P.inv=3;});
   for(const b of BREAKS)spawnEnemy(b.type,b.x,b.z);
   const place=(kind,n,minR)=>{for(let i=0,k=0;i<n&&k<200;k++){const x=rand(-135,135),z=rand(-135,135);if(Math.hypot(x,z)<(minR||15)||insideAny(x,z,2.5))continue;G.objs.push({id:G.nid++,kind,x,z,prog:0});i++;}};
   place('truhla',9);place('nabijeci',3,25);place('chamtivost',2,30);
@@ -1029,6 +1128,8 @@ function spawnTruck(){
 
 function hurtEnemy(e,dmg,kx,kz,kb,P){
   if(e.dead||e.def.reaper)return;
+  if(e.def.pvp){if(!P||P.id===e.pvpOf)return;const T=PL(e.pvpOf);if(!T||T.dead||T.inv>0)return;const d=Math.max(1,Math.round(dmg*P.dmgMult*0.3));
+    const wasAlive=!T.dead;damagePlayer(T,d,null);emit({k:'d',x:r2(T.x),y:2.4,z:r2(T.z),v:d,c:0});if(wasAlive&&T.dead){P.pvpKills=(P.pvpKills|0)+1;emit({k:'ban',t:P.name+' vyřadil hráče '+T.name+'!',d:2.5});}return;}
   if(e.def.static){killEnemy(e,P);return;}let d=dmg*P.dmgMult;const crit=Math.random()<P.crit;if(crit)d*=2;
   if(e.def.shield&&(kx||kz)){const fx=Math.sin(e.rot),fz=Math.cos(e.rot);if(kx*fx+kz*fz<-0.3)d*=0.4;}
   d=Math.max(1,Math.round(d));e.hp-=d;e.flash=0.1;
@@ -1094,15 +1195,22 @@ function damagePlayer(P,dmg,src){
 }
 
 /* ---- zbraně ---- */
-function nearestEnemy(x,z,maxR,ex){let best=null,bd=maxR*maxR;for(const e of G.enemies){if(e.dead||e.def.static||e.def.reaper||(ex&&ex.has(e)))continue;const d=(e.x-x)**2+(e.z-z)**2;if(d<bd){bd=d;best=e;}}return best;}
-function randomEnemyNear(x,z,r,ex){const a=[];for(const e of G.enemies)if(!e.dead&&!e.def.static&&!e.def.reaper&&!(ex&&ex.has(e))&&(e.x-x)**2+(e.z-z)**2<r*r)a.push(e);return a.length?pick(a):null;}
-function enemiesIn(x,z,r,cb){for(const e of G.enemies){if(e.dead)continue;const rr=r+e.r;if((e.x-x)**2+(e.z-z)**2<rr*rr)cb(e);}}
+function nearestEnemy(x,z,maxR,ex){let best=null,bd=maxR*maxR;for(const e of G.enemies){if(e.dead||e.def.static||(e.def.pvp&&(!curOwner||e.pvpOf===curOwner.id))||e.def.reaper||(ex&&ex.has(e)))continue;const d=(e.x-x)**2+(e.z-z)**2;if(d<bd){bd=d;best=e;}}return best;}
+function randomEnemyNear(x,z,r,ex){const a=[];for(const e of G.enemies)if(!e.dead&&!e.def.static&&!(e.def.pvp&&(!curOwner||e.pvpOf===curOwner.id))&&!e.def.reaper&&!(ex&&ex.has(e))&&(e.x-x)**2+(e.z-z)**2<r*r)a.push(e);return a.length?pick(a):null;}
+const PVPDEF={hp:1e12,r:0.6,pvp:true,kb:0,static:false};let curOwner=null;
+const QG=new Map(),QC=4;let qgFrame=-1;
+function buildQG(){QG.clear();for(const e of G.enemies){if(e.dead)continue;const k=Math.floor(e.x/QC)*10007+Math.floor(e.z/QC);let a=QG.get(k);if(!a)QG.set(k,a=[]);a.push(e);}}
+function enemiesIn(x,z,r,cb){
+  if(r<=20&&G.qg){const R=r+3,x0=Math.floor((x-R)/QC),x1=Math.floor((x+R)/QC),z0=Math.floor((z-R)/QC),z1=Math.floor((z+R)/QC);
+    for(let i=x0;i<=x1;i++)for(let j=z0;j<=z1;j++){const a=QG.get(i*10007+j);if(!a)continue;for(const e of a){if(e.dead)continue;const rr=r+e.r;if((e.x-x)**2+(e.z-z)**2<rr*rr)cb(e);}}return;}
+  for(const e of G.enemies){if(e.dead)continue;const rr=r+e.r;if((e.x-x)**2+(e.z-z)**2<rr*rr)cb(e);}}
 function slam(P,R,dmg,kb,c){enemiesIn(P.x,P.z,R,e=>{const ex=e.x-P.x,ez=e.z-P.z,ed=Math.hypot(ex,ez)||1;hurtEnemy(e,dmg,ex/ed,ez/ed,kb,P);});
   emit({k:'ring',x:r2(P.x),z:r2(P.z),r:r2(R),c:c||0xc8862e});emit({k:'ring',x:r2(P.x),z:r2(P.z),r:r2(R*0.6),c:0xffffff});emit({k:'s',n:'boom'});}
 function lob(P,type,tx,tz,dmg,r,extra){G.proj.push(Object.assign({id:G.nid++,type,owner:P,sx:P.x,sz:P.z,tx,tz,x:P.x,y:1.4,z:P.z,t:0,dur:0.7,h:5,dmg,r},extra||{}));}
 const addZone=(P,kind,x,z,r,life,tick,dmg,slow,op,extra)=>G.zones.push(Object.assign({id:G.nid++,kind,owner:P,x,z,r,life,tick,tickT:0.05,dmg,slow,op},extra||{}));
 
 function updateWeapon(P,w,dt){
+  curOwner=P;
   const lv=w.evo?9:w.lv,A=P.area*(w.evo?1.25:1),cdm=P.cdMult*(P.rageT>0?0.5:1)*(w.evo?0.8:1);w.cd-=dt;
   switch(w.id){
   case'obusek':{if(w.cd>0)break;const range=(3+0.3*lv)*A,t=nearestEnemy(P.x,P.z,range+1.5);if(!t){w.cd=0.1;break;}
@@ -1153,6 +1261,17 @@ function updateWeapon(P,w,dt){
     w.cd=(1.6-0.1*Math.min(lv,6))*cdm;enemiesIn(P.x,P.z,R,e=>{const ex=e.x-P.x,ez=e.z-P.z,ed=Math.hypot(ex,ez)||1;hurtEnemy(e,8+5*lv,ex/ed,ez/ed,6,P);});
     emit({k:'arc',x:r2(P.x),z:r2(P.z),dx:1,dz:0,r:r2(R),a:6.28,c:0x9fe3ff});emit({k:'s',n:'spray'});
     addZone(P,'voda',P.x,P.z,(2+0.2*lv)*A,3,0.5,2+lv,0.5,.25);break;}
+  case'autobus':{if(w.cd>0)break;const t=nearestEnemy(P.x,P.z,25);if(!t){w.cd=0.2;break;}w.cd=(5-0.3*Math.min(lv,6))*cdm;
+    let dx=t.x-P.x,dz=t.z-P.z;const d=Math.hypot(dx,dz)||1;dx/=d;dz/=d;const sx=P.x-dx*16,sz=P.z-dz*16;
+    G.proj.push({id:G.nid++,type:'bus',owner:P,x:sx,y:0,z:sz,vx:dx*32,vz:dz*32,life:1.5,dmg:30+15*lv,r:2.2*A,hits:new Map(),s:r2(Math.max(1,A*0.9)),rot:r2(Math.atan2(dx,dz))});
+    emit({k:'s',n:'horn'});break;}
+  case'balik':{if(w.cd>0)break;const cnt=1+Math.floor(lv/3)+P.proj,used=new Set();
+    for(let i=0;i<cnt;i++){const t=randomEnemyNear(P.x,P.z,18,used);if(!t)break;used.add(t);lob(P,'balik',t.x,t.z,16+8*lv,(2.2+0.2*lv)*A,{letters:2+Math.floor(lv/2),ldmg:6+3*lv});}
+    w.cd=used.size?(2.2-0.12*Math.min(lv,6))*cdm:0.2;break;}
+  case'drobne':{if(w.cd>0)break;const t=nearestEnemy(P.x,P.z,11);if(!t){w.cd=0.1;break;}w.cd=(1.1-0.06*Math.min(lv,6))*cdm;
+    const cnt=5+lv+P.proj*2,base=Math.atan2(t.x-P.x,t.z-P.z),spread=0.7*Math.sqrt(A);
+    for(let i=0;i<cnt;i++){const a=base+(i/(cnt-1)-0.5)*spread+rand(-0.05,0.05);G.proj.push({id:G.nid++,type:'pellet',homing:false,owner:P,x:P.x,y:1.2,z:P.z,vx:Math.sin(a)*22,vz:Math.cos(a)*22,dmg:6+3*lv,pierce:1,life:0.45*Math.sqrt(A),hit:new Set()});}
+    emit({k:'s',n:'coin'});break;}
   case'sekacek':{if(w.cd>0)break;if(!nearestEnemy(P.x,P.z,14)){w.cd=0.1;break;}w.cd=(1.5-0.08*Math.min(lv,6))*cdm;const cnt=2+Math.floor(lv/2)+P.proj;w.t+=0.7;
     for(let i=0;i<cnt;i++){const a=w.t+i*Math.PI*2/cnt;G.proj.push({id:G.nid++,type:'cleaver',owner:P,x:P.x,y:1.2,z:P.z,vx:Math.sin(a)*16,vz:Math.cos(a)*16,dmg:14+7*lv,life:0.75*Math.sqrt(A),hits:new Map(),spin:1});}
     emit({k:'s',n:'bonk'});break;}
@@ -1246,8 +1365,14 @@ function triggerObj(o,P){
 
 /* ---- jeden krok simulace ---- */
 const grid=new Map();
+function syncPvp(){
+  if(!G.pvp)return;G.prox=G.prox||{};
+  for(const P of G.players){let e=G.prox[P.id];
+    if(!e){e=G.prox[P.id]={id:G.nid++,type:'pvp',def:PVPDEF,x:P.x,z:P.z,rot:0,hp:1e12,maxHp:1e12,r:P.rad+0.15,dead:false,pvpOf:P.id,flash:0,kbx:0,kbz:0,slow:0,slowT:0,slow2:0,stun:0,fear:0,orbitCd:0};G.enemies.push(e);}
+    e.x=P.x;e.z=P.z;e.dead=P.dead;}
+}
 function simUpdate(dt){
-  G.time+=dt;const n=G.players.length,M=G.map;
+  G.time+=dt;syncPvp();buildQG();G.qg=true;const n=G.players.length,M=G.map;
   if(G.win){G.reaperT-=dt;if(G.reaperT<=0){G.reaperT=40;G.reapers++;const p=randomAlive(),a=rand(0,6.28);const e=spawnEnemy('smrtka',p.x+Math.sin(a)*30,p.z+Math.cos(a)*30);
     e.speed=5.5+G.reapers*0.8;emit({k:'ban',t:'☠ EXEKUTOR SMRTKA PŘICHÁZÍ!',d:3});emit({k:'s',n:'boss'});}}
   for(const b of G.booms){enemiesIn(b.x,b.z,3,e=>hurtEnemy(e,25+b.P.level*2,0,0,0,b.P));emit({k:'ring',x:r2(b.x),z:r2(b.z),r:3,c:0xff7a1a});emit({k:'s',n:'boom'});}
@@ -1266,6 +1391,7 @@ function simUpdate(dt){
   for(const P of G.players){
     P.inv-=dt;P.rageT-=dt;P.kick-=dt;P.slideT-=dt;
     if(P.dead){
+      if(G.pvp)continue;
       const helper=G.players.find(q=>!q.dead&&q!==P&&(q.x-P.x)**2+(q.z-P.z)**2<6.25);
       P.revive=helper?P.revive+dt:Math.max(0,P.revive-dt);
       if(P.revive>=3){P.dead=false;P.revive=0;P.hp=P.maxHp*0.5;P.inv=2;say(P,'Díky, kámo!');emit({k:'ban',t:P.name+' je zpátky!',d:1.8});}
@@ -1273,6 +1399,8 @@ function simUpdate(dt){
     }
     P.speed=Math.min(P.speed,P.spdCap);P.area=Math.min(P.area,2.4);P.dmgMult=Math.min(P.dmgMult,5);P.crit=Math.min(P.crit,0.6);P.luck=Math.min(P.luck,3);
     P.hp=Math.min(P.maxHp,P.hp+P.regen*dt);P.hasteT-=dt;P.noHitT+=dt;P.maxNoHit=Math.max(P.maxNoHit,P.noHitT);
+    if(P.pet==='kocka'||P.pet==='holub'){P.petT-=dt;if(P.petT<=0){
+      if(P.pet==='holub'){P.petT=8;P.gold+=1;}else{P.petT=1.1;const t=nearestEnemy(P.x,P.z,7);if(t){const ex=t.x-P.x,ez=t.z-P.z,ed=Math.hypot(ex,ez)||1;hurtEnemy(t,6+P.level*1.2,ex/ed,ez/ed,2,P);emit({k:'poof',x:r2(t.x),y:0.8,z:r2(t.z),s:0.5,c:0xffcc80});}}}}
     if(P.allowance){P.allowT-=dt;if(P.allowT<=0){P.allowT=10;P.gold+=P.allowance;}}
     const h=P.hero.id;
     if(P.landed){P.landed=false;if(h==='misa'){slam(P,4.5*P.area,20+3*P.level,14);say(P,pick(['BUCH!','Teď to bouchne!']));}}
@@ -1298,8 +1426,8 @@ function simUpdate(dt){
     for(const w of P.weapons)updateWeapon(P,w,dt);
   }
   /* spawn */
-  const maxE=Math.min(380,260+60*(n-1));let live=0;for(const e of G.enemies)if(!e.def.static)live++;
-  G.spawnAcc+=dt*(1.0+G.time*0.06)*(1+0.5*(n-1))*(G.curseT>0?1.6:1)*G.T.spawn*G.diff;
+  const maxE=Math.min(380,260+60*(n-1));let live=0;for(const e of G.enemies)if(!e.def.static&&!e.def.pvp)live++;
+  G.spawnAcc+=dt*(1.0+G.time*0.06)*(1+0.5*(n-1))*(G.curseT>0?1.6:1)*G.T.spawn*G.diff*(G.pvp?0.6:1);
   while(G.spawnAcc>=1){G.spawnAcc-=1;if(live++<maxE){const[x,z]=spawnPos(36,46);spawnEnemy(pickType(G.time),x,z,Math.random()<0.015+G.time/5000);}}
   G.hordeT-=dt;
   if(G.hordeT<=0){G.hordeT=60;const c=randomAlive();if(c&&!c.dead){const cnt=24+Math.floor(G.time/30),tp=M.horde;emit({k:'ban',t:{holub:'HEJNO HOLUBŮ!',kuna:'KUNY Z PŮDY!',revizor:'KONTROLA JÍZDENEK!'}[tp],d:2});
@@ -1309,7 +1437,8 @@ function simUpdate(dt){
 
   /* hráčovy projektily */
   for(const q of G.proj){
-    if(q.type==='note'||q.type==='kb'||q.type==='ball'){
+    curOwner=q.owner;
+    if(q.type==='note'||q.type==='kb'||q.type==='ball'||q.type==='pellet'){
       q.life-=dt;
       if(q.homing!==false){if(!q.target||q.target.dead)q.target=nearestEnemy(q.x,q.z,q.type==='ball'?12:20,q.hit);
         if(q.target){const sp=q.type==='ball'?22:20,dx=q.target.x-q.x,dz=q.target.z-q.z,d=Math.hypot(dx,dz)||1;q.vx+=(dx/d*sp-q.vx)*Math.min(1,dt*(q.type==='ball'?12:7));q.vz+=(dz/d*sp-q.vz)*Math.min(1,dt*(q.type==='ball'?12:7));}
@@ -1317,6 +1446,9 @@ function simUpdate(dt){
       q.x+=q.vx*dt;q.z+=q.vz*dt;
       enemiesIn(q.x,q.z,0.45,e=>{if(q.dead||q.hit.has(e))return;q.hit.add(e);const s=Math.hypot(q.vx,q.vz)||1;hurtEnemy(e,q.dmg,q.vx/s,q.vz/s,3,q.owner);
         if(q.type==='ball'){q.bounce--;q.target=null;if(q.bounce<0)q.dead=true;emit({k:'s',n:'bonk'});}else{q.pierce--;if(q.pierce<0)q.dead=true;}});
+      if(q.life<=0)q.dead=true;
+    }else if(q.type==='bus'){
+      q.life-=dt;q.x+=q.vx*dt;q.z+=q.vz*dt;enemiesIn(q.x,q.z,q.r,e=>{if(q.hits.has(e))return;q.hits.set(e,1);const s=Math.hypot(q.vx,q.vz)||1;hurtEnemy(e,q.dmg,q.vx/s,q.vz/s,14,q.owner);});
       if(q.life<=0)q.dead=true;
     }else if(q.type==='cleaver'){
       q.life-=dt;q.x+=q.vx*dt;q.z+=q.vz*dt;
@@ -1328,12 +1460,14 @@ function simUpdate(dt){
       q.x+=q.vx*dt;q.z+=q.vz*dt;
       enemiesIn(q.x,q.z,0.6,e=>{if((q.hits.get(e)||0)>G.time)return;q.hits.set(e,G.time+0.4);const s=Math.hypot(q.vx,q.vz)||1;hurtEnemy(e,q.dmg,q.vx/s,q.vz/s,4,q.owner);});
       if(q.life<=0)q.dead=true;
-    }else if(q.type==='knedlik'||q.type==='pivo'||q.type==='polevka'||q.type==='spit'){
+    }else if(q.type==='knedlik'||q.type==='pivo'||q.type==='polevka'||q.type==='spit'||q.type==='balik'){
       q.t+=dt;const f=Math.min(1,q.t/q.dur);q.x=q.sx+(q.tx-q.sx)*f;q.y=1.4+q.h*4*f*(1-f)-1.2*f;q.z=q.sz+(q.tz-q.sz)*f;
       if(f>=1){q.dead=true;
         if(q.type==='knedlik'){enemiesIn(q.tx,q.tz,q.r,e=>{const ex=e.x-q.tx,ez=e.z-q.tz,ed=Math.hypot(ex,ez)||1;hurtEnemy(e,q.dmg,ex/ed,ez/ed,6,q.owner);});
           emit({k:'ring',x:r2(q.tx),z:r2(q.tz),r:r2(q.r),c:0xfff1c4});emit({k:'poof',x:r2(q.tx),y:0.5,z:r2(q.tz),s:r2(q.r*0.6),c:0xfff1c4});emit({k:'s',n:'boom'});}
         else if(q.type==='pivo')addZone(q.owner,'pivo',q.tx,q.tz,q.r,q.life,0.4,q.dmg,0.45,.55);
+        else if(q.type==='balik'){enemiesIn(q.tx,q.tz,q.r,e=>hurtEnemy(e,q.dmg,0,0,0,q.owner));emit({k:'ring',x:r2(q.tx),z:r2(q.tz),r:r2(q.r),c:0xc8a165});emit({k:'s',n:'boom'});
+          for(let i=0;i<q.letters;i++){const a=i/q.letters*Math.PI*2;G.proj.push({id:G.nid++,type:'note',owner:q.owner,x:q.tx,y:1.3,z:q.tz,vx:Math.sin(a)*14,vz:Math.cos(a)*14,target:null,dmg:q.ldmg,pierce:0,life:1.8,hit:new Set()});}}
         else if(q.type==='spit'){enemiesIn(q.tx,q.tz,q.r,e=>hurtEnemy(e,q.dmg,0,0,0,q.owner));addZone(q.owner,'sliny',q.tx,q.tz,q.r,q.life,0.5,0,0.5,.45);emit({k:'s',n:'spray'});}
         else addZone(q.owner,'polevka',q.tx,q.tz,q.r,q.life,0.4,q.dmg,0.3,.55,{heal:q.heal});}
     }else if(q.type==='stamp'){
@@ -1351,10 +1485,10 @@ function simUpdate(dt){
     else{q.life-=dt;q.x+=q.vx*dt;q.z+=q.vz*dt;if(q.life<=0)q.dead=true;
       for(const P of G.players)if(!q.dead&&!P.dead&&P.y<1.4&&(P.x-q.x)**2+(P.z-q.z)**2<(q.r+P.rad)**2){damagePlayer(P,q.dmg*(1-(P.projRes||0)));q.dead=true;}}
   }
-  G.eproj=G.eproj.filter(q=>!q.dead);
+  G.eproj=G.eproj.filter(q=>!q.dead);curOwner=null;
 
   /* zóny */
-  for(const z of G.zones){z.life-=dt;z.tickT-=dt;
+  for(const z of G.zones){curOwner=z.owner;z.life-=dt;z.tickT-=dt;
     if(z.tickT<=0){z.tickT=z.tick;if(z.dmg)enemiesIn(z.x,z.z,z.r,e=>hurtEnemy(e,z.dmg,0,0,0,z.owner));
       if(z.heal)for(const P of G.players)if(!P.dead&&(P.x-z.x)**2+(P.z-z.z)**2<z.r*z.r)P.hp=Math.min(P.maxHp,P.hp+z.heal);}
     if(z.slow)enemiesIn(z.x,z.z,z.r,e=>{e.slow=Math.max(e.slow,z.slow);});}
@@ -1363,9 +1497,9 @@ function simUpdate(dt){
   /* nepřátelé */
   const evSpd=G.evt?(G.evt.k==='lijak'?0.8:G.evt.k==='tma'?1.1:1):1;
   grid.clear();
-  for(const e of G.enemies){if(e.dead||e.def.ai==='truck'||e.def.static)continue;const k=Math.floor(e.x/2)*10007+Math.floor(e.z/2);let a=grid.get(k);if(!a)grid.set(k,a=[]);a.push(e);}
+  for(const e of G.enemies){if(e.dead||e.def.ai==='truck'||e.def.static||e.def.pvp)continue;const k=Math.floor(e.x/2)*10007+Math.floor(e.z/2);let a=grid.get(k);if(!a)grid.set(k,a=[]);a.push(e);}
   for(const e of G.enemies){
-    if(e.dead)continue;e.flash-=dt;
+    if(e.dead||e.def.pvp)continue;e.flash-=dt;
     if(e.def.static){for(const P of G.players)if(!P.dead&&P.y<1.2&&(P.x-e.x)**2+(P.z-e.z)**2<(e.r+P.rad)**2){killEnemy(e,P);break;}continue;}
     if(e.def.reaper){const T=nearestPlayer(e.x,e.z);if(!T)continue;const dx=T.x-e.x,dz=T.z-e.z,d=Math.hypot(dx,dz)||1;e.x+=dx/d*e.speed*dt;e.z+=dz/d*e.speed*dt;e.rot=Math.atan2(dx,dz);
       for(const P of G.players)if(!P.dead&&(P.x-e.x)**2+(P.z-e.z)**2<(e.r+P.rad)**2)damagePlayer(P,e.dmg,e);continue;}
@@ -1386,7 +1520,7 @@ function simUpdate(dt){
       if(d<8)spd*=-0.5;else if(d<11)spd=0;
       e.atkT-=dt;
       if(e.atkT<=0&&d<16){
-        if(ai==='ranged'){e.atkT=2.6;G.eproj.push({id:G.nid++,type:'wave',x:e.x,y:1,z:e.z,vx:dx*9,vz:dz*9,life:2.5,dmg:e.dmg,r:0.7});emit({k:'s',n:'spray'});}
+        if(ai==='ranged'){e.atkT=2.6;G.eproj.push({id:G.nid++,type:e.def.shot||'wave',x:e.x,y:1,z:e.z,vx:dx*9,vz:dz*9,life:2.5,dmg:e.dmg,r:0.7});emit({k:'s',n:'spray'});}
         else{e.atkT=3.4;const tx=T.x+rand(-1,1),tz=T.z+rand(-1,1);G.eproj.push({id:G.nid++,type:'petarda',sx:e.x,sz:e.z,tx,tz,x:e.x,y:1.5,z:e.z,t:0,dur:0.9,dmg:e.dmg*1.2,r:2.2});
           emit({k:'warn',x:r2(tx),z:r2(tz),r:2.2,d:0.9});}
       }
@@ -1407,7 +1541,8 @@ function simUpdate(dt){
       if((P.x-e.x)**2+(P.z-e.z)**2<(e.r+P.rad+0.05)**2)damagePlayer(P,e.dmg,e);
     }
   }
-  G.enemies=G.enemies.filter(e=>!e.dead);
+  G.enemies=G.enemies.filter(e=>!e.dead||e.def.pvp);
+  if(G.pvp&&G.players.length>1){const alive=G.players.filter(p=>!p.dead);if(alive.length<=1){G.pvpWinner=alive[0]?alive[0].id:null;finishGame(!!alive[0]);return;}}
   if(G.players.every(p=>p.dead)){finishGame(G.win);return;}
 
   /* objekty */
@@ -1426,7 +1561,7 @@ function simUpdate(dt){
     if(d<T.magnet)c.mag=true;
     if(c.mag){c.ms+=dt*30;const s=Math.min(d,(16+c.ms)*dt);c.x+=dx/(d||1)*s;c.z+=dz/(d||1)*s;}
     if(d<0.9+T.rad*0.4){c.dead=true;
-      if(c.kind==='coin'){for(const P of G.players)gainXp(P,c.val*coinMul);emit({k:'s',n:'coin'});}
+      if(c.kind==='coin'){for(const P of G.pvp?[T]:G.players)gainXp(P,c.val*coinMul*(G.pvp?1.4:1));emit({k:'s',n:'coin'});}
       else if(c.kind==='gold'){T.gold+=Math.max(1,Math.round(c.val*T.goldMult));emit({k:'s',n:'coin',p:T.id});}
       else if(c.kind==='parek'){T.hp=Math.min(T.maxHp,T.hp+30*(T.foodMult||1));say(T,'Párek v rohlíku!');emit({k:'s',n:'lvl',p:T.id});}
       else if(c.kind==='loot'){const r=rollRarity(T.luck,c.val),st=rollStats(r).map(([id,m])=>[id,r2(m*0.6)]);applyStats(T,st);if(r>=3){T.hp=T.maxHp;T.legend++;}
@@ -1441,10 +1576,10 @@ function simUpdate(dt){
     P.choiceType=P.chests>0?'chest':P.shr>0?'shrine':'level';P.choiceChest=P.choiceType==='chest';P.choices=rollChoices(P);offerChoices(P);
   }
 }
-const scoreOf=(P,win)=>Math.round((P.kills*10+Math.floor(G.time)*5+G.bossKills*2000+(win?5000:0))*G.map.sc*G.T.sc*G.diff);
+const scoreOf=(P,win)=>Math.round(((P.pvpKills|0)*1500+P.kills*10+Math.floor(G.time)*5+G.bossKills*2000+(win?5000:0))*G.map.sc*G.T.sc*G.diff);
 function finishGame(win){
   if(!G||G.over)return;G.over=true;
-  const st={};for(const P of G.players)st[P.id]={k:P.kills,l:P.level,s:scoreOf(P,win),h:P.hero.id,b:G.bossKills,lg:P.legend,w:win?1:0,m:G.map.id,t:G.tier,
+  const st={};for(const P of G.players)st[P.id]={pv:G.pvp?1:0,pw:G.pvp&&G.pvpWinner===P.id?1:0,pk:P.pvpKills|0,k:P.kills,l:P.level,s:scoreOf(P,win),h:P.hero.id,b:G.bossKills,lg:P.legend,w:win?1:0,m:G.map.id,t:G.tier,
     nh:Math.floor(P.maxNoHit),ch:P.opened,gr:G.greed,el:P.elites,fk:r2(G.finalKill),en:G.win?Math.floor(G.time-G.winTime):0,kc:P.kc,ev:P.evos,it:Object.keys(P.items)};
   if(MODE==='host')broadcast({t:'end',win,tm:G.time,st,mode:'coop'});
   showOver(win,G.time,st[myId]||{k:0,l:1,s:0,h:selHero,b:0,lg:0,w:0,m:G.map.id,t:G.tier},MODE==='solo'?'solo':'coop');
@@ -1453,13 +1588,13 @@ function finishGame(win){
 /* ---- snímek stavu pro vykreslení a síť ---- */
 function snap(){
   const S={tm:r2(G.time),k:G.kills,P:[],E:[],C:[],Q:[],Z:[],O:[],B:0,W:G.evt?[EVKEYS.indexOf(G.evt.k),r2(G.evt.t)]:0,cu:G.curseT>0?Math.ceil(G.curseT):0,m:G.map.id,
-    df:r2(G.diff),tr:G.tier,wn:G.win?1:0,rp:G.win?Math.ceil(G.reaperT):0};
+    pv:G.pvp?1:0,df:r2(G.diff),tr:G.tier,wn:G.win?1:0,rp:G.win?Math.ceil(G.reaperT):0};
   for(const p of G.players){let f=0;if(p.moving)f|=1;if(p.slideT>0)f|=2;if(p.inv>0)f|=4;if(p.dead)f|=8;if(p.rageT>0)f|=16;if(p.kick>0)f|=32;
     S.P.push([p.id,p.hero.id,r2(p.x),r2(p.y),r2(p.z),r2(p.face),Math.ceil(p.hp),Math.round(p.maxHp),p.level,Math.floor(p.xp),needXp(p.level),f,r2(p.area),p.proj,
-      p.weapons.map(w=>[w.id,w.lv,r2(w.t),w.evo?1:0]),p.passives,p.name,r2(Math.min(p.spdCap*1.15,p.speed*(p.hasteT>0?1.4:1))),p.kills,r2(p.revive),p.opened,p.gold,p.items,p.wSlots,p.pSlots,chestPrice(p),p.skin||'normal']);}
-  for(const e of G.enemies)if(!e.dead)S.E.push([e.id,EIDX[e.type],r2(e.x),r2(e.z),r2(e.rot),(e.flash>0?1:0)|(e.charging>0?2:0)|(e.elite?4:0)|(e.stun>0?8:0)|(e.fear>0?16:0)]);
+      p.weapons.map(w=>[w.id,w.lv,r2(w.t),w.evo?1:0]),p.passives,p.name,r2(Math.min(p.spdCap*1.15,p.speed*(p.hasteT>0?1.4:1))),p.kills,r2(p.revive),p.opened,p.gold,p.items,p.wSlots,p.pSlots,chestPrice(p),p.skin||'normal',p.pet||'']);}
+  for(const e of G.enemies)if(!e.dead&&!e.def.pvp)S.E.push([e.id,EIDX[e.type],r2(e.x),r2(e.z),r2(e.rot),(e.flash>0?1:0)|(e.charging>0?2:0)|(e.elite?4:0)|(e.stun>0?8:0)|(e.fear>0?16:0)]);
   for(const c of G.pickups)S.C.push([c.id,CIDX[c.kind],r2(c.x),r2(c.z)]);
-  for(const q of G.proj)S.Q.push([q.id,QIDX[q.type],r2(q.x),r2(q.y),r2(q.z),q.s||1]);
+  for(const q of G.proj)S.Q.push(q.type==='bus'?[q.id,QIDX[q.type],r2(q.x),r2(q.y),r2(q.z),q.s,q.rot]:[q.id,QIDX[q.type],r2(q.x),r2(q.y),r2(q.z),q.s||1]);
   for(const q of G.eproj)S.Q.push([q.id,QIDX[q.type],r2(q.x),r2(q.y),r2(q.z),1]);
   for(const z of G.zones)S.Z.push([z.id,ZIDX[z.kind],r2(z.x),r2(z.z),r2(z.r),r2(z.op*Math.min(1,z.life/0.5))]);
   for(const o of G.objs)S.O.push([o.id,OKINDS.indexOf(o.kind),r2(o.x),r2(o.z),r2(o.prog)]);
@@ -1471,13 +1606,15 @@ function snap(){
 let yaw=0.6,menuAng=0,LP=null;
 const keys={};
 const localMover=()=>MODE==='client'?LP:PL(myId);
+const touch={x:0,y:0,on:false};
 function moveLocal(dt){
   const m=localMover();if(!m||m.dead){if(m)m.moving=false;return;}
   if(keys.q)yaw+=2.2*dt*SET.cam;if(keys.e)yaw-=2.2*dt*SET.cam;
   if(m.ay==null)m.ay=terrainH(m.x,m.z);
-  const ix=(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0),iz=(keys.w||keys.arrowup?1:0)-(keys.s||keys.arrowdown?1:0);
+  let ix=(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0),iz=(keys.w||keys.arrowup?1:0)-(keys.s||keys.arrowdown?1:0);
+  if(touch.on){ix=touch.x;iz=-touch.y;}
   const fx=-Math.sin(yaw),fz=-Math.cos(yaw),rx=Math.cos(yaw),rz=-Math.sin(yaw);
-  let mx=fx*iz+rx*ix,mz=fz*iz+rz*ix;const ml=Math.hypot(mx,mz);if(ml>0){mx/=ml;mz/=ml;m.face=Math.atan2(mx,mz);}
+  let mx=fx*iz+rx*ix,mz=fz*iz+rz*ix;const ml0=Math.hypot(mx,mz),ml=ml0>0.15?ml0:0;if(ml>0){const sc=Math.min(1,ml0)/ml0;mx*=sc;mz*=sc;m.face=Math.atan2(mx,mz);}
   m.moving=ml>0||m.slideT>0;m.slideCd-=dt;m.hasteT=(m.hasteT||0)-dt;
   if(MODE==='client')m.slideT-=dt;
   /* momentum: skluz zrychlí, ve vzduchu se rychlost drží (bunny hop) */
@@ -1498,7 +1635,7 @@ function doJump(m){
 
 /* ================= SÍŤ (PeerJS) ================= */
 const PEER_PREFIX='megaknedlik-v1-',CODE_CH='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-let lobbyTier=1,lobbyMap='sidliste',peer=null,hostConn=null,roomCode='',lobby=[],pidSeq=1,CS=null,netOut=[],netT=0,sendT=0;
+let lobbyPvp=false,selPvp=false,lobbyTier=1,lobbyMap='sidliste',peer=null,hostConn=null,roomCode='',lobby=[],pidSeq=1,CS=null,netOut=[],netT=0,sendT=0;
 const conns=new Map();
 const makeCode=()=>Array.from({length:5},()=>CODE_CH[(Math.random()*CODE_CH.length)|0]).join('');
 function broadcast(msg){for(const c of conns.values())if(c.open)try{c.send(msg);}catch(e){}}
@@ -1510,7 +1647,7 @@ const NO_PEER='Online hra se nenačetla. Funguje na lyk89.github.io/megaknedlik,
 function hostGame(){
   if(typeof Peer==='undefined'){toast(NO_PEER);return;}
   leaveNet();MODE='host';myId='p0';state='lobby';roomCode=makeCode();
-  lobby=[{id:'p0',name:myName(),hero:selHero,meta:SAVE.up,skin:mySkin()}];
+  lobby=[{id:'p0',name:myName(),hero:selHero,meta:myMeta(),skin:mySkin()}];
   showLobby(true);lobbyStatus('Vytvářím místnost…');
   peer=new Peer(PEER_PREFIX+roomCode);
   peer.on('open',()=>{lobbyStatus('Pošli kód kamarádům. Až budou všichni v místnosti, dej Start.');renderLobby();});
@@ -1544,7 +1681,7 @@ function hostOnClose(conn){
   if(state==='lobby')broadcastLobby();
   else if(G){const P=PL(conn.pid);if(P){G.players=G.players.filter(p=>p!==P);emit({k:'ban',t:P.name+' odešel ze hry',d:2});}}
 }
-function broadcastLobby(){renderLobby();broadcast({t:'lobby',l:lobby.map(q=>[q.name,q.hero]),c:roomCode,m:selMap,tr:selTier});}
+function broadcastLobby(){renderLobby();broadcast({t:'lobby',l:lobby.map(q=>[q.name,q.hero]),c:roomCode,m:selMap,tr:selTier,pv:selPvp?1:0});}
 function joinGame(code){
   code=String(code||'').trim().toUpperCase().replace(/[^A-Z0-9]/g,'');
   if(code.length!==5){toast('Zadej pětimístný kód místnosti.');return;}
@@ -1554,7 +1691,7 @@ function joinGame(code){
   peer=new Peer();
   peer.on('open',()=>{
     hostConn=peer.connect(PEER_PREFIX+code,{reliable:true});
-    hostConn.on('open',()=>{hostConn.send({t:'hello',name:myName(),hero:selHero,meta:SAVE.up,skin:mySkin()});lobbyStatus('Připojeno! Čekáme, až hostitel spustí hru…');});
+    hostConn.on('open',()=>{hostConn.send({t:'hello',name:myName(),hero:selHero,meta:myMeta(),skin:mySkin()});lobbyStatus('Připojeno! Čekáme, až hostitel spustí hru…');});
     hostConn.on('data',clientOnData);
     hostConn.on('close',()=>{if(state==='play'||state==='lobby')netError('Spojení s hostitelem se přerušilo.');});
   });
@@ -1565,9 +1702,9 @@ function clientOnData(d){
   switch(d.t){
     case'deny':netError(d.m);break;
     case'welcome':myId=d.id;break;
-    case'lobby':lobby=(d.l||[]).map(([name,hero])=>({name:cleanName(name),hero}));lobbyMap=MAP_BY_ID[d.m]?d.m:'sidliste';lobbyTier=clamp(d.tr|0||1,1,3);renderLobby();break;
+    case'lobby':lobby=(d.l||[]).map(([name,hero])=>({name:cleanName(name),hero}));lobbyMap=MAP_BY_ID[d.m]?d.m:'sidliste';lobbyTier=clamp(d.tr|0||1,1,3);lobbyPvp=!!d.pv;renderLobby();break;
     case'relobby':state='lobby';hideAll();showLobby(false);lobbyStatus('Další kolo! Čekáme na hostitele…');break;
-    case'start':{buildWorld(MAP_BY_ID[d.map]?d.map:'sidliste',d.seed|0);LP=newPlayer(myId,myName(),selHero,0,SAVE.up,mySkin());LP.init=false;CS=null;state='play';enterPlay();break;}
+    case'start':{buildWorld(MAP_BY_ID[d.map]?d.map:'sidliste',d.seed|0);LP=newPlayer(myId,myName(),selHero,0,myMeta(),mySkin());LP.init=false;CS=null;state='play';enterPlay();break;}
     case's':if(state==='play'){CS=d;CS.rt=performance.now();processEvents(d.V||[]);}break;
     case'c':if(state==='play')showChoices(d.c,d.ch,d.lv,d.rr|0,d.bn|0);break;
     case'cx':uiChoice=false;$('levelup').classList.add('hidden');break;
@@ -1576,7 +1713,15 @@ function clientOnData(d){
 }
 
 /* ================= VYKRESLOVÁNÍ ================= */
+const enemyInstMat=new THREE.MeshLambertMaterial({vertexColors:true}),INST={},_ic=new THREE.Color();
+function instFor(geo){if(!INST[geo]){if(!ENEMY_GEO[geo])ENEMY_GEO[geo]=buildModel(ENEMY_PARTS[geo]);const m=new THREE.InstancedMesh(ENEMY_GEO[geo],enemyInstMat,700);m.instanceMatrix.setUsage(THREE.DynamicDrawUsage);m.setColorAt(0,_ic.setRGB(1,1,1));m.count=0;m.frustumCulled=false;scene.add(m);INST[geo]=m;}return INST[geo];}
+const coinInst=new THREE.InstancedMesh(coinGeo,coinMat,500);coinInst.instanceMatrix.setUsage(THREE.DynamicDrawUsage);coinInst.count=0;coinInst.frustumCulled=false;scene.add(coinInst);
 const VE=new Map(),VC=new Map(),VQ=new Map(),VZ=new Map(),VP=new Map(),VO=new Map();
+const busGeo=buildModel([B([2.5,2.6,9],[0,1.6,0],0xfbc02d),B([2.52,0.9,8.6],[0,2.2,0],0x263238),B([2.52,0.3,9.02],[0,0.6,0],0xc62828),B([2.2,0.9,0.05],[0,2.1,4.51],0x263238),
+  B([0.5,0.25,0.06],[-0.8,0.9,4.52],0xffffcc),B([0.5,0.25,0.06],[0.8,0.9,4.52],0xffffcc),...[[-1.2,3],[1.2,3],[-1.2,-3],[1.2,-3]].map(([a,b])=>B([0.9,0.4,0.9],[a,0.45,b],0x111111,{t:'c',rz:Math.PI/2}))]);
+const balikGeo=buildModel([B([0.7,0.5,0.55],[0,0,0],0xc8a165),B([0.72,0.08,0.1],[0,0.26,0],0xd32f2f),B([0.1,0.08,0.57],[0,0.26,0],0xd32f2f)]);
+const pelletGeo=buildModel([B([0.22,0.22,0.05],[0,0,0],0xd4a017,{t:'c',rx:Math.PI/2})]);
+const snowGeo=buildModel([B([0.5,0.5,0.5],[0,0,0],0xffffff,{t:'s'})]);
 const cleaverGeo=buildModel([B([0.5,0.06,0.35],[0,0,0],0xcfd8dc),B([0.12,0.08,0.3],[0.3,0,0],0x5d4037)]);
 const spitGeo=buildModel([B([0.35,0.35,0.35],[0,0,0],0xc5e1a5,{t:'s'})]);
 const soupGeo=buildModel([B([0.6,0.3,0.6],[0,0,0],0xeeeeee,{t:'c'}),B([0.5,0.06,0.5],[0,0.15,0],0xd68a3a,{t:'c'})]);
@@ -1588,6 +1733,7 @@ const docMat=new THREE.MeshLambertMaterial({color:0xfff3a0,emissive:0x443300});
 const OBJ_GEO={automat:buildModel([B([1.3,2.4,1],[0,1.2,0],0xd01818),B([1.0,1.0,0.05],[0,1.55,0.52],0x9fd3e6),B([1.34,0.3,1.04],[0,2.45,0],0xffd400),B([0.3,0.2,0.05],[0,0.6,0.52],0x111111)]),
   lavicka:buildModel([B([2.4,0.12,0.7],[0,0.6,0],0x5a2a7a),B([2.4,0.6,0.1],[0,1.0,-0.32],0x5a2a7a),B([0.12,0.6,0.6],[-1.0,0.3,0],0x222222),B([0.12,0.6,0.6],[1.0,0.3,0],0x222222)]),
   kiosek:buildModel([B([2.2,2.3,1.8],[0,1.15,0],0x2e86de),B([2.6,0.12,2.4],[0,2.4,0.25],0xffffff),B([2.6,0.4,0.1],[0,2.2,1.45],0xff6b6b),B([1.6,0.9,0.05],[0,1.4,0.92],0xfff3b0)])};
+OBJ_GEO.darekBig=buildModel([B([1.3,1.0,1.3],[0,0.5,0],0x2e7d32),B([1.34,0.15,0.3],[0,0.6,0],0xffd600),B([0.3,0.15,1.34],[0,0.6,0],0xffd600),B([0.5,0.35,0.5],[0,1.15,0],0xffd600,{t:'s'})]);
 OBJ_GEO.truhla=buildModel([B([1.3,0.8,0.9],[0,0.4,0],0x8b5a2b),B([1.36,0.35,0.96],[0,0.97,0],0xd4a017),B([0.22,0.3,0.06],[0,0.75,0.48],0x333333),B([1.38,0.1,0.98],[0,0.45,0],0x5a3a1a)]);
 OBJ_GEO.nabijeci=buildModel([B([0.9,2.6,0.9],[0,1.3,0],0xe0e0e0,{t:'c'}),B([1.3,0.3,1.3],[0,0.15,0],0x9a9a9a,{t:'c'}),B([0.8,0.8,0.8],[0,2.9,0],0x7fe8ff,{t:'s'})]);
 OBJ_GEO.chamtivost=buildModel([B([1.4,0.5,1.4],[0,0.25,0],0x333333),B([0.8,1.6,0.6],[0,1.3,0],0x8b0000),B([0.7,0.7,0.6],[0,2.45,0],0x8b0000,{t:'s'}),
@@ -1601,6 +1747,7 @@ function sync(map,list,make,upd,kill){
 }
 function clearView(){
   for(const m of[VE,VC,VQ,VZ])for(const o of m.values()){scene.remove(o.mesh);if(o.own)o.mesh.material.dispose();}
+  for(const k in INST)INST[k].count=0;coinInst.count=0;
   for(const o of VP.values())killPlayerView(o);
   for(const o of VO.values()){scene.remove(o.mesh);scene.remove(o.ring);o.tag.remove();}
   VE.clear();VC.clear();VQ.clear();VZ.clear();VP.clear();VO.clear();
@@ -1665,13 +1812,22 @@ function processEvents(V){
   }}
 }
 function makePlayerView(it){
+  petGeos();
   const g=makeHeroMesh(it[1],it[26]);scene.add(g);
   const sh=new THREE.Mesh(flatCircle,shadowMat);sh.scale.setScalar(it[1]==='libso'?1.4:it[1]==='misa'?0.8:0.6);scene.add(sh);
   const tag=document.createElement('div');tag.className='tag';$('tags').appendChild(tag);
   const bub=document.createElement('div');bub.className='bubble';$('tags').appendChild(bub);
-  return{g,sh,tag,bub,bubT:0,orb:[],aura:[],rot:it[5],walk:0,spin:0,hero:it[1],data:it};
+  let pet=null;if(it[27]&&PET_GEO[it[27]]){pet=new THREE.Mesh(PET_GEO[it[27]],vcMat);pet.scale.setScalar(it[27]==='holub'?0.6:0.65);pet.position.copy(g.position);scene.add(pet);}
+  return{g,sh,tag,bub,bubT:0,orb:[],aura:[],rot:it[5],walk:0,spin:0,hero:it[1],data:it,pet};
 }
-function killPlayerView(o){scene.remove(o.g);scene.remove(o.sh);for(const m of o.orb)scene.remove(m);for(const m of o.aura)scene.remove(m);o.tag.remove();o.bub.remove();}
+const PET_GEO={};
+function petGeos(){if(PET_GEO.pes)return;for(const k of['pes','holub']){if(!ENEMY_GEO[k])ENEMY_GEO[k]=buildModel(ENEMY_PARTS[k]);PET_GEO[k]=ENEMY_GEO[k];}
+  PET_GEO.kocka=buildModel([B([0.4,0.4,0.9],[0,0.45,0],0xff9800),B([0.38,0.36,0.36],[0,0.75,0.5],0xff9800),B([0.1,0.16,0.06],[-0.12,0.98,0.5],0xe65100,{t:'k'}),B([0.1,0.16,0.06],[0.12,0.98,0.5],0xe65100,{t:'k'}),
+    B([0.06,0.06,0.03],[-0.08,0.8,0.69],0x111111),B([0.06,0.06,0.03],[0.08,0.8,0.69],0x111111),B([0.08,0.08,0.6],[0,0.75,-0.6],0xff9800,{rx:-0.8}),
+    B([0.1,0.3,0.1],[-0.12,0.15,0.3],0xe65100),B([0.1,0.3,0.1],[0.12,0.15,0.3],0xe65100),B([0.1,0.3,0.1],[-0.12,0.15,-0.3],0xe65100),B([0.1,0.3,0.1],[0.12,0.15,-0.3],0xe65100)]);
+  PET_GEO.krecek=buildModel([B([0.6,0.5,0.7],[0,0.3,0],0xd7a86e,{t:'s'}),B([0.2,0.16,0.08],[-0.14,0.55,0.18],0xd7a86e,{t:'s'}),B([0.2,0.16,0.08],[0.14,0.55,0.18],0xd7a86e,{t:'s'}),
+    B([0.06,0.06,0.03],[-0.1,0.38,0.34],0x111111),B([0.06,0.06,0.03],[0.1,0.38,0.34],0x111111),B([0.3,0.2,0.2],[0,0.22,0.28],0xffffff,{t:'s'})]);}
+function killPlayerView(o){if(o.pet)scene.remove(o.pet);scene.remove(o.g);scene.remove(o.sh);for(const m of o.orb)scene.remove(m);for(const m of o.aura)scene.remove(m);o.tag.remove();o.bub.remove();}
 function updPlayerView(o,it,dt){
   const me=it[0]===myId;let x=it[2],y=it[3],z=it[4],face=it[5],f=it[11];
   if(me&&MODE==='client'&&LP&&!(f&8)){x=LP.x;y=LP.y;z=LP.z;face=LP.face;f=(f&~3)|(LP.moving?1:0)|(LP.slideT>0?2:0);}
@@ -1700,27 +1856,36 @@ function updPlayerView(o,it,dt){
   if(hasAura&&!o.aura.length){const m=new THREE.Mesh(flatCircle,new THREE.MeshBasicMaterial({color:0x8fd14f,transparent:true,opacity:.22,depthWrite:false}));
     const rg=new THREE.Mesh(ringGeo,new THREE.MeshBasicMaterial({color:0x6fbf2f,transparent:true,opacity:.5,depthWrite:false}));scene.add(m);scene.add(rg);o.aura.push(m,rg);}
   for(const m of o.aura){m.visible=!!hasAura;if(hasAura){m.position.set(g.position.x,terrainH(g.position.x,g.position.z)+0.06,g.position.z);m.scale.setScalar((wp?(2.4+0.35*(wp[3]?9:wp[1]))*(wp[3]?1.25:1):2.3)*it[12]*(1+Math.sin(vt*6)*0.03));}}
+  if(o.pet){const back=1.6,px=g.position.x-Math.sin(o.rot+0.8)*back,pz=g.position.z-Math.cos(o.rot+0.8)*back,k2=1-Math.exp(-dt*6);
+    o.pet.position.x+=(px-o.pet.position.x)*k2;o.pet.position.z+=(pz-o.pet.position.z)*k2;
+    o.pet.position.y=terrainH(o.pet.position.x,o.pet.position.z)+(it[27]==='holub'?2.2+Math.sin(vt*3)*0.3:Math.abs(Math.sin(vt*9))*0.12);o.pet.rotation.y=o.rot;o.pet.visible=!dead;}
   o.data=it;
 }
 function view(S,dt){
   vframe++;lastS=S;const lk=MODE==='client'?1-Math.exp(-dt*14):1;
-  sync(VE,S.E,it=>{const def=ETYPES[EKEYS[it[1]]];if(!def)return null;if(!ENEMY_GEO[def.geo])ENEMY_GEO[def.geo]=buildModel(ENEMY_PARTS[def.geo]);
-      const mat=new THREE.MeshLambertMaterial({vertexColors:true}),mesh=new THREE.Mesh(ENEMY_GEO[def.geo],mat),el=!!(it[5]&4);mesh.scale.setScalar(def.scale*(el?1.3:1));scene.add(mesh);
-      return{mesh,mat,def,own:true,el,ph:(it[0]%100)*0.063};},
+  sync(VE,S.E,it=>{const def=ETYPES[EKEYS[it[1]]];if(!def)return null;instFor(def.geo);
+      const mesh=new THREE.Object3D(),el=!!(it[5]&4);mesh.scale.setScalar(def.scale*(el?1.3:1));
+      return{obj:mesh,mesh,def,el,ph:(it[0]%100)*0.063,fl:0};},
     (o,it)=>{const m=o.mesh,k=o.fresh?1:lk;m.position.x+=(it[2]-m.position.x)*k;m.position.z+=(it[3]-m.position.z)*k;
       const st=it[5]&8,truck=o.def.ai==='truck';m.position.y=terrainH(m.position.x,m.position.z)+(st||truck||o.def.static?0:o.def.reaper?0.4+Math.sin(vt*3)*0.3:Math.abs(Math.sin(vt*10+o.ph))*0.15*o.def.scale);m.rotation.y=it[4]+((it[5]&16)?Math.PI:0);if(o.def.static)m.rotation.y=it[4];m.rotation.z=st?0.35:truck||o.def.static?0:Math.sin(vt*12+o.ph)*0.08;
-      if(it[5]&1)o.mat.emissive.setRGB(0.9,0.9,0.9);else if(it[5]&2)o.mat.emissive.setRGB(0.5,0,0);else if(o.el)o.mat.emissive.setRGB(0.4,0.3,0.0);else if(st)o.mat.emissive.setRGB(0.15,0.15,0.4);else o.mat.emissive.setRGB(0,0,0);},
-    o=>{scene.remove(o.mesh);o.mat.dispose();});
-  sync(VC,S.C,it=>{const kind=CKINDS[it[1]],mesh=kind==='coin'?new THREE.Mesh(coinGeo,coinMat):new THREE.Mesh(kind==='chest'?chestGeo:kind==='loot'?lootGeo:kind==='gold'?cashGeo:parekGeo,vcMat);scene.add(mesh);return{mesh,kind,ph:rand(0,6)};},
+      o.fl=it[5];},
+    o=>{});
+  for(const k in INST)INST[k].count=0;
+  for(const o of VE.values()){const m=INST[o.def.geo];if(!m||m.count>=700)continue;o.mesh.updateMatrix();m.setMatrixAt(m.count,o.mesh.matrix);
+    const f=o.fl;if(f&1)_ic.setRGB(3,3,3);else if(f&2)_ic.setRGB(2.2,0.6,0.6);else if(o.el)_ic.setRGB(1.7,1.35,0.45);else if(f&8)_ic.setRGB(0.7,0.7,1.7);else _ic.setRGB(1,1,1);
+    m.setColorAt(m.count,_ic);m.count++;}
+  for(const k in INST){INST[k].instanceMatrix.needsUpdate=true;if(INST[k].instanceColor)INST[k].instanceColor.needsUpdate=true;}
+  sync(VC,S.C,it=>{const kind=CKINDS[it[1]],mesh=kind==='coin'?new THREE.Object3D():new THREE.Mesh(kind==='chest'?chestGeo:kind==='loot'?lootGeo:kind==='gold'?cashGeo:parekGeo,vcMat);if(kind!=='coin')scene.add(mesh);return{mesh,kind,ph:rand(0,6)};},
     (o,it)=>{const m=o.mesh,k=o.fresh?1:lk;m.position.x+=(it[2]-m.position.x)*k;m.position.z+=(it[3]-m.position.z)*k;o.ph+=dt*4;
       const th=terrainH(m.position.x,m.position.z);if(o.kind==='coin'){m.rotation.y=o.ph;m.position.y=th+0.5+Math.sin(o.ph)*0.12;}else{m.rotation.y+=dt*(o.kind==='loot'||o.kind==='gold'?3:1.5);m.position.y=th+(o.kind==='loot'||o.kind==='gold'?0.35+Math.sin(o.ph)*0.15:0.2);}},
     o=>scene.remove(o.mesh));
+  coinInst.count=0;for(const o of VC.values()){if(o.kind!=='coin'||coinInst.count>=500)continue;o.mesh.updateMatrix();coinInst.setMatrixAt(coinInst.count++,o.mesh.matrix);}coinInst.instanceMatrix.needsUpdate=true;
   sync(VQ,S.Q,it=>{const tp=QTYPES[it[1]];if(!tp)return null;
       const mesh=tp==='note'?new THREE.Mesh(noteGeo,noteMat):tp==='doc'?new THREE.Mesh(noteGeo,docMat):tp==='wave'?new THREE.Mesh(waveGeo,waveMat):
-        new THREE.Mesh({cleaver:cleaverGeo,spit:spitGeo,kb:kbGeo,knedlik:knedlikGeo,pivo:mugGeo,stamp:stampGeo,polevka:soupGeo,ball:ballGeo,mobil:mobilGeo,petarda:petGeo}[tp],vcMat);
+        new THREE.Mesh({bus:busGeo,balik:balikGeo,pellet:pelletGeo,snow:snowGeo,cleaver:cleaverGeo,spit:spitGeo,kb:kbGeo,knedlik:knedlikGeo,pivo:mugGeo,stamp:stampGeo,polevka:soupGeo,ball:ballGeo,mobil:mobilGeo,petarda:petGeo}[tp],vcMat);
       if(tp==='stamp')mesh.scale.setScalar(it[5]);scene.add(mesh);return{mesh,tp};},
     (o,it)=>{const m=o.mesh,k=o.fresh?1:lk;m.position.x+=(it[2]-m.position.x)*k;m.position.y+=(it[3]+terrainH(it[2],it[4])-m.position.y)*k;m.position.z+=(it[4]-m.position.z)*k;
-      if(o.tp==='note'||o.tp==='kb'||o.tp==='doc'||o.tp==='mobil'||o.tp==='cleaver')m.rotation.y+=dt*18;else if(o.tp==='wave')m.rotation.y+=dt*3;else if(o.tp!=='stamp'&&o.tp!=='ball')m.rotation.x+=dt*10;},
+      if(o.tp==='bus'){m.rotation.y=it[6]||0;m.scale.setScalar(it[5]||1);}else if(o.tp==='note'||o.tp==='kb'||o.tp==='doc'||o.tp==='mobil'||o.tp==='cleaver'||o.tp==='pellet')m.rotation.y+=dt*18;else if(o.tp==='wave')m.rotation.y+=dt*3;else if(o.tp!=='stamp'&&o.tp!=='ball')m.rotation.x+=dt*10;},
     o=>scene.remove(o.mesh));
   sync(VZ,S.Z,it=>{const kind=ZKINDS[it[1]];let mesh;
       if(kind!=='smoke'){mesh=new THREE.Mesh(flatCircle,new THREE.MeshBasicMaterial({color:{pivo:0xf5c542,polevka:0xd68a3a,voda:0x8fd8ff,sliny:0x9ccc65}[kind],transparent:true,opacity:.5,depthWrite:false}));mesh.position.set(it[2],terrainH(it[2],it[3])+(kind==='voda'?0.035:0.04),it[3]);mesh.scale.setScalar(it[4]);}
@@ -1729,7 +1894,7 @@ function view(S,dt){
     (o,it)=>{o.mesh.material.opacity=it[5];},
     o=>{scene.remove(o.mesh);o.mesh.material.dispose();});
   sync(VP,S.P,makePlayerView,(o,it)=>updPlayerView(o,it,dt),killPlayerView);
-  sync(VO,S.O||[],it=>{const kind=OKINDS[it[1]];if(!kind)return null;const mesh=new THREE.Mesh(OBJ_GEO[kind],vcMat);mesh.position.set(it[2],terrainH(it[2],it[3]),it[3]);scene.add(mesh);
+  sync(VO,S.O||[],it=>{const kind=OKINDS[it[1]];if(!kind)return null;const mesh=new THREE.Mesh(kind==='truhla'&&curMap&&curMap.id==='vanoce'?OBJ_GEO.darekBig:OBJ_GEO[kind],vcMat);mesh.position.set(it[2],terrainH(it[2],it[3]),it[3]);scene.add(mesh);
       const ring=new THREE.Mesh(ringGeo,new THREE.MeshBasicMaterial({color:objRingMat[kind],transparent:true,opacity:.7,depthWrite:false}));ring.position.set(it[2],terrainH(it[2],it[3])+0.07,it[3]);ring.scale.setScalar(OBJS[kind].rad||2.2);scene.add(ring);
       const tag=document.createElement('div');tag.className='otag';$('tags').appendChild(tag);return{mesh,ring,tag,kind,prog:0};},
     (o,it)=>{o.prog=it[4];o.mesh.rotation.y=Math.sin(vt)*0.2;o.ring.scale.setScalar((OBJS[o.kind].rad||2.2)+Math.sin(vt*4)*0.15);o.x=it[2];o.z=it[3];},
@@ -1747,11 +1912,11 @@ function overlays(dt,run){
     if(s){o.bub.style.left=s[0]+'px';o.bub.style.top=(s[1]-(MODE==='solo'?0:22))+'px';}
     const it=o.data,showTag=MODE!=='solo'&&s;o.tag.style.display=showTag?'block':'none';
     if(showTag){o.tag.style.left=s[0]+'px';o.tag.style.top=s[1]+'px';const dead=it[11]&8;
-      o.tag.textContent=it[16]+(dead?(it[19]>0?' · oživuji '+Math.round(it[19]/3*100)+' %':' 💀'):'');o.tag.className='tag'+(it[0]===myId?' me':'')+(dead?' dead':'');}
+      o.tag.textContent=it[16]+(dead?(it[19]>0?' · oživuji '+Math.round(it[19]/3*100)+' %':' 💀'):'');o.tag.className='tag'+(it[0]===myId?' me':lastS&&lastS.pv?' rival':'')+(dead?' dead':'');}
   }
   const meP=lastS&&lastS.P.find(q=>q[0]===myId);
   for(const o of VO.values()){const s=toScreen(o.x,terrainH(o.x,o.z)+3.4,o.z);o.tag.style.display=s?'block':'none';
-    if(s){o.tag.style.left=s[0]+'px';o.tag.style.top=s[1]+'px';const od=OBJS[o.kind],cost=o.kind==='truhla'?(meP?meP[25]:8):od.cost;o.tag.textContent=od.icon+' '+od.name+(cost?' · '+cost+' 💵':'')+(o.prog>0?' · '+Math.min(100,Math.round(o.prog/(od.need||1.2)*100))+' %':'');}}
+    if(s){o.tag.style.left=s[0]+'px';o.tag.style.top=s[1]+'px';const od=o.kind==='truhla'&&curMap&&curMap.id==='vanoce'?{icon:'🎁',name:'Dárek'}:OBJS[o.kind],cost=o.kind==='truhla'?(meP?meP[25]:8):od.cost;o.tag.textContent=od.icon+' '+od.name+(cost?' · '+cost+' 💵':'')+(o.prog>0?' · '+Math.min(100,Math.round(o.prog/(od.need||1.2)*100))+' %':'');}}
   if(bannerT>0){bannerT-=dt;if(bannerT<=0)$('banner').style.opacity=0;}
   if(lootT>0){lootT-=dt;if(lootT<=0)$('loot').style.opacity=0;}
 }
@@ -1769,8 +1934,8 @@ function applyEnv(S,dt){
   _c.copy(envBase.bg).lerp(_rainC,envMix.lijak*0.7).lerp(_dark,envMix.tma*0.85);scene.background.copy(_c);scene.fog.color.copy(_c);
   scene.fog.near=envBase.near*(1-envMix.tma*0.75)*(1-envMix.lijak*0.4);scene.fog.far=envBase.far*(1-envMix.tma*0.65)*(1-envMix.lijak*0.3);
   hemi.intensity=0.62*(1-envMix.tma*0.75)*(1-envMix.lijak*0.25);sun.intensity=0.6*(1-envMix.tma*0.85)*(1-envMix.lijak*0.4);
-  rain.visible=envMix.lijak>0.05;
-  if(rain.visible){rain.position.copy(camera.position);rain.position.y-=8;for(let i=1;i<RN*3;i+=3){rainPos[i]-=dt*40;if(rainPos[i]<-25)rainPos[i]+=50;}rainGeo.attributes.position.needsUpdate=true;}
+  const snow=curMap&&curMap.id==='vanoce';rain.visible=snow||envMix.lijak>0.05;rain.material.color.setHex(snow?0xffffff:0xaac8ff);rain.material.size=snow?0.3:0.12;
+  if(rain.visible){rain.position.copy(camera.position);rain.position.y-=8;const fs=snow&&envMix.lijak<0.5?5:40;for(let i=1;i<RN*3;i+=3){rainPos[i]-=dt*fs;if(snow)rainPos[i-1]+=Math.sin(vt+i)*dt*0.5;if(rainPos[i]<-25)rainPos[i]+=50;}rainGeo.attributes.position.needsUpdate=true;}
 }
 /* minimapa */
 let mmT=0,mmBase=null,mmMap=null;
@@ -1782,7 +1947,7 @@ function drawMinimap(S,dt){
     b.fillStyle='rgba(60,170,230,.7)';for(const p of(curMap&&curMap.id==='koupaliste'?POOLS:[]))b.fillRect(tx(p.x-p.hw),tx(p.z-p.hd),p.hw*2*sc,p.hd*2*sc);}
   g.drawImage(mmBase,0,0);
   g.fillStyle='#ff4d4d';for(let i=0;i<S.E.length;i+=2){const e=S.E[i];if(ETYPES[EKEYS[e[1]]].static)continue;g.fillRect(tx(e[2])-1,tx(e[3])-1,2,2);}
-  const oc={truhla:'#ffd400',nabijeci:'#7fe8ff',chamtivost:'#ff2a2a',automat:'#ffd400',kiosek:'#4fb3ff',lavicka:'#b46bff'};
+  const oc={truhla:curMap&&curMap.id==='vanoce'?'#4caf50':'#ffd400',nabijeci:'#7fe8ff',chamtivost:'#ff2a2a',automat:'#ffd400',kiosek:'#4fb3ff',lavicka:'#b46bff'};
   for(const o of S.O||[]){g.fillStyle=oc[OKINDS[o[1]]]||'#fff';g.beginPath();g.arc(tx(o[2]),tx(o[3]),3.2,0,7);g.fill();}
   if(S.B){for(const e of S.E){const d=ETYPES[EKEYS[e[1]]];if(d.boss||d.reaper){g.fillStyle=d.reaper?'#000':'#ff0000';g.strokeStyle='#fff';g.beginPath();g.arc(tx(e[2]),tx(e[3]),5,0,7);g.fill();g.stroke();}}}
   for(const p of S.P){g.fillStyle=p[0]===myId?'#7dff8a':'#ffd400';g.beginPath();g.arc(tx(p[2]),tx(p[3]===undefined?0:p[4]),4,0,7);g.fill();}
@@ -1798,7 +1963,7 @@ function hud(S){
     '<span class="slot emp">'+'▫'.repeat(Math.max(0,(me[23]|0)-me[14].length))+'</span>'+
     Object.entries(me[15]||{}).map(([id,n])=>PASSIVES[id]?`<span class="slot">${PASSIVES[id].icon} ${n|0}</span>`:'').join('')+'<span class="slot emp">'+'▫'.repeat(Math.max(0,(me[24]|0)-Object.keys(me[15]||{}).length))+'</span>'+
     '<br>'+Object.entries(me[22]||{}).map(([id,n])=>ITEMS[id]?`<span class="slot it" title="${ITEMS[id].name}: ${ITEMS[id].desc}">${ITEMS[id].icon}${n>1?' '+n:''}</span>`:'').join('');}
-  const stt=[];if(S.tr>1)stt.push(TIERS[S.tr-1].name);if(S.df>1.001)stt.push('😈 Obtížnost +'+Math.round((S.df-1)*100)+' %');if(S.wn)stt.push(S.rp>0?'🏆 Vyhráno · Smrtka za '+S.rp+' s':'☠ Nekonečný režim');if(S.cu)stt.push('☠ Prokletí '+S.cu+' s');if(S.W){const k=EVKEYS[S.W[0]];stt.push({tma:'🌑 Výpadek proudu',lijak:'🌧️ Liják',koruny:'🪙 Dvojité koruny'}[k]+' '+Math.ceil(S.W[1])+' s');}
+  const stt=[];if(S.pv)stt.push('⚔ PvP · zbývá '+S.P.filter(q=>!(q[11]&8)).length+' hráčů');if(S.tr>1)stt.push(TIERS[S.tr-1].name);if(S.df>1.001)stt.push('😈 Obtížnost +'+Math.round((S.df-1)*100)+' %');if(S.wn)stt.push(S.rp>0?'🏆 Vyhráno · Smrtka za '+S.rp+' s':'☠ Nekonečný režim');if(S.cu)stt.push('☠ Prokletí '+S.cu+' s');if(S.W){const k=EVKEYS[S.W[0]];stt.push({tma:'🌑 Výpadek proudu',lijak:'🌧️ Liják',koruny:'🪙 Dvojité koruny'}[k]+' '+Math.ceil(S.W[1])+' s');}
   $('status').textContent=stt.join(' · ');
   $('bossbar').classList.toggle('hidden',!S.B);
   setMusic(S.B?'boss':(curMap?curMap.id:'sidliste'),true);
@@ -1809,19 +1974,20 @@ function hud(S){
 let selHero='kotlar',selMap='sidliste',selTier=1,lastChoices=null;
 const myName=()=>cleanName($('nameIn').value);
 function toast(m){const t=$('toast');t.textContent=m;t.classList.remove('hidden');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.add('hidden'),5000);}
-function hideAll(){['menu','lobby','levelup','pause','over','board','hud','shop','statsM','settings','tut','cloud'].forEach(i=>$(i).classList.add('hidden'));uiChoice=false;paused=false;}
-function enterPlay(){hideAll();clearView();invKey='';ensureAudio();setMusic(curMap?curMap.id:'sidliste',true);$('hud').classList.remove('hidden');$('help').textContent=MODE==='solo'?'Mezerník 2× = dvojskok · P pauza · M zvuk':'Mezerník 2× = dvojskok · při výběru vylepšení se hra všem zastaví · stůj u padlého kámoše 3 s a oživíš ho · M zvuk';}
-function toMenu(){G=null;LP=null;state='menu';setMusic('sidliste',false);hideAll();clearView();applyEnv(null,1);buildWorld(selMap,4242);renderMenu();$('menu').classList.remove('hidden');}
+function hideAll(){['menu','lobby','levelup','pause','over','board','hud','shop','statsM','settings','tut','cloud','perkM'].forEach(i=>$(i).classList.add('hidden'));uiChoice=false;paused=false;}
+function enterPlay(){hideAll();clearView();invKey='';$('touchUI').classList.toggle('hidden',!IS_TOUCH);ensureAudio();setMusic(curMap?curMap.id:'sidliste',true);$('hud').classList.remove('hidden');$('help').textContent=MODE==='solo'?'Mezerník 2× = dvojskok · P pauza · M zvuk':'Mezerník 2× = dvojskok · při výběru vylepšení se hra všem zastaví · stůj u padlého kámoše 3 s a oživíš ho · M zvuk';}
+function toMenu(){G=null;LP=null;state='menu';$('touchUI').classList.add('hidden');setMusic('sidliste',false);hideAll();clearView();applyEnv(null,1);buildWorld(selMap,4242);renderMenu();$('menu').classList.remove('hidden');}
 function startSolo(hero){if(hero)selHero=hero;if(!heroUnlocked(selHero))selHero='kotlar';if(!mapUnlocked(selMap))selMap='sidliste';leaveNet();MODE='solo';myId='p0';
-  if(!tierUnlocked(selMap,selTier))selTier=1;buildWorld(selMap,(Math.random()*1e9)|0);newGame([{id:'p0',name:myName(),hero:selHero,meta:SAVE.up,skin:mySkin()}],selMap,selTier);state='play';enterPlay();
+  if(!tierUnlocked(selMap,selTier))selTier=1;buildWorld(selMap,(Math.random()*1e9)|0);newGame([{id:'p0',name:myName(),hero:selHero,meta:myMeta(),skin:mySkin()}],selMap,selTier);state='play';enterPlay();
   emit({k:'ban',t:'PŘEŽIJ: '+MAP_BY_ID[selMap].name.toUpperCase()+'!',d:2});say(G.players[0],G.players[0].hero.quotes[0]);}
-function startHostGame(){if(MODE!=='host'||state!=='lobby')return;const seed=(Math.random()*1e9)|0;buildWorld(selMap,seed);newGame(lobby,selMap,selTier);G.seed=seed;state='play';enterPlay();
-  broadcast({t:'start',map:selMap,seed,tr:selTier});emit({k:'ban',t:'PŘEŽIJTE: '+MAP_BY_ID[selMap].name.toUpperCase()+'!',d:2});}
+function startHostGame(){if(MODE!=='host'||state!=='lobby')return;const seed=(Math.random()*1e9)|0;buildWorld(selMap,seed);newGame(lobby,selMap,selTier,selPvp&&lobby.length>1);G.seed=seed;state='play';enterPlay();
+  broadcast({t:'start',map:selMap,seed,tr:selTier,pvp:G.pvp?1:0});emit({k:'ban',t:G.pvp?'⚔ PVP ARÉNA: POSLEDNÍ PŘEŽIVŠÍ VYHRÁVÁ!':'PŘEŽIJTE: '+MAP_BY_ID[selMap].name.toUpperCase()+'!',d:3});}
 function showLobby(isHost){
   hideAll();$('lobby').classList.remove('hidden');$('lobbyCode').textContent=roomCode;$('startBtn').classList.toggle('hidden',!isHost);renderLobby();
 }
 function lobbyStatus(m){$('lobbyStatus').textContent=m;}
-function renderLobby(){const mm=MAP_BY_ID[MODE==='host'?selMap:lobbyMap]||MAPS[0];$('lobbyMap').textContent='Mapa: '+mm.icon+' '+mm.name+' · '+TIERS[(MODE==='host'?selTier:lobbyTier)-1].name;$('lobbyList').innerHTML=lobby.map((q,i)=>{const h=HERO_BY_ID[q.hero]||HEROES[0];return`<div class="lp"><img alt="" src="${PORT[h.id]||''}"><div><b>${esc(q.name)}</b>${i===0?' <span class="hostb">hostitel</span>':''}<br><span>${esc(h.name)}</span></div></div>`;}).join('');
+function renderLobby(){const mm=MAP_BY_ID[MODE==='host'?selMap:lobbyMap]||MAPS[0];$('lobbyMap').textContent='Mapa: '+mm.icon+' '+mm.name+' · '+TIERS[(MODE==='host'?selTier:lobbyTier)-1].name+' · '+((MODE==='host'?selPvp:lobbyPvp)?'⚔ PvP aréna':'🤝 Co-op');
+  $('modeRow').classList.toggle('hidden',MODE!=='host');$('modeCoop').classList.toggle('sel',!selPvp);$('modePvp').classList.toggle('sel',selPvp);$('lobbyList').innerHTML=lobby.map((q,i)=>{const h=HERO_BY_ID[q.hero]||HEROES[0];return`<div class="lp"><img alt="" src="${PORT[h.id]||''}"><div><b>${esc(q.name)}</b>${i===0?' <span class="hostb">hostitel</span>':''}<br><span>${esc(h.name)}</span></div></div>`;}).join('');
   $('startBtn').disabled=lobby.length<1;}
 let choiceRR=0,choiceBN=0;
 function cardHtml(c,i){
@@ -1868,25 +2034,27 @@ $('cards').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const
 $('rerollBtn').onclick=reroll;
 let lastOver=null;
 function showOver(win,tm,st,mode){
+  $('touchUI').classList.add('hidden');
   setMusic('sidliste',false);
   state='over';uiChoice=false;['hud','levelup','pause'].forEach(i=>$(i).classList.add('hidden'));
   const h=HERO_BY_ID[st.h]||HERO_BY_ID[selHero],M=MAP_BY_ID[st.m]||MAPS[0];
-  lastOver={name:myName(),hero:(h.name+' · '+M.name).slice(0,40),time_s:Math.floor(tm),score:st.s|0,kills:st.k|0,level:st.l|0,mode};
+  lastOver={name:myName(),hero:(h.name+' · '+(st.pv?'PvP ':'')+M.name).slice(0,40),time_s:Math.floor(tm),score:st.s|0,kills:st.k|0,level:st.l|0,mode};
   const before=new Set(HEROES.filter(q=>heroUnlocked(q.id)).map(q=>q.id).concat(MAPS.filter(m=>mapUnlocked(m.id)).map(m=>'map:'+m.id)));
-  const T=SAVE.st;T.games++;T.kills+=st.k|0;if(win)T.wins++;T.bossKills+=st.b|0;T.legend+=st.lg|0;T.maxLevel=Math.max(T.maxLevel,st.l|0);T.bestTime=Math.max(T.bestTime,Math.floor(tm));
+  const T=SAVE.st;T.games++;T.kills+=st.k|0;if(win&&!st.pv)T.wins++;T.bossKills+=st.b|0;T.legend+=st.lg|0;T.maxLevel=Math.max(T.maxLevel,st.l|0);T.bestTime=Math.max(T.bestTime,Math.floor(tm));
   T.maxKillsRun=Math.max(T.maxKillsRun,st.k|0);T.best=Math.max(T.best,st.s|0);const tier=clamp(st.t|0||1,1,3);if(win)SAVE.maps[M.id]=Math.max(SAVE.maps[M.id]|0,tier);
   for(const k in(st.kc||{}))if(ETYPES[k])SAVE.kc[k]=(SAVE.kc[k]|0)+(st.kc[k]|0);
   for(const e of(st.ev||[]))if(EVOS[e]&&!SAVE.evo.includes(e))SAVE.evo.push(e);
   for(const i of(st.it||[]))if(ITEMS[i]&&!SAVE.it.includes(i))SAVE.it.push(i);
-  if(win)SAVE.hw[h.id]=(SAVE.hw[h.id]|0)+1;
+  if(win)SAVE.hw[h.id]=(SAVE.hw[h.id]|0)+1;SAVE.st.chests=(SAVE.st.chests|0)+(st.ch|0);
+  const lvB=heroLevel(h.id),hxpGain=Math.round((st.k|0)/20+tm/10+(win?50:0));SAVE.hxp[h.id]=(SAVE.hxp[h.id]|0)+hxpGain;const lvA=heroLevel(h.id);
   const R0={nh:st.nh|0,ch:st.ch|0,gr:st.gr|0,el:st.el|0,fk:+st.fk||0,en:st.en|0,k:st.k|0,w:!!win,t:tier};const done=SAVE.ch[M.id]||(SAVE.ch[M.id]=[]);let chKn=0;const chNew=[];
   for(const c of CHALLENGES[M.id]||[])if(!done.includes(c.id)&&c.ok(R0)){done.push(c.id);chKn+=c.kn;chNew.push(c.t);}
   const kn=Math.round((st.s/150+(st.b|0)*10+(win?50:0))*TIERS[tier-1].kn*(1+0.1*(SAVE.up.sporitelna|0)))+chKn;SAVE.kn+=kn;writeSave();cloudSaveSoon();
   const fresh=HEROES.filter(q=>heroUnlocked(q.id)&&!before.has(q.id)).map(q=>q.name).concat(MAPS.filter(m=>mapUnlocked(m.id)&&!before.has('map:'+m.id)).map(m=>'mapa '+m.name));
-  $('overtitle').textContent=win?(MODE==='solo'?'VYHRÁL JSI!':'VYHRÁLI JSTE!'):'KONEC SMĚNY';
-  $('overtext').textContent=win?`${h.name} porazil bosse a ${M.name} má zase klid.`+((st.en|0)>5?` A pak vydržel ještě ${fmt(st.en)} proti Smrtce.`:''):pick(['Holubi vyhráli. Tentokrát.','Exekutor si odnesl i televizi.','Revizor chtěl vidět jízdenku.','Chybělo razítko.','Kuny sežraly kabely.']);
+  $('overtitle').textContent=st.pv?(st.pw?'🏆 VYHRÁL JSI ARÉNU!':'VYŘAZEN!'):win?(MODE==='solo'?'VYHRÁL JSI!':'VYHRÁLI JSTE!'):'KONEC SMĚNY';
+  $('overtext').textContent=st.pv?(st.pw?`Poslední přeživší! Vyřazení soupeři: ${st.pk|0}.`:`Vyřazení soupeři: ${st.pk|0}. Příště to vyjde!`):win?`${h.name} porazil bosse a ${M.name} má zase klid.`+((st.en|0)>5?` A pak vydržel ještě ${fmt(st.en)} proti Smrtce.`:''):pick(['Holubi vyhráli. Tentokrát.','Exekutor si odnesl i televizi.','Revizor chtěl vidět jízdenku.','Chybělo razítko.','Kuny sežraly kabely.']);
   $('overstats').innerHTML=[['Body',lastOver.score.toLocaleString('cs-CZ')],['Čas',fmt(tm)],['Zabito',lastOver.kills],['Úroveň',lastOver.level]].map(([a,b])=>`<div>${a}<b>${b}</b></div>`).join('');
-  $('overkn').innerHTML=`+${kn} 🥟 zlatých knedlíků <span>(celkem ${SAVE.kn})</span>`+(chNew.length?`<div class="unl">✅ Výzva splněna: ${chNew.map(esc).join(', ')}</div>`:'')+(fresh.length?`<div class="unl">🔓 Odemčeno: ${fresh.map(esc).join(', ')}</div>`:'');
+  $('overkn').innerHTML=`+${kn} 🥟 zlatých knedlíků <span>(celkem ${SAVE.kn})</span><div style="font-size:15px">${esc(h.name)}: +${hxpGain} XP hrdiny${lvA>lvB?` · <b style="color:#7dff8a">nová úroveň ${lvA}! Máš bod do dovedností 🌳</b>`:''}</div>`+(chNew.length?`<div class="unl">✅ Výzva splněna: ${chNew.map(esc).join(', ')}</div>`:'')+(fresh.length?`<div class="unl">🔓 Odemčeno: ${fresh.map(esc).join(', ')}</div>`:'');
   $('overName').value=myName();$('saveBtn').disabled=false;$('saveBtn').textContent='Uložit do žebříčku';$('saveMsg').textContent='';
   $('againBtn').classList.toggle('hidden',MODE==='client');$('againBtn').textContent=MODE==='host'?'Další kolo (stejná parta)':'Znovu';
   $('over').classList.remove('hidden');
@@ -1966,11 +2134,26 @@ addEventListener('keydown',e=>{
 });
 addEventListener('keyup',e=>{keys[e.key.toLowerCase()]=false;});
 addEventListener('blur',()=>{for(const k in keys)keys[k]=false;if(state==='play'&&MODE==='solo'&&$('pause').classList.contains('hidden'))togglePause();});
-let drag=false,lastX=0;
-renderer.domElement.addEventListener('pointerdown',e=>{drag=true;lastX=e.clientX;ensureAudio();});
-addEventListener('pointerup',()=>drag=false);
-addEventListener('pointermove',e=>{if(drag){yaw-=(e.clientX-lastX)*0.006*SET.cam;lastX=e.clientX;}});
+let drag=false,dragId=null,lastX=0;
+renderer.domElement.addEventListener('pointerdown',e=>{drag=true;dragId=e.pointerId;lastX=e.clientX;ensureAudio();});
+addEventListener('pointerup',e=>{if(e.pointerId===dragId)drag=false;});addEventListener('pointercancel',e=>{if(e.pointerId===dragId)drag=false;});
+addEventListener('pointermove',e=>{if(drag&&e.pointerId===dragId){yaw-=(e.clientX-lastX)*(e.pointerType==='touch'?0.01:0.006)*SET.cam;lastX=e.clientX;}});
 
+/* ================= DOTYKOVÉ OVLÁDÁNÍ ================= */
+const IS_TOUCH=(()=>{try{return matchMedia('(pointer: coarse)').matches||'ontouchstart' in window;}catch(e){return false;}})();
+if(IS_TOUCH)document.body.classList.add('touch');
+{
+  const joy=$('joy'),knob=$('joyKnob');let jid=null,cx=0,cy=0;
+  joy.addEventListener('pointerdown',e=>{jid=e.pointerId;const r=joy.getBoundingClientRect();cx=r.left+r.width/2;cy=r.top+r.height/2;joy.setPointerCapture(jid);touch.on=true;moveJoy(e);ensureAudio();});
+  function moveJoy(e){const R0=joy.clientWidth/2,dx=e.clientX-cx,dy=e.clientY-cy,d=Math.hypot(dx,dy),k=d>R0?R0/d:1;knob.style.transform=`translate(${dx*k}px,${dy*k}px)`;touch.x=dx*k/R0;touch.y=dy*k/R0;}
+  joy.addEventListener('pointermove',e=>{if(e.pointerId===jid)moveJoy(e);});
+  const end=e=>{if(e.pointerId!==jid)return;jid=null;touch.on=false;touch.x=touch.y=0;knob.style.transform='';};
+  joy.addEventListener('pointerup',end);joy.addEventListener('pointercancel',end);
+  const tap=(id,f)=>$(id).addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();ensureAudio();f();});
+  tap('tJump',()=>{if(state==='play'&&!uiChoice&&!paused)doJump(localMover());});
+  tap('tSlide',()=>{const m=localMover();if(state==='play'&&!uiChoice&&!paused&&m&&!m.dead&&m.slideCd<=0){m.slideT=0.35;m.slideCd=1.1;m.mom=Math.max(m.mom||1,1.9);m.sdx=Math.sin(m.face);m.sdz=Math.cos(m.face);}});
+  tap('tPause',()=>togglePause());
+}
 /* ================= SMYČKA ================= */
 let last=performance.now();
 function tick(dt){
@@ -2030,7 +2213,7 @@ function portraits(){
   return out;
 }
 const PORT=portraits();
-function renderMenu(){renderHeroes();renderMaps();$('knCount').textContent=SAVE.kn;}
+function renderMenu(){renderHeroes();renderMaps();renderPets();$('knCount').textContent=SAVE.kn;}
 function renderMaps(){
   $('maps').innerHTML=MAPS.map(m=>{const ok=mapUnlocked(m.id),prev=m.unlock&&MAP_BY_ID[m.unlock],won=SAVE.maps[m.id]|0,chs=CHALLENGES[m.id]||[],dn=SAVE.ch[m.id]||[];
     return`<button class="mapc${m.id===selMap?' sel':''}${ok?'':' locked'}" data-m="${m.id}" ${ok?'':'aria-disabled="true"'}><b>${m.icon} ${m.name}</b><span>${ok?m.desc:'🔒 Vyhraj mapu '+prev.name}</span>
@@ -2050,6 +2233,26 @@ function renderShop(){
 $('shopList').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;const k=b.dataset.k,it=SHOP[k],l=SAVE.up[k]|0;if(l>=it.max)return;const c=it.cost(l);
   if(SAVE.kn<c)return;SAVE.kn-=c;SAVE.up[k]=l+1;writeSave();cloudSaveSoon();sfx('lvl');renderShop();$('knCount').textContent=SAVE.kn;});
 $('shopBtn').onclick=()=>{renderShop();$('shop').classList.remove('hidden');};
+function renderPets(){
+  if(!petUnlocked(SAVE.petSel))SAVE.petSel='pes';
+  $('pets').innerHTML='<span class="tierh">Mazlíček:</span>'+Object.entries(PETS).map(([k,p])=>{const ok=petUnlocked(k);
+    return`<button class="petb${SAVE.petSel===k?' sel':''}" data-p="${k}" ${ok?'':'disabled'} title="${p.desc||''}${ok?'':' · 🔒 '+p.t}">${p.icon} ${p.name}${ok?'':' 🔒'}</button>`;}).join('');
+}
+$('pets').addEventListener('click',e=>{const b=e.target.closest('.petb');if(!b||b.disabled)return;SAVE.petSel=b.dataset.p;writeSave();cloudSaveSoon();renderPets();toast(PETS[b.dataset.p].icon+' '+PETS[b.dataset.p].name+(PETS[b.dataset.p].desc?': '+PETS[b.dataset.p].desc:''));});
+let perkHero='kotlar';
+function renderPerks(){
+  const h=HERO_BY_ID[perkHero],lv=heroLevel(perkHero),pts=lv-perkSpent(perkHero),cur=SAVE.perks[perkHero]||{},xp=SAVE.hxp[perkHero]|0,next=lv>=10?null:40*(lv+1)*(lv+1);
+  $('perkTitle').textContent='🌳 '+h.name;
+  $('perkInfo').innerHTML=`Úroveň hrdiny <b>${lv}</b>/10 · XP ${xp}${next?' / '+next:''} · volné body: <b style="color:#7dff8a">${pts}</b><br><span style="font-size:13px;opacity:.8">XP hrdiny dostáváš za každou hru (za zabití, čas a výhru).</span>`;
+  $('perkList').innerHTML=PERKS.map(p=>{const r=cur[p.id]|0;return`<div class="si"><span class="ic">${p.icon}</span><div><b>${p.name}</b> <span class="lvl">${r}/${p.max}</span><br><span class="ds">${p.desc} za úroveň</span></div>
+    <button data-k="${p.id}" ${r>=p.max||pts<=0?'disabled':''}>${r>=p.max?'MAX':'+1'}</button></div>`;}).join('');
+}
+$('perkList').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;const pd=PERKS.find(p=>p.id===b.dataset.k),cur=SAVE.perks[perkHero]=SAVE.perks[perkHero]||{};
+  if(heroLevel(perkHero)-perkSpent(perkHero)<=0||(cur[pd.id]|0)>=pd.max)return;cur[pd.id]=(cur[pd.id]|0)+1;writeSave();cloudSaveSoon();sfx('lvl');renderPerks();renderHeroes();});
+$('perkReset').onclick=()=>{SAVE.perks[perkHero]={};writeSave();cloudSaveSoon();renderPerks();renderHeroes();};
+$('perkClose').onclick=()=>{$('perkM').classList.add('hidden');};
+$('modeCoop').onclick=()=>{selPvp=false;broadcastLobby();};
+$('modePvp').onclick=()=>{selPvp=true;broadcastLobby();};
 $('tiers').addEventListener('click',e=>{const b=e.target.closest('.tierb');if(!b||b.disabled)return;selTier=+b.dataset.t;renderMaps();});
 function renderStats(){
   const T=SAVE.st,ek=Object.keys(ETYPES).filter(k=>!ETYPES[k].static&&!ETYPES[k].reaper);
@@ -2114,11 +2317,12 @@ function renderHeroes(){
   if(!heroUnlocked(selHero))selHero='kotlar';
   $('heroes').innerHTML=HEROES.map(h=>{const ok=heroUnlocked(h.id);
     return`<div class="hero${h.id===selHero?' sel':''}${ok?'':' locked'}" role="button" tabindex="0" data-id="${h.id}"><img alt="${h.name}" src="${PORT[h.id]||''}"><b>${h.name}</b><span class="q">„${h.quotes[0]}“</span><span class="d">${h.desc}</span>
-      ${ok?`<span class="w">Startovní zbraň: ${WEAPONS[h.weapon].icon} ${WEAPONS[h.weapon].name}</span><span class="skins">${Object.entries(SKINS).map(([k,sk])=>{const own=skinOwned(h.id,k),sel=(SAVE.skinSel[h.id]||'normal')===k;
+      ${ok?`<span class="w">Startovní zbraň: ${WEAPONS[h.weapon].icon} ${WEAPONS[h.weapon].name}</span><button class="perkb" data-h="${h.id}">🌳 Úroveň ${heroLevel(h.id)}${heroLevel(h.id)-perkSpent(h.id)>0?' · '+(heroLevel(h.id)-perkSpent(h.id))+' bod':''}</button><span class="skins">${Object.entries(SKINS).map(([k,sk])=>{const own=skinOwned(h.id,k),sel=(SAVE.skinSel[h.id]||'normal')===k;
         return`<button class="skb${sel?' sel':''}${own?'':' lk'}" data-h="${h.id}" data-s="${k}" title="${sk.name}${own?'':sk.price?' · koupit za '+sk.price+' 🥟':' · '+sk.how}">${sk.icon}</button>`;}).join('')}</span>`:`<span class="lockt">🔒 ${UNLOCK[h.id]?UNLOCK[h.id].t:''}</span><button class="buyh" data-h="${h.id}" ${SAVE.kn<HERO_PRICE?'disabled':''}>nebo odemknout za ${HERO_PRICE} 🥟</button>`}</div>`;}).join('');
   $('selName').textContent=HERO_BY_ID[selHero].name;
 }
-$('heroes').addEventListener('click',e=>{const sb=e.target.closest('.skb');if(sb){e.stopPropagation();const h=sb.dataset.h,k=sb.dataset.s,sk=SKINS[k];
+$('heroes').addEventListener('click',e=>{const pb=e.target.closest('.perkb');if(pb){e.stopPropagation();perkHero=pb.dataset.h;renderPerks();$('perkM').classList.remove('hidden');return;}
+  const sb=e.target.closest('.skb');if(sb){e.stopPropagation();const h=sb.dataset.h,k=sb.dataset.s,sk=SKINS[k];
     if(!skinOwned(h,k)){if(sk.price&&SAVE.kn>=sk.price){SAVE.kn-=sk.price;(SAVE.skins[h]=SAVE.skins[h]||[]).push(k);toast('Koupeno: '+sk.name+' skin');sfx('chest');}else{toast(sk.price?'Skin '+sk.name+' stojí '+sk.price+' 🥟':'🔒 '+sk.name+': '+sk.how);return;}}
     SAVE.skinSel[h]=k;selHero=h;writeSave();cloudSaveSoon();renderMenu();return;}
   const bb=e.target.closest('.buyh');if(bb){const id=bb.dataset.h;if(SAVE.kn>=HERO_PRICE&&!heroUnlocked(id)){SAVE.kn-=HERO_PRICE;SAVE.unl.push(id);writeSave();cloudSaveSoon();sfx('lvl');selHero=id;renderMenu();toast('Odemčeno: '+HERO_BY_ID[id].name);}return;}
@@ -2127,7 +2331,7 @@ $('heroes').addEventListener('keydown',e=>{if(e.key==='Enter'){const b=e.target.
 $('heroes').addEventListener('dblclick',e=>{const b=e.target.closest('.hero');if(b&&heroUnlocked(b.dataset.id)){selHero=b.dataset.id;ensureAudio();startSolo();}});
 buildWorld(selMap,4242);renderMenu();
 
-window.__cols=()=>colliders;window.__yawSet=v=>{yaw=v;};window.__game={get SAVE(){return SAVE},buildWorld,get colliders(){return colliders.length},set selMap(v){selMap=v},set selTier(v){selTier=v},set selHero(v){selHero=v},reroll,banCard,get state(){return state},get G(){return G},get ui(){return uiChoice},get mode(){return MODE},startSolo,tick,choose,hostGame,joinGame,startHostGame,
+window.__cols=()=>colliders;window.__yawSet=v=>{yaw=v;};window.__game={get lastS(){return lastS},set selPvp(v){selPvp=v},renderPerks,set perkHero(v){perkHero=v},get SAVE(){return SAVE},buildWorld,get colliders(){return colliders.length},set selMap(v){selMap=v},set selTier(v){selTier=v},set selHero(v){selHero=v},reroll,banCard,get state(){return state},get G(){return G},get ui(){return uiChoice},get mode(){return MODE},startSolo,tick,choose,hostGame,joinGame,startHostGame,
   get code(){return roomCode},get lobby(){return lobby},get CS(){return CS},keys};
 requestAnimationFrame(frame);
 }
