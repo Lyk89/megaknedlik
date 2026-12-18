@@ -45,6 +45,9 @@ Na začátku jsou odemčení 4 hrdinové, ostatní se odemykají výzvami nebo z
 | Řidič autobusu | autobus MHD, který projede davem | vyhraj Okresní nádraží |
 | Paní z pošty | balík, ze kterého se rozletí dopisy | otevři celkem 30 truhel |
 | Prodavačka z večerky | drobné jako brokovnice | vyhraj Tržnici |
+| Rybář Pepa | udice, přitahuje nepřátele, „Záběr!“ | vyhraj Koupaliště |
+| Instalatér Mirek | hasák jako bumerang, při skluzu teče voda | odehraj 25 her |
+| Paní s ježečky | dva ježečci, koušou a střílejí bodliny | vyhraj Školní hřiště |
 
 ### Strom dovedností
 Každý hrdina sbírá za hry XP hrdiny (za zabití, čas a výhru) a postupuje až na úroveň 10. Za každou úroveň dostane bod do dovedností: Síla, Výdrž, Tempo, Štěstí a Mistr zbraně (startovní zbraň začíná o úroveň výš). Strom otevřeš tlačítkem 🌳 na kartě hrdiny a body jdou kdykoliv vrátit.
