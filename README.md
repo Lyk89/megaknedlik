@@ -5,10 +5,13 @@
 ## Jak hrát
 
 - **Sám:** vyber mapu, stupeň a hrdinu, napiš jméno a dej *Hrát sám*.
-- **Online s kamarády (max. 4):** jeden hráč dá *Založit online hru* a pošle ostatním pětimístný kód. Ostatní si vyberou hrdinu, zadají kód a dají *Připojit se* (jde to i do už rozehrané hry, nový hráč dostane část úrovní automaticky). Hostitel spustí hru tlačítkem *Start*. Když si kdokoli vybírá vylepšení, hra se všem zastaví (nejdéle 20 s, pak se vybere první karta). Když kamarád padne, stůj u něj 3 sekundy a oživíš ho.
+- **Veřejné online lobby:** vyber hrdinu a přezdívku a stiskni *Vstoupit do lobby*. Uvidíš všechny připojené hráče, jejich hrdiny, classy a stav. Můžeš psát do společného chatu, posílat emote a pozvánky, případně lokálně ztlumit chat konkrétního hráče. Vyber Co-op nebo PvP, mapu a obtížnost a založ skupinu, nebo se připoj k existující. Každý se označí jako *Připraven*; hostitel spustí zápas. Skupina má nejvýše čtyři hráče, zatímco ve veřejném lobby mohou čekat další nezávislé skupiny. Pro veřejný zápas jsou potřeba nejméně dva hráči. Po zápase se můžeš vrátit do lobby.
+- **Soukromá hra:** v hlavním menu rozbal *Soukromá hra s kódem*. Starý způsob připojení pětimístným kódem zůstává, včetně připojení do rozehrané soukromé hry. Připojit se do běžící veřejné skupiny nelze. V co-op zápasu se při výběru vylepšení hra zastaví nejdéle na 20 s. Padlého spoluhráče oživíš, když u něj stojíš 3 s.
 - Po hře si můžeš uložit skóre do **žebříčku** (jméno, čas, body a postava).
 
-Online hra běží přes WebRTC (knihovna PeerJS) přímo mezi prohlížeči a funguje na GitHub Pages. V náhledu v Claude chatu nefunguje, protože ten blokuje síťová spojení.
+Ve verzi 0.9 používá společné lobby Supabase Realtime (Presence pro přítomnost, Broadcast pro chat a pozvánky). Využívá existující URL projektu a veřejný klíč, nevyžaduje novou SQL tabulku. Supabase musí povolovat veřejné Realtime kanály. Chat obsahuje posledních 70 zpráv přijatých během aktuálního připojení a neukládá se do databáze. Jde o veřejnou komunikaci pod zvolenou přezdívkou, nikoli ověřený účet či moderovaný chat. Pokud Realtime není dostupné, lze dál použít soukromé hry.
+
+Samotné zápasy běží přes WebRTC (PeerJS) mezi prohlížeči. Hostitel simuluje zápas; při jeho odpojení zápas nebo skupina končí a ostatní se vrátí do veřejného lobby, pokud v něm byli. Všichni hráči musí mít verzi 0.9 (nový síťový protokol). GitHub Pages podporuje síťové spojení, některé náhledy v chatu ho mohou blokovat.
 
 Otevři `index.html` v prohlížeči. Hra je celá v jednom souboru a 3D knihovnu three.js si stáhne z internetu.
 
@@ -242,3 +245,8 @@ grant select, insert on public.scores to anon;
 4. V `index.html` je vlož do řádku `const SCORE_API={url:'…',key:'…'};` (v této hře už je zapojený).
 
 Klíč `anon` je veřejný, smí být v kódu hry. Kdo umí trochu programovat, ale může poslat i vymyšlené skóre. Pořádnou ochranu přinese vlastní server (viz ROADMAP.md).
+
+
+## Kontrola lobby v Node.js
+
+`node tests/lobby-check.cjs` ověří komunikaci tří simulovaných klientů (mock PeerJS a Supabase): připojení, chat, pozvánku, skupinu, připravenost, změnu mapy, PvP, nezávislou druhou skupinu a odpojení hostitele. Neověřuje WebRTC ve skutečném prohlížeči.
