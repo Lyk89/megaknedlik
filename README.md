@@ -89,9 +89,10 @@ create table public.scores (
 alter table public.scores enable row level security;
 create policy "kdokoli muze cist" on public.scores for select to anon using (true);
 create policy "kdokoli muze pridat" on public.scores for insert to anon with check (true);
+grant select, insert on public.scores to anon;
 ```
 
 3. V **Project Settings → API** zkopíruj *Project URL* a veřejný klíč *anon public*.
-4. V `index.html` je vlož do řádku `const SCORE_API={url:'',key:''};`.
+4. V `index.html` je vlož do řádku `const SCORE_API={url:'…',key:'…'};` (v této hře už je zapojený).
 
 Klíč `anon` je veřejný, smí být v kódu hry. Kdo umí trochu programovat, ale může poslat i vymyšlené skóre. Pořádnou ochranu přinese vlastní server (viz ROADMAP.md).

@@ -6,7 +6,7 @@
 - [x] 9 hrdinů: Sekuriťák, Ředitel ze školy, Babička Margita, Pan Vrchní, Děda Libšo, Paní Úřednice, Fílda s dobrým účesem, Míša Kulička, Kungfu Adam
 - [x] 11 zbraní, 10 vylepšení, 4 druhy nepřátel, 3 bossové
 - [x] **Online co-op přes peer-to-peer (WebRTC/PeerJS)**: místnost s kódem, max. 4 hráči, hostitel počítá svět, oživování spoluhráčů
-- [x] **Žebříček**: jméno, čas, body, postava (místně, online po zapojení Supabase)
+- [x] **Online žebříček** (Supabase): jméno, čas, body, postava
 - [x] **Vzácnost vylepšení** (běžné, vzácné, epické, legendární) a loot bedny se staty
 - [x] GitHub Pages: https://lyk89.github.io/megaknedlik/
 
