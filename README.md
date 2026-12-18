@@ -50,6 +50,19 @@ V repozitáři otevři **Settings → Pages**. Jako Source nastav *Deploy from a
 scp index.html uzivatel@ip-serveru:/var/www/html/
 ```
 
+## Vzácnost vylepšení a loot
+
+Každá karta při level-upu i každá loot bedna má vzácnost:
+
+| Vzácnost | Šance | Síla | Co dává |
+|---|---|---|---|
+| Běžné | 60 % | ×1 | jeden stat (např. +8 % poškození) |
+| Vzácné | 27 % | ×1,6 | jeden silnější stat |
+| Epické | 10 % | ×2,4 | dva staty, zbraň skočí o 2 úrovně |
+| Legendární | 3 % | ×3,5 | tři staty a plné životy, zbraň skočí o 3 úrovně |
+
+Loot bedny padají z nepřátel (holub 0,6 %, revizor 1 %, turista 2 %, exekutor 15 %) a každý boss upustí 3 bedny, nejméně vzácné. Stat **štěstí** (Stírací los, loot) zvyšuje šanci na lepší vzácnost. Truhla od bosse dává karty nejméně vzácné.
+
 ## Body
 
 zabití × 10 + přežité sekundy × 5 + poražený boss × 2 000 + výhra 5 000
