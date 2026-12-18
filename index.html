@@ -6,7 +6,7 @@
 <title>Megaknedlík – Sídliště Survivors</title>
 <meta name="claude:search" content="Hratelný 3D prototyp akční roguelike hry ve stylu Megabonk a Vampire Survivors s českou memovou tematikou. Hráč si vybere jednoho ze šesti bizarních českých hrdinů, běhá po sídlišti mezi paneláky a přežívá vlny holubů, revizorů, turistů a exekutorů. Zbraně útočí automaticky, za koruny se postupuje na další úrovně a vybírají se vylepšení. Low-poly 3D grafika v prohlížeči.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Rubik:wght@500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&subset=latin-ext&family=Rubik:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--ink:#fff8e6;--yel:#ffd400;--red:#e0332e;--deep:#1b1f3a;--panel:#262b52}
 *{box-sizing:border-box;min-width:0}
@@ -14,7 +14,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0f1226;color:var(--in
 #game{position:fixed;inset:0}
 #game canvas{display:block}
 .hidden{display:none!important}
-h1,h2,.big{font-family:'Bowlby One',Impact,sans-serif;font-weight:400;letter-spacing:.01em;margin:0}
+h1,h2,.big{font-family:'Lilita One',Impact,sans-serif;font-weight:400;letter-spacing:.01em;margin:0}
 button{font:700 16px Rubik,sans-serif;cursor:pointer;border:0;border-radius:10px;min-height:44px;padding:10px 18px;background:var(--yel);color:#1b1f3a}
 button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -32,7 +32,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .hero{background:var(--panel);border:3px solid #000;border-radius:16px;padding:12px;text-align:left;color:var(--ink);box-shadow:5px 5px 0 #000;transition:transform .12s;display:flex;flex-direction:column;gap:6px;min-height:0}
 .hero:hover,.hero:focus-visible{transform:translate(-2px,-3px);box-shadow:8px 9px 0 #000}
 .hero img{width:100%;aspect-ratio:1;border-radius:10px;background:radial-gradient(circle at 50% 40%,#ffe98a,#f0a040);display:block}
-.hero b{font:400 21px 'Bowlby One',sans-serif;line-height:1.1}
+.hero b{font:400 21px 'Lilita One',sans-serif;line-height:1.1}
 .hero .q{color:var(--yel);font-weight:700;font-size:14px}
 .hero .d{font-size:14px;font-weight:500;opacity:.9}
 .hero .w{font-size:13px;opacity:.8;margin-top:auto}
@@ -49,9 +49,9 @@ kbd{background:#000;border-radius:5px;padding:1px 6px;font:700 13px Rubik}
 
 <style>
 #hud{position:fixed;inset:0;pointer-events:none}
-#top{position:absolute;top:12px;left:0;right:0;display:flex;justify-content:center;gap:18px;font:400 30px 'Bowlby One',sans-serif;text-shadow:3px 3px 0 #000}
+#top{position:absolute;top:12px;left:0;right:0;display:flex;justify-content:center;gap:18px;font:400 30px 'Lilita One',sans-serif;text-shadow:3px 3px 0 #000}
 #kills{color:var(--yel)}
-#bossbar{position:absolute;top:58px;left:50%;transform:translateX(-50%);width:min(560px,90vw);text-align:center;font:400 18px 'Bowlby One',sans-serif;text-shadow:2px 2px 0 #000}
+#bossbar{position:absolute;top:58px;left:50%;transform:translateX(-50%);width:min(560px,90vw);text-align:center;font:400 18px 'Lilita One',sans-serif;text-shadow:2px 2px 0 #000}
 .bar{position:relative;height:22px;background:#000;border:3px solid #000;border-radius:8px;overflow:hidden}
 .bar>div{height:100%;width:50%;transition:width .12s}
 .bar span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:700 13px Rubik;text-shadow:1px 1px 0 #000}
@@ -62,7 +62,7 @@ kbd{background:#000;border-radius:5px;padding:1px 6px;font:700 13px Rubik}
 #inv{display:flex;flex-wrap:wrap;gap:5px}
 .slot{background:rgba(0,0,0,.65);border:2px solid #000;border-radius:8px;padding:2px 6px;font:700 13px Rubik;display:flex;gap:4px;align-items:center}
 .slot.wp{border-color:var(--yel)}
-#banner{position:absolute;top:30%;left:0;right:0;text-align:center;font:400 clamp(26px,5vw,52px) 'Bowlby One',sans-serif;color:var(--yel);text-shadow:4px 4px 0 var(--red),6px 6px 0 #000;opacity:0;transition:opacity .3s}
+#banner{position:absolute;top:30%;left:0;right:0;text-align:center;font:400 clamp(26px,5vw,52px) 'Lilita One',sans-serif;color:var(--yel);text-shadow:4px 4px 0 var(--red),6px 6px 0 #000;opacity:0;transition:opacity .3s}
 #hurt{position:fixed;inset:0;pointer-events:none;box-shadow:inset 0 0 140px 30px rgba(220,0,0,.8);opacity:0;transition:opacity .25s}
 #bubble{position:fixed;pointer-events:none;background:#fff;color:#111;font:700 15px Rubik;padding:6px 10px;border-radius:12px;border:3px solid #000;transform:translate(-50%,-100%);white-space:nowrap;opacity:0;transition:opacity .2s}
 #bubble::after{content:'';position:absolute;left:50%;bottom:-11px;border:8px solid transparent;border-top-color:#000;transform:translateX(-50%)}
@@ -100,7 +100,7 @@ kbd{background:#000;border-radius:5px;padding:1px 6px;font:700 13px Rubik}
 .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin:14px 0}
 .stats div{background:var(--panel);border:3px solid #000;border-radius:12px;padding:10px}
-.stats b{display:block;font:400 26px 'Bowlby One',sans-serif;color:var(--yel)}
+.stats b{display:block;font:400 26px 'Lilita One',sans-serif;color:var(--yel)}
 </style>
 <div id="levelup" class="modal hidden"><div class="box"><h2 id="lvtitle">LEVEL UP!</h2><div style="opacity:.8;font-size:14px">Vyber si vylepšení (klávesy 1–3)</div><div id="cards"></div></div></div>
 <div id="pause" class="modal hidden"><div class="box" style="max-width:460px"><h2>PAUZA</h2><p>Babička zatím ohřívá knedlíky.</p><div class="row"><button id="resumeBtn">Pokračovat</button><button id="quitBtn" style="background:#fff">Vzdát to</button></div></div></div>
