@@ -2,6 +2,11 @@
 
 3D akční roguelike hra do prohlížeče ve stylu Megabonk a Vampire Survivors, s českou memovou tematikou. Běháš po sídlišti, útoky se spouští samy a přežíváš vlny holubů, revizorů, turistů a exekutorů. Vydrž, dokud nepřijde Pan Domácí.
 
+## Audit a herní katalog
+
+- [Audit a grafy síly hrdinů v0.10.1 (560 simulací)](audit/0.10.1/AUDIT.md)
+- [Kompletní herní katalog v0.10.1](audit/0.10.1/KATALOG.md)
+
 ## Jak hrát
 
 - **Sám:** vyber mapu, stupeň a hrdinu, napiš jméno a dej *Hrát sám*.
