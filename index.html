@@ -31,7 +31,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 #heroes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:14px;width:100%;max-width:1240px}
 .hero{background:var(--panel);border:3px solid #000;border-radius:16px;padding:12px;text-align:left;color:var(--ink);box-shadow:5px 5px 0 #000;transition:transform .12s;display:flex;flex-direction:column;gap:6px;min-height:0}
 .hero:hover,.hero:focus-visible{transform:translate(-2px,-3px);box-shadow:8px 9px 0 #000}
-.hero img{width:100%;aspect-ratio:1;border-radius:10px;background:radial-gradient(circle at 50% 40%,#ffe98a,#f0a040);display:block}
+.hero img{width:100%;aspect-ratio:1;border-radius:10px;background:radial-gradient(circle at 50% 40%,#244b62,#101d30);display:block;object-fit:cover}
 .hero b{font:400 21px 'Lilita One',sans-serif;line-height:1.1}
 .hero .q{color:var(--yel);font-weight:700;font-size:14px}
 .hero .d{font-size:14px;font-weight:500;opacity:.9}
@@ -70,7 +70,7 @@ kbd{background:#000;border-radius:5px;padding:1px 6px;font:700 13px Rubik}
 <div id="menu">
   <h1>MEGAKNEDLÍK</h1>
   <div class="sub">Survivors po česku: přežij sídliště, chaty, nádraží, tržnici, školu i koupaliště.</div>
-  <div class="note">Verze 0.9 · vyber hrdinu a vstup do společného lobby</div>
+  <div class="note">Verze 0.10 · vyber hrdinu a vstup do společného lobby</div>
   <div id="bar">
     <label>Jméno <input id="nameIn" maxlength="16" placeholder="Tvoje jméno" autocomplete="nickname"></label>
     <span class="sel">Hrdina: <b id="selName"></b></span>
@@ -309,6 +309,7 @@ tr.me td{background:rgba(255,212,0,.18)}
   <div class="row" style="margin-top:14px"><button id="boardClose">Zavřít</button></div></div></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="assets/portraits.js"></script>
 <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1"></script>
 <script>
@@ -329,32 +330,68 @@ function saveSet(){try{localStorage.setItem(SET_KEY,JSON.stringify(SET));}catch(
 function applyVolumes(){if(sfxBus)sfxBus.gain.value=muted?0:SET.sfx;if(musBus)musBus.gain.value=muted?0:SET.music*0.35;}
 function ensureAudio(){if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)();sfxBus=AC.createGain();musBus=AC.createGain();sfxBus.connect(AC.destination);musBus.connect(AC.destination);applyVolumes();}catch(e){}}
   if(AC&&AC.state==='suspended')AC.resume().catch(()=>{});}
-/* procedurální hudba: basa, melodie a bicí; jiná nálada pro každou mapu a pro bosse */
+/* Originální instrumentální rock: power akordy, baskytara, bicí a střídající se riffy.
+   Osminky jsou děleny na dvě šestnáctiny. Hudba nezávisí na herní simulaci. */
 const NOTE=n=>440*Math.pow(2,(n-69)/12);
-const MUSIC={vanoce:{root:67,scale:[0,2,4,5,7,9,11],bpm:120},sidliste:{root:57,scale:[0,3,5,7,10],bpm:112},chaty:{root:55,scale:[0,2,4,7,9],bpm:100},nadrazi:{root:52,scale:[0,3,5,6,7,10],bpm:120},
-  trznice:{root:60,scale:[0,2,4,7,9],bpm:116},skola:{root:62,scale:[0,2,4,5,7,9,11],bpm:124},koupaliste:{root:64,scale:[0,2,4,7,9],bpm:108},boss:{root:50,scale:[0,1,3,5,7,8],bpm:140}};
-let mus={on:false,next:0,step:0,mode:'sidliste',seed:1};
-function mtone(f,t,dur,type,vol,dest){const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+0.015);g.gain.exponentialRampToValueAtTime(0.0001,t+dur);o.connect(g);g.connect(dest);o.start(t);o.stop(t+dur+0.05);}
-let noiseBuf=null;
-function mnoise(t,dur,vol,hp){if(!noiseBuf){noiseBuf=AC.createBuffer(1,AC.sampleRate*0.3,AC.sampleRate);const d=noiseBuf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;}
-  const s=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain();s.buffer=noiseBuf;f.type='highpass';f.frequency.value=hp;g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(0.0001,t+dur);s.connect(f);f.connect(g);g.connect(musBus);s.start(t);s.stop(t+dur+0.02);}
+const MUSIC={
+  sidliste:{root:40,bpm:146,riff:[0,0,3,0,5,0,7,5],prog:[0,3,5,7]},
+  chaty:{root:43,bpm:136,riff:[0,0,5,0,3,0,7,5],prog:[0,5,3,7]},
+  nadrazi:{root:38,bpm:154,riff:[0,0,1,0,3,0,6,5],prog:[0,1,3,5]},
+  vanoce:{root:43,bpm:142,riff:[0,7,12,7,5,3,5,7],prog:[0,5,3,7]},
+  trznice:{root:45,bpm:148,riff:[0,0,7,0,5,3,5,3],prog:[0,5,3,7]},
+  skola:{root:40,bpm:152,riff:[0,3,0,5,0,7,5,3],prog:[0,3,5,7]},
+  koupaliste:{root:45,bpm:140,riff:[0,0,4,0,7,5,4,2],prog:[0,5,7,5]},
+  pvp:{root:38,bpm:158,riff:[0,0,3,0,6,5,3,0],prog:[0,3,6,5]},
+  boss:{root:38,bpm:164,riff:[0,0,1,0,6,0,5,3],prog:[0,1,6,5]}
+};
+let mus={on:false,next:0,step:0,mode:'sidliste'};
+function audioCleanup(source,nodes){source.onended=()=>{source.disconnect();for(const n of nodes)n.disconnect();};}
+function mtone(f,t,dur,type,vol,dest){const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g);g.connect(dest);o.start(t);o.stop(t+dur+.02);audioCleanup(o,[g]);}
+let noiseBuf=null,rockCurve=null;
+function mnoise(t,dur,vol,freq,filter='highpass',q=.7){
+  if(!noiseBuf){noiseBuf=AC.createBuffer(1,Math.ceil(AC.sampleRate*.5),AC.sampleRate);const d=noiseBuf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;}
+  const s=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain();s.buffer=noiseBuf;f.type=filter;f.frequency.value=freq;f.Q.value=q;
+  g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+dur);s.connect(f);f.connect(g);g.connect(musBus);s.start(t);s.stop(t+dur+.005);audioCleanup(s,[f,g]);
+}
+function kick(t,vol){
+  const o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.setValueAtTime(145,t);o.frequency.exponentialRampToValueAtTime(44,t+.09);
+  g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+.17);o.connect(g);g.connect(musBus);o.start(t);o.stop(t+.18);audioCleanup(o,[g]);
+  mnoise(t,.018,vol*.18,2300,'bandpass',.9);
+}
+function snare(t,vol){mnoise(t,.14,vol,1700,'bandpass',.65);mnoise(t,.075,vol*.35,4000);mtone(175,t,.075,'triangle',vol*.45,musBus);}
+function guitar(midi,t,dur,vol,lead=false){
+  if(!rockCurve){rockCurve=new Float32Array(512);for(let i=0;i<rockCurve.length;i++){const x=i/(rockCurve.length-1)*2-1;rockCurve[i]=Math.tanh(x*3.2);}}
+  const mixer=AC.createGain(),drive=AC.createWaveShaper(),hp=AC.createBiquadFilter(),cab=AC.createBiquadFilter(),env=AC.createGain();
+  drive.curve=rockCurve;drive.oversample='2x';hp.type='highpass';hp.frequency.value=lead?380:105;cab.type='lowpass';cab.frequency.value=lead?3700:2100;cab.Q.value=.8;
+  mixer.gain.value=lead?.8:.55;mixer.connect(drive);drive.connect(hp);hp.connect(cab);cab.connect(env);env.connect(musBus);
+  env.gain.setValueAtTime(.0001,t);env.gain.exponentialRampToValueAtTime(vol,t+.009);env.gain.exponentialRampToValueAtTime(Math.max(.00015,vol*.56),t+Math.max(.018,dur*.45));env.gain.exponentialRampToValueAtTime(.0001,t+dur);
+  const tones=lead?[0]:[0,7,12],oscs=[];
+  for(const n of tones){const o=AC.createOscillator();o.type='sawtooth';o.frequency.value=NOTE(midi+n);o.detune.value=n===7?4:n===12?-5:0;o.connect(mixer);o.start(t);o.stop(t+dur+.01);oscs.push(o);}
+  let remaining=oscs.length;for(const o of oscs)o.onended=()=>{o.disconnect();if(--remaining===0)for(const n of [mixer,drive,hp,cab,env])n.disconnect();};
+}
 function musicTick(){
-  if(!AC||!musBus||!mus.on||SET.music<=0.001)return;
-  const P=MUSIC[mus.mode]||MUSIC.sidliste,sp=60/P.bpm/2;
-  if(mus.next<AC.currentTime)mus.next=AC.currentTime+0.05;
-  while(mus.next<AC.currentTime+0.25){
-    const t=mus.next,st=mus.step,bar=Math.floor(st/16)%4,b=st%16,deg=[0,3,4,2][bar];
-    if(b%4===0)mtone(NOTE(P.root-12+P.scale[deg%P.scale.length]),t,sp*3.5,'triangle',0.5,musBus);
-    if(b%2===0)mnoise(t,0.04,0.12,7000);
-    if(b%8===0)mtone(90,t,0.18,'sine',0.7,musBus);
-    if(b%8===4)mnoise(t,0.12,0.25,1500);
-    const h=(Math.sin((st+1)*12.9898+mus.seed*78.233)*43758.5453)%1;
-    if(Math.abs(h)>0.45){const n=P.scale[Math.floor(Math.abs(h)*97)%P.scale.length]+12*(Math.abs(h)>0.8?1:0);mtone(NOTE(P.root+n),t,sp*1.6,'square',0.11,musBus);}
+  if(!AC||!musBus||AC.state!=='running'||!mus.on||muted||SET.music<=.001)return;
+  const P=MUSIC[mus.mode]||MUSIC.sidliste,sp=60/P.bpm/4,intense=mus.mode==='boss'||mus.mode==='pvp';
+  if(mus.next<AC.currentTime)mus.next=AC.currentTime+.035;
+  while(mus.next<AC.currentTime+.19){
+    const t=mus.next,st=mus.step,b=st%16,bar=Math.floor(st/16)%8,phrase=bar<4,root=P.root+(phrase?0:P.prog[bar%4]),offset=P.riff[Math.floor(b/2)];
+    // Kopák a snare v backbeatu, otevřený hi-hat na konci fráze, krátký fill po čtyřech taktech.
+    if(b===0||b===8||b===10||b===14||(intense&&(b===2||b===6||b===12)))kick(t,b%8===0?.45:.31);
+    if(b===4||b===12)snare(t,.23);else if(bar%4===3&&(b===13||b===15))snare(t,.13);
+    if(b%2===0||intense&&b%4===3)mnoise(t,b===14?.13:.038,b%4===0?.09:.055,7300);
+    if(b===0&&bar%4===0)mnoise(t,.32,.11,4800);
+    if(b%2===0){
+      const riff=phrase?offset:(b===14?offset:0),note=root+riff;
+      guitar(note,t,sp*(b%4===0?1.82:1.15),b%4===0?.21:.145);
+      mtone(NOTE(note-12),t,sp*1.72,'triangle',.24,musBus);
+      mtone(NOTE(note-12)*2,t,sp*1.4,'sine',.055,musBus);
+    }else if(intense&&b%4===3)guitar(root,t,sp*.72,.12);
+    if(!phrase&&(b===2||b===6||b===10||b===14))guitar(P.root+24+P.riff[(bar+b/2)%8],t,sp*1.75,.072,true);
     mus.next+=sp;mus.step++;
   }
 }
-function setMusic(mode,on){if(MUSIC[mode]&&mode!==mus.mode){mus.mode=mode;mus.step=0;}mus.on=on;}
-setInterval(musicTick,90);
+function setMusic(mode,on){if(MUSIC[mode]&&mode!==mus.mode){mus.mode=mode;mus.step=0;mus.next=AC?AC.currentTime+.035:0;}if(on&&!mus.on){mus.step=0;mus.next=0;}mus.on=on;}
+setInterval(musicTick,65);
 function beep(f1,f2,dur,type,vol){if(!AC||muted)return;const t=AC.currentTime,o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.setValueAtTime(f1,t);o.frequency.exponentialRampToValueAtTime(Math.max(f2,1),t+dur);g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(0.0001,t+dur);o.connect(g);g.connect(sfxBus||AC.destination);o.start(t);o.stop(t+dur+0.02);}
 const sfxT={},THR={hit:55,coin:35,kill:45,bonk:60,boom:80};
 function sfx(n){const now=performance.now();if(THR[n]&&now-(sfxT[n]||0)<THR[n])return;sfxT[n]=now;
@@ -377,12 +414,105 @@ function resize(){const w=innerWidth,h=innerHeight;renderer.setSize(w,h);camera.
 addEventListener('resize',resize);resize();
 
 /* Sloučené low-poly modely s barvami ve vrcholech (1 mesh = 1 draw call) */
-function buildModel(parts){
+/* Modely hrdinů: oblé siluety, ruční detaily a stále jeden sloučený mesh na tělo.
+   Rozměry kolizí a herní data se nemění. */
+function roundedHeroBox(s){
+  const g=new THREE.BoxGeometry(1,1,1,4,4,4),p=g.attributes.position,n=g.attributes.normal;
+  const h=s.map(v=>v/2),r=Math.min(...h)*.55;
+  for(let i=0;i<p.count;i++){
+    const v=[p.getX(i),p.getY(i),p.getZ(i)].map((a,j)=>Math.abs(a)>.49?Math.sign(a)*h[j]:Math.abs(a)>.24?Math.sign(a)*(h[j]-r):0);
+    const c=v.map((a,j)=>clamp(a,-h[j]+r,h[j]-r)),d=v.map((a,j)=>a-c[j]),l=Math.hypot(...d)||1;
+    p.setXYZ(i,c[0]+r*d[0]/l,c[1]+r*d[1]/l,c[2]+r*d[2]/l);n.setXYZ(i,d[0]/l,d[1]/l,d[2]/l);
+  }
+  return g;
+}
+const FACE_STYLE={
+  kotlar:{hair:0x493122,stache:0x493122,brow:-.24,beard:0x493122},frantisek:{hair:0xaeb0b6,stache:0xbdb9b6,glasses:0x27232a,brow:-.32,old:true},
+  babicka:{hair:0xc9c5c6,old:true,smile:true},vrchni:{hair:0x282020,stache:0x2c201a,smile:true},libso:{hair:0xa7a4a0,stache:0xd9d3c7,old:true},
+  urednice:{hair:0x69402c,glasses:0xb22639,brow:-.25},filda:{hair:0xe6b14f,smile:true},misa:{hair:0x372820,smile:true},
+  adam:{hair:0x171929,brow:-.35},jidelna:{hair:0x75452a,smile:true},hasic:{hair:0x34221c,stache:0x412c22},trener:{hair:0x644329,stache:0x57321c,smile:true},
+  uklizecka:{hair:0xc0c2c6,old:true,smile:true},ucitel:{hair:0x593a29,glasses:0x22242a,brow:-.22},
+  rybar:{hair:0xaaa6a0,stache:0xc3bfb9,beard:0xc5c1bb,old:true,smile:true},instalater:{hair:0x4b2d21,stache:0x492c21,smile:true},
+  jezkova:{hair:0xc8c9cc,glasses:0x5d433f,old:true,smile:true},ridic:{hair:0x4b3127,stache:0x4b301f,glasses:0x1d2634,shades:true},postarka:{hair:0x8e532d,smile:true},prodavacka:{hair:0xb64d28,smile:true}
+};
+function polishHeroParts(id,source){
+  const style=FACE_STYLE[id],P=source.map(q=>Object.assign({},q,{p:q.p.slice(),s:q.s.slice()}));
+  const add=(s,p,c,x={})=>P.push(B(s,p,c,x)),ball=(s,p,c,x={})=>add(s,p,c,{t:'s',...x});
+  const car=id==='libso',big=id==='misa',cx=car?-.38:0,cy=car?1.32:big?2.02:1.86,cz=car?-.12:0,k=car?.88:big?1.2:1,skin=0xf0c08a,F=cy+.04*k;
+  // Odstraň jen původní zjednodušené oči, ústa a neprůhledné pruhy brýlí.
+  for(let i=P.length-1;i>=0;i--){
+    const q=P[i],x=q.p[0]-cx,y=q.p[1]-cy,z=q.p[2]-cz;
+    const front=z>.20*k&&z<.31*k&&Math.abs(x)<.27*k;
+    if(front&&q.s[2]<=.065&&((y>-.17*k&&y<.14*k&&[0x111111,0x222222,0x444444,0xe0332e,0x4e342e,0xbfa36a,0x9a9a9a,0x8a3a2a,0xeeeeee,0xc0392b,0x5a3a1a,0x5d4037,0x3e2723,0x4a3420,0x6b4a2b].includes(q.c))||(q.s[0]<.16&&q.s[1]<.1&&q.c===0x111111)))P.splice(i,1);
+  }
+  const face=(s,p,c,x={})=>add(s.map(v=>v*k),[cx+p[0]*k,cy+p[1]*k,cz+p[2]*k],c,x);
+  const orb=(s,p,c,x={})=>face(s,p,c,{t:'s',...x});
+  // Výrazný nos, uši, lícní kosti, oči s odleskem, brada. 
+  for(const sign of [-1,1]){
+    orb([.12,.19,.16],[sign*.235,-.015,0],skin);
+    orb([.068,.105,.068],[sign*.275,-.018,.02],0xd18c66);
+    orb([.137,.096,.065],[sign*.13,.04,.235],0xfff8e9);
+    orb([.053,.066,.041],[sign*.13,.038,.268],style.shades?0x152135:0x5a4233);
+    orb([.027,.049,.022],[sign*.13,.038,.287],0x14151a);
+    orb([.016,.016,.014],[sign*.13-.009,.053,.299],0xffffff);
+    face([.135,.038,.042],[sign*.13,.116,.242],style.hair,{rz:sign*-(style.brow||.08)});
+    if(style.old)face([.10,.018,.02],[sign*.148,-.026,.255],0xc48b6b,{rz:sign*.18});
+    if(style.smile)orb([.085,.06,.035],[sign*.19,-.065,.228],0xe9a07f);
+    if(!['kotlar','hasic','trener','ridic','rybar','instalater','babicka','jidelna'].includes(id))orb([.12,.24,.28],[sign*.207,.11,-.055],style.hair);
+  }
+  orb([.112,.13,.14],[0,-.021,.265],skin);
+  orb([.085,.065,.09],[0,-.048,.31],0xe7a977);
+  if(style.beard)orb([.32,.19,.25],[0,-.124,.137],style.beard);
+  if(style.stache){for(const sign of [-1,1])orb([.16,.065,.07],[sign*.075,-.087,.266],style.stache,{rz:sign*.17});}
+  else {face([style.smile?.16:.125,.027,.035],[0,-.115,.239],0x97533c,{rz:style.smile?.04:0});if(style.smile)face([.11,.019,.02],[0,-.109,.26],0xffeee1);}
+  if(style.glasses){for(const sign of [-1,1]){
+    if(style.shades)face([.159,.115,.045],[sign*.13,.045,.30],style.glasses);
+    else {
+      for(const y of [-.013,.105])face([.17,.019,.024],[sign*.13,y,.296],style.glasses);
+      for(const x of [-.075,.075])face([.02,.12,.028],[sign*.13+x,.046,.296],style.glasses);
+    }
+    face([.13,.027,.035],[sign*.236,.069,.17],style.glasses,{ry:sign*.9});
+  }face([.1,.022,.03],[0,.055,.299],style.glasses);}
+  // Různé účesy, pracovní výstroj a pomůcky podle ilustrací.
+  if(!car){
+    const special={
+      kotlar:()=>{add([.17,.17,.07],[.16,1.49,.26],0x35485d);add([.14,.32,.12],[-.60,1.03,.22],0x202a38,{rz:-.23});add([.04,.17,.04],[-.63,1.25,.22],0x181b24);add([.10,.70,.10],[.58,1.03,.21],0x21242a,{rz:.2});add([.12,.08,.13],[.58,.72,.21],0x596371);},
+      frantisek:()=>{for(const sign of [-1,1]){add([.07,.38,.04],[sign*.16,1.43,.235],0x4c5564,{rz:sign*.43});add([.06,.07,.04],[sign*.26,1.18,.24],0xb8a986);}add([.41,.29,.07],[.55,.87,.13],0xe1d1b3,{rz:.1});},
+      babicka:()=>{for(let i=0;i<5;i++)ball([.13,.13,.16],[-.20+i*.1,1.12,.37],0xf5d58b);add([.56,.055,.28],[0,1.06,.34],0xefeee0);orb([.15,.12,.14],[0,-.24,.19],0xba322c);},
+      vrchni:()=>{ball([.38,.22,.35],[0,2.1,-.04],0x262525,{rz:-.12});add([.17,.13,.05],[0,1.53,.306],0x161b22,{rz:.13});add([.18,.31,.18],[-.64,.94,.18],0xe2a51c,{t:'c'});ball([.22,.11,.21],[-.64,1.11,.18],0xfff6d5);},
+      urednice:()=>{add([.25,.36,.1],[-.59,.98,.17],0xeee2cc,{rz:-.15});add([.20,.04,.07],[-.59,1.06,.225],0xd7b978);ball([.16,.16,.13],[.55,.96,.11],0xc3272b);add([.22,.06,.22],[.55,.81,.11],0x42343a);},
+      filda:()=>{for(let i=0;i<4;i++)ball([.24,.20,.25],[-.17+i*.10,2.23+i*.039,.08],0xeac364,{rz:-.5});add([.46,.20,.06],[0,1.11,.29],0x152a50);for(let i=0;i<5;i++)add([.06,.04,.02],[-.15+i*.075,1.11,.33],[0x6ee5ff,0xd193ff,0x7affbb,0xfabf74,0xff6587][i]);},
+      misa:()=>{ball([.24,.23,.18],[0,1.32,.44],0xffc15e);add([.15,.045,.06],[0,1.31,.54],0xa35232);for(const x of [-.09,.09])ball([.03,.03,.03],[x,1.36,.54],0x603829);ball([.33,.18,.27],[.77,.92,.21],0xffd5a5);},
+      adam:()=>{for(const sign of [-1,1])add([.06,.42,.045],[sign*.11,1.38,.25],0xcbd0d5,{rz:sign*.45});for(const sign of [-1,1])add([.22,.095,.24],[sign*.46,.93,0],0xeaecef);},
+      jidelna:()=>{for(const x of [-.15,0,.15])ball([.23,.20,.22],[x,2.20,-.02],0xffffff);ball([.36,.14,.36],[.61,.64,.48],0xb6c4d2);ball([.30,.07,.30],[.61,.70,.48],0xf4a43d);},
+      hasic:()=>{add([.19,.13,.04],[0,2.15,.28],0xffd54f);add([.13,.27,.12],[-.26,1.46,.26],0x303743);for(const x of [-.23,.23])add([.07,.59,.06],[x,1.32,.24],0x293d54);},
+      trener:()=>{add([.07,.07,.025],[0,1.32,.305],0xffd34d);for(const x of [-.22,.22])add([.06,.45,.04],[x,1.29,.24],0xdbeaf4);for(let i=0;i<3;i++)add([.022,.08,.20],[.59,.15,.37+i*.085],0xcbe5ee);},
+      uklizecka:()=>{ball([.20,.19,.20],[0,2.21,-.19],0xc5c7c9);for(let i=0;i<6;i++)add([.052,.14,.21],[.35+i*.084,.09,.22],0xe2d6ae);add([.24,.03,.23],[-.62,.62,.20],0x4c4e52);},
+      ucitel:()=>{ball([.34,.19,.33],[-.06,2.14,-.035],0x573821,{rz:.24});add([.17,.14,.03],[-.19,1.40,.23],0xdd6d99);for(let i=0;i<3;i++)add([.023,.13,.04],[-.24+i*.045,1.52,.25],[0xe9b650,0x304e8d,0x1e222b][i]);},
+      rybar:()=>{add([.22,.14,.035],[.16,1.39,.27],0x777e47);add([.23,.17,.035],[-.16,1.39,.27],0x777e47);add([.05,.14,.06],[.20,2.08,.32],0xffb534,{rz:.3});},
+      instalater:()=>{for(const x of [-.2,.2])ball([.10,.10,.043],[x,1.44,.27],0xd2d8e0);add([.23,.17,.055],[0,1.15,.25],0x2679cb);add([.09,.12,.05],[.55,1.44,.27],0xe3e6e9);add([.10,.18,.12],[.67,1.43,.20],0xb7bdc2,{rz:-.25});},
+      jezkova:()=>{for(let i=0;i<3;i++)ball([.18,.15,.13],[-.15+i*.15,2.14,.10],0xd0d0d5);for(let i=0;i<3;i++)add([.055,.34,.06],[-.07+i*.07,1.33,.29],0x9c48b7,{rz:.16});},
+      ridic:()=>{add([.18,.10,.025],[.18,1.44,.24],0x203e6d);add([.11,.035,.03],[.18,1.46,.26],0xffd14e);add([.10,.10,.025],[0,1.47,.245],0x213765,{rz:.78});},
+      postarka:()=>{add([.53,.16,.50],[0,2.17,0],0x233d75);add([.48,.055,.25],[0,2.10,.27],0x304e92);add([.14,.08,.045],[0,2.18,.27],0xffdb50);add([.23,.27,.06],[-.56,1.02,.12],0xf2e5ce,{rz:.12});},
+      prodavacka:()=>{for(let i=0;i<3;i++)ball([.19,.18,.19],[-.16+i*.14,2.17,.12],0xc15a32);add([.19,.10,.035],[.17,1.47,.27],0xffe6cc);add([.20,.18,.23],[.55,.92,.15],0x333a43);add([.15,.044,.035],[.55,.95,.28],0xff4444);}
+    };
+    special[id]?.();
+  }else{
+    // Libšovo auto: zaoblená karoserie, světla, mřížka, zrcátka a nárazníky.
+    for(const x of [-.86,.86]){add([.19,.13,.28],[x,1.25,.64],0xc9782e);add([.17,.10,.035],[x,1.25,.79],0xc3dce2);}
+    for(let i=0;i<5;i++)add([.61,.021,.047],[0,.59+i*.043,1.75],0x929ca6);
+    add([.49,.15,.05],[0,.41,1.85],0xf2eada);add([.33,.035,.02],[0,.41,1.884],0x6a6b63);
+  }
+  return P;
+}
+
+function buildModel(parts,stylize=false){
   const pos=[],nor=[],col=[];
   for(const pt of parts){
-    let g=pt.t==='s'?new THREE.SphereGeometry(0.5,10,8):pt.t==='c'?new THREE.CylinderGeometry(0.5,0.5,1,12):pt.t==='k'?new THREE.ConeGeometry(0.5,1,8):new THREE.BoxGeometry(1,1,1);
-    const ng=g.toNonIndexed();g.dispose();g=ng;
-    g.scale(pt.s[0],pt.s[1],pt.s[2]);
+    const rounded=stylize&&!pt.t;
+    let g=rounded?roundedHeroBox(pt.s):pt.t==='s'?new THREE.SphereGeometry(0.5,stylize?14:10,stylize?10:8):pt.t==='c'?new THREE.CylinderGeometry(0.5,0.5,1,stylize?16:12):pt.t==='k'?new THREE.ConeGeometry(0.5,1,8):new THREE.BoxGeometry(1,1,1);
+    if(g.index){const ng=g.toNonIndexed();g.dispose();g=ng;}
+    if(!rounded)g.scale(pt.s[0],pt.s[1],pt.s[2]);
     if(pt.rx)g.rotateX(pt.rx);if(pt.ry)g.rotateY(pt.ry);if(pt.rz)g.rotateZ(pt.rz);
     g.translate(pt.p[0],pt.p[1],pt.p[2]);
     const c=new THREE.Color(pt.c),P=g.attributes.position.array,N=g.attributes.normal.array;
@@ -505,8 +635,9 @@ const HERO_MODELS={
     B([0.38,0.05,0.02],[0,1.93,0.245],0xe0332e),B([0.14,0.04,0.02],[0,1.74,0.235],0xc0392b),
     B([0.28,0.08,0.02],[0,1.55,0.215],0xffffff),B([0.3,0.06,0.22],[0.55,0.85,0.1],0x8b1a1a)]})},
 };
-const HERO_GEO={},LEG_GEO={};
-const SKIN_TONES=new Set([0xf0c08a,0xe8b48a,0xf0c060]);
+const HERO_GEO={},LEG_GEO={},POLISHED_HERO_PARTS={};
+const heroMat=new THREE.MeshPhongMaterial({vertexColors:true,shininess:17,specular:0x252525});
+const SKIN_TONES=new Set([0xf0c08a,0xe8b48a,0xf0c060,0xd18c66,0xe9a07f,0xe7a977,0xc48b6b,0x97533c,0xfff8e9,0x14151a,0xffeee1]);
 const SKINS={
   normal:{name:'Normální',icon:'👕'},
   gold:{name:'Zlatý',icon:'🥇',how:'Vyhraj za tohoto hrdinu'},
@@ -523,12 +654,13 @@ function skinColor(c,skin){if(!skin||skin==='normal'||SKIN_TONES.has(c))return c
 const skinParts=(parts,skin)=>parts.map(q=>Object.assign({},q,{c:skinColor(q.c,skin)}));
 function makeHeroMesh(id,skin){
   const d=HERO_MODELS[id];skin=SKINS[skin]?skin:'normal';const key=id+':'+skin;
-  if(!HERO_GEO[key])HERO_GEO[key]=buildModel(skinParts(d.parts,skin));
-  const g=new THREE.Group(),inner=new THREE.Group();g.add(inner);inner.add(new THREE.Mesh(HERO_GEO[key],vcMat));if(d.scale)inner.scale.setScalar(d.scale);
+  if(!POLISHED_HERO_PARTS[id])POLISHED_HERO_PARTS[id]=polishHeroParts(id,d.parts);
+  if(!HERO_GEO[key])HERO_GEO[key]=buildModel(skinParts(POLISHED_HERO_PARTS[id],skin),true);
+  const g=new THREE.Group(),inner=new THREE.Group();g.add(inner);inner.add(new THREE.Mesh(HERO_GEO[key],heroMat));if(d.scale)inner.scale.setScalar(d.scale);
   g.userData.legs=[];
   if(d.legs!==false){
-    if(!LEG_GEO[key])LEG_GEO[key]=buildModel(skinParts([B([d.legW||0.28,0.8,0.3],[0,-0.4,0],d.pants),B([(d.legW||0.28)+0.02,0.13,0.4],[0,-0.74,0.05],id==='adam'?0xf0c08a:0x222222)],skin));
-    const lx=d.legX||0.17;for(const sx of[-lx,lx]){const l=new THREE.Mesh(LEG_GEO[key],vcMat);l.position.set(sx,0.8,0);inner.add(l);g.userData.legs.push(l);}
+    if(!LEG_GEO[key])LEG_GEO[key]=buildModel(skinParts([B([d.legW||0.28,0.8,0.3],[0,-0.4,0],d.pants),B([(d.legW||0.28)+0.045,0.16,0.45],[0,-0.72,0.08],id==='adam'?0xf0c08a:0x222222),B([(d.legW||0.28)+0.05,0.055,0.46],[0,-0.78,0.08],id==='adam'?0xe7b582:0x454954)],skin),true);
+    const lx=d.legX||0.17;for(const sx of[-lx,lx]){const l=new THREE.Mesh(LEG_GEO[key],heroMat);l.position.set(sx,0.8,0);inner.add(l);g.userData.legs.push(l);}
   }
   return g;
 }
@@ -2249,7 +2381,7 @@ function hud(S){
   const stt=[];if(S.pv)stt.push('⚔ PvP · zbývá '+S.P.filter(q=>!(q[11]&8)).length+' hráčů');if(S.tr>1)stt.push(TIERS[S.tr-1].name);if(S.df>1.001)stt.push('😈 Obtížnost +'+Math.round((S.df-1)*100)+' %');if(S.wn)stt.push(S.rp>0?'🏆 Vyhráno · Smrtka za '+S.rp+' s':'☠ Nekonečný režim');if(S.cu)stt.push('☠ Prokletí '+S.cu+' s');if(S.W){const k=EVKEYS[S.W[0]];stt.push({tma:'🌑 Výpadek proudu',lijak:'🌧️ Liják',koruny:'🪙 Dvojité koruny'}[k]+' '+Math.ceil(S.W[1])+' s');}
   $('status').textContent=stt.join(' · ');
   $('bossbar').classList.toggle('hidden',!S.B);
-  setMusic(S.B?'boss':(curMap?curMap.id:'sidliste'),true);
+  setMusic(S.B?'boss':S.pv?'pvp':(curMap?curMap.id:'sidliste'),true);
   if(S.B){$('bossname').textContent=S.B[0];$('bossfill').style.width=Math.max(0,S.B[1]*100)+'%';}
 }
 
@@ -2533,7 +2665,7 @@ function portraits(){
   }catch(e){}
   return out;
 }
-const PORT=portraits();
+const PORT=window.MK_PORTRAITS&&HEROES.every(h=>window.MK_PORTRAITS[h.id])?window.MK_PORTRAITS:portraits();
 function renderMenu(){renderHeroes();renderMaps();renderPets();$('knCount').textContent=SAVE.kn;}
 function renderMaps(){
   $('maps').innerHTML=MAPS.map(m=>{const ok=mapUnlocked(m.id),prev=m.unlock&&MAP_BY_ID[m.unlock],won=SAVE.maps[m.id]|0,chs=CHALLENGES[m.id]||[],dn=SAVE.ch[m.id]||[];

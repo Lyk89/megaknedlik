@@ -11,9 +11,9 @@
 
 Ve verzi 0.9 používá společné lobby Supabase Realtime (Presence pro přítomnost, Broadcast pro chat a pozvánky). Využívá existující URL projektu a veřejný klíč, nevyžaduje novou SQL tabulku. Supabase musí povolovat veřejné Realtime kanály. Chat obsahuje posledních 70 zpráv přijatých během aktuálního připojení a neukládá se do databáze. Jde o veřejnou komunikaci pod zvolenou přezdívkou, nikoli ověřený účet či moderovaný chat. Pokud Realtime není dostupné, lze dál použít soukromé hry.
 
-Samotné zápasy běží přes WebRTC (PeerJS) mezi prohlížeči. Hostitel simuluje zápas; při jeho odpojení zápas nebo skupina končí a ostatní se vrátí do veřejného lobby, pokud v něm byli. Všichni hráči musí mít verzi 0.9 (nový síťový protokol). GitHub Pages podporuje síťové spojení, některé náhledy v chatu ho mohou blokovat.
+Samotné zápasy běží přes WebRTC (PeerJS) mezi prohlížeči. Hostitel simuluje zápas; při jeho odpojení zápas nebo skupina končí a ostatní se vrátí do veřejného lobby, pokud v něm byli. Síťový protokol verze 0.9 zůstává beze změny i ve verzi 0.10; kvůli jednotnému vzhledu doporučujeme všem obnovit stránku na 0.10. GitHub Pages podporuje síťové spojení, některé náhledy v chatu ho mohou blokovat.
 
-Otevři `index.html` v prohlížeči. Hra je celá v jednom souboru a 3D knihovnu three.js si stáhne z internetu.
+Otevři `index.html` v prohlížeči spolu se složkou `assets/`. Herní kód je v HTML, ilustrace hrdinů jsou v `assets/portraits.js` a 3D knihovna Three.js se načítá z internetu.
 
 | Klávesa | Akce |
 |---|---|
@@ -61,6 +61,13 @@ Každá karta hrdiny má ikonu hlavní role. Role pomáhá s výběrem a sestave
 - 💚 **Support:** Paní z jídelny, Hasič, Trenér
 - 🌀 **Kontrola:** Děda Libšo, Úřednice, Uklízečka, Třídní učitel, Rybář, Instalatér
 - 💰 **Ekonomika:** Ředitel, Paní z pošty, Prodavačka
+
+### Verze 0.10 – rock a výtvarný update
+
+- Dvacet nových originálních ilustrovaných portrétů v jednotném stylu, optimalizovaných jako WebP. Používají se ve výběru hrdinů a společném lobby. Pokud se soubor nenačte, hra vytvoří náhradní portréty z 3D modelů.
+- Všech 20 herních modelů má zaoblenější geometrii, výraznější tváře a rozpoznatelné detaily z ilustrací. Zachovávají původní pohyb nohou, skiny, kolize a herní statistiky. Tělo je i nadále sloučeno do jednoho meshe kvůli výkonu.
+- Nová originální procedurální rocková hudba: zkreslené power akordy, baskytara, kopák, snare, hi-hat, osm taktů riffů a odlišné tempo na mapách (136–154 BPM), PvP (158 BPM) a u bossů (164 BPM). Hudbu lze jako dříve regulovat a vypnout v nastavení. Nejde o licencovanou nahrávku skutečné kapely.
+- Hratelnost, odemykání hrdinů, classy, postup a síťový protokol zůstávají beze změny.
 
 ### Verze 0.8 – balanc a opravy
 
