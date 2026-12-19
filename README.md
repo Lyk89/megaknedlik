@@ -2,6 +2,13 @@
 
 3D akční roguelike hra do prohlížeče ve stylu Megabonk a Vampire Survivors, s českou memovou tematikou. Běháš po sídlišti, útoky se spouští samy a přežíváš vlny holubů, revizorů, turistů a exekutorů. Vydrž, dokud nepřijde Pan Domácí.
 
+## Verze 0.16 – výkon, pohyb, grafika a databáze
+
+- **Výkon:** kolize s budovami se hledají přes prostorovou mřížku (stejné výsledky, výrazně méně výpočtů). Hra sama sníží rozlišení, když FPS klesne pod 42, a vrátí ho, když je výkonu dost. Nízká kvalita vypíná vyhlazování hran. V nastavení jde zapnout počítadlo FPS.
+- **Pohyb:** plynulý rozjezd a zastavení, kamera jemně sleduje hráče a dívá se kousek dopředu, kolečkem myši jde kameru přiblížit a oddálit. Postava se při chůzi pohupuje a naklání, při skluzu a dopadu se zvedá prach a dopad mírně zatřese kamerou.
+- **Grafika:** přechodové nebe podle mapy a počasí. Při vysoké kvalitě skutečné stíny budov, stromů, hráčů a nepřátel (dají se vypnout).
+- **Databáze:** v menu je vidět stav připojení (žebříček a online uložení). Postup s cloudovým kódem se při spuštění sám synchronizuje: novější verze z cloudu se načte, novější místní se nahraje. Výsledky, které se kvůli výpadku nepodařilo odeslat do žebříčku, se pošlou při dalším připojení.
+
 ## Verze 0.15 – Legendy českého sídliště
 
 Velký rework všech 21 hrdinů. Každý je teď rozpoznatelná postava z českého sídliště a hraje se jinak. Všechna ID, zkušenosti, odemčení a skiny zůstávají.

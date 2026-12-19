@@ -42,7 +42,7 @@ const pieces=[
  between('const HEROES=','/* ---------- NEPŘÁTELÉ'),
  between('const ETYPES=','const SAVE_KEY='),
  stub,
- process.env.AUDIT_ORIGINAL_COLLISION==='1'?worldCode:optimizedWorld,
+ (process.env.AUDIT_ORIGINAL_COLLISION==='1'||worldCode.includes('colGridFresh'))?worldCode:optimizedWorld,
  between('const r2=','/* ================= ONLINE ŽEBŘÍČEK'),
  between('/* ================= SIMULACE','/* ================= SÍŤ (PeerJS)').replace('const emit=ev=>{if(G)G.ev.push(ev);};','const emit=ev=>{};'),
  between('window.__cols=()=>colliders;','window.__game=')

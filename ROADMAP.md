@@ -25,6 +25,7 @@
 - [x] **v0.6**: Vánoční event (mapa Vánoční trhy, čerti, sněhuláci, Obří kapr, dárky, vánoční skin), mazlíčci, strom dovedností hrdinů, 3 noví hrdinové (Řidič autobusu, Paní z pošty, Prodavačka z večerky), PvP aréna, ovládání na mobilu, rychlejší vykreslování (instancing, prostorová mřížka)
 - [x] **v0.7**: 3 noví hrdinové (Rybář Pepa, Instalatér Mirek, Paní s ježečky), simulace síly hrdinů (bot hraje stovky her)
 - [x] **v0.15**: Legendy českého sídliště – rework všech 21 hrdinů (nové identity, zbraně, evoluce, schopnosti a mechaniky), 588 simulací a vyvážení
+- [x] **v0.16**: optimalizace (mřížka kolizí, adaptivní rozlišení, FPS), plynulejší pohyb a kamera, stíny a nebe, stav databáze, automatická synchronizace postupu a fronta výsledků offline
 - [x] GitHub Pages: https://lyk89.github.io/megaknedlik/
 
 ## Další kroky
