@@ -11,7 +11,7 @@ const api=new Function([
  between('function collide(o,r,ay)','/* ---------- sdílené geometrie efektů'),
  between('const r2=','/* ================= ONLINE ŽEBŘÍČEK'),
  between('/* ================= SIMULACE','/* ================= SÍŤ (PeerJS)'),
- `function game(hero='adam',pvp=false){
+ `function game(hero='trener',pvp=false){
   colliders=[];newGame([{id:'p0',name:'test',hero,meta:{},skin:'normal'},...(pvp?[{id:'p1',name:'test 2',hero:'kotlar',meta:{},skin:'normal'}]:[])],'sidliste',1,pvp);
   G.spawnAcc=-1e9;G.hordeT=G.objT=G.evtT=1e9;G.objs=[];
   for(const p of G.players){p.x=p.z=p.y=0;p.weapons=[];p.specT=p.quoteT=1e9;p.inv=0;p.crit=0;p.hp=p.maxHp;p.armor=0;}
@@ -41,7 +41,7 @@ for(let i=0;i<30;i++){api.moveLocal(1/30);api.simUpdate(1/30);}
 near(P.hasteT,0);
 // Cooldown affects fixed-tick aura and contact hits.
 G=api.game();P=G.players[0];P.cdMult=.5;let w={id:'ponozky',lv:1,cd:0,t:0};api.updateWeapon(P,w,.01);near(w.cd,.25);
-w={id:'jezci',lv:1,cd:0,t:0};api.updateWeapon(P,w,.01);near(w.sp,(2.2-.15)*.5);
+w={id:'jezci',lv:1,cd:0,t:0};e=api.spawnEnemy('holub',2,0);e.hp=100;api.updateWeapon(P,w,.01);assert.equal(w.dogs.length,2);for(let i=0;i<40;i++)api.updateWeapon(P,w,1/30);assert(e.hp<100,'dachshund bites nearby enemy');
 w={id:'kopy',lv:1,cd:0,t:0};e=api.spawnEnemy('holub',3.95,0);e.hp=100;api.updateWeapon(P,w,.01);assert(e.hp<100,'extended kick reaches target');
 // Real wall: enemies from all four approaches reach the opposite side.
 for(const [x,z,tx,tz] of [[-8,0,8,0],[8,0,-8,0],[0,-8,0,8],[0,8,0,-8]]){

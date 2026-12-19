@@ -1,0 +1,86 @@
+{
+ "kotlar": {
+  "name": "Král laviček",
+  "cls": "Tank"
+ },
+ "babicka": {
+  "name": "Babička Knedlíková",
+  "cls": "Tank"
+ },
+ "misa": {
+  "name": "Stěhovák z osmého patra",
+  "cls": "Tank"
+ },
+ "vrchni": {
+  "name": "Pan Vrchní",
+  "cls": "DPS"
+ },
+ "libso": {
+  "name": "Děda z garáže",
+  "cls": "DPS"
+ },
+ "filda": {
+  "name": "Pařan z paneláku",
+  "cls": "DPS"
+ },
+ "adam": {
+  "name": "Sokolský zápasník",
+  "cls": "DPS"
+ },
+ "jezkova": {
+  "name": "Paní s jezevčíkama",
+  "cls": "DPS"
+ },
+ "ridic": {
+  "name": "Řidič MHD",
+  "cls": "DPS"
+ },
+ "jidelna": {
+  "name": "Kuchařka ze školní jídelny",
+  "cls": "Support"
+ },
+ "hasic": {
+  "name": "Dobrovolný hasič",
+  "cls": "Support"
+ },
+ "trener": {
+  "name": "Trenér florbalu",
+  "cls": "Support"
+ },
+ "jarda": {
+  "name": "Kutil Jarda",
+  "cls": "Support"
+ },
+ "postarka": {
+  "name": "Poštovní doručovatelka",
+  "cls": "Support"
+ },
+ "urednice": {
+  "name": "Paní Úřednice",
+  "cls": "Kontrola"
+ },
+ "uklizecka": {
+  "name": "Domovnice",
+  "cls": "Kontrola"
+ },
+ "ucitel": {
+  "name": "Třídní učitel",
+  "cls": "Kontrola"
+ },
+ "rybar": {
+  "name": "Rybář Pepa",
+  "cls": "Kontrola"
+ },
+ "instalater": {
+  "name": "Instalatér Mirek",
+  "cls": "Kontrola"
+ },
+ "frantisek": {
+  "name": "Předseda SVJ",
+  "cls": "Ekonomika"
+ },
+ "prodavacka": {
+  "name": "Prodavačka z večerky",
+  "cls": "Ekonomika"
+ }
+}

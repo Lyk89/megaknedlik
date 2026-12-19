@@ -2,7 +2,18 @@
 
 3D akční roguelike hra do prohlížeče ve stylu Megabonk a Vampire Survivors, s českou memovou tematikou. Běháš po sídlišti, útoky se spouští samy a přežíváš vlny holubů, revizorů, turistů a exekutorů. Vydrž, dokud nepřijde Pan Domácí.
 
-## Verze 0.14.1 – Legendy sídliště
+## Verze 0.15 – Legendy českého sídliště
+
+Velký rework všech 21 hrdinů. Každý je teď rozpoznatelná postava z českého sídliště a hraje se jinak. Všechna ID, zkušenosti, odemčení a skiny zůstávají.
+
+- **Nové identity:** Předseda SVJ (dřív Ředitel ze školy), Domovnice (dřív Školní uklízečka), Stěhovák z osmého patra, Sokolský zápasník, Kuchařka ze školní jídelny, Poštovní doručovatelka, Trenér florbalu.
+- **Nové zbraně:** Váleček na těsto, Stěhovaná lednice, Létající křídy, Zápisy ze schůze, všechny s evolucí. Přepracované: Jezevčíci (Buřtík útočí, Flek hlídá), Autobus MHD (vyznačená trasa, každý třetí spoj kloubový), Udice (zpomaluje místo přitahování), Hasák (natlakovaný hod), Údery a kopy (každý třetí zásah dvojnásobný), Domovnický smeták.
+- **Nové mechaniky:** úhyb Pařana a Overclock po sérii zabití, skříň jako překážka pro nepřátele, návnada Rybáře, gejzír Instalatéra, léčivá zóna Babičky, Oběd zdarma, rychlejší oživování Hasiče, zahřátý motor Dědy z garáže, Domovní řád a Schůze nájemníků.
+- **Nové rozložení class:** 3 tankové, 6 DPS, 5 support, 5 kontrola, 2 ekonomika. Poštovní doručovatelka přešla z ekonomiky do supportu.
+- **Vyvážení podle 588 simulací** (20 her přežití a 8 útočných her na hrdinu) a kontrolní simulace po úpravách: [audit 0.15](audit/0.15/PATCH.md).
+- Síťový protokol PeerJS v8 a veřejné lobby v7. Pro společnou hru musí mít všichni verzi 0.15.
+
+### Verze 0.14.1 – Legendy sídliště
 
 Knedlíkov nad Labem pořádal Knedlíkovou slavnost, na které se příprava rekordního knedlíku zvrtla. Poslední bezpečné místo je Náměstí U Knedlíku. Hráči se vydávají osvobodit město, jehož ulice ovládl Pan Domácí.
 
@@ -15,6 +26,7 @@ Knedlíkov nad Labem pořádal Knedlíkovou slavnost, na které se příprava re
 
 ## Audit a herní katalog
 
+- [Rework a simulace 0.15](audit/0.15/PATCH.md) · [Výsledky 1. kola](audit/0.15/round1-runs.jsonl) · [Kontrolní kolo](audit/0.15/round2-runs.jsonl)
 - [Oprava reworku a portrétů 0.14.1](audit/0.14.1/PATCH.md) · [Aktuální katalog](audit/0.14.1/catalog.json)
 - [Archivní rework a síla hrdinů 0.14](audit/0.14/PATCH.md) · [Katalog dat](audit/0.14/catalog.json) · [Výsledky simulace](audit/0.14/runs.jsonl)
 
@@ -53,39 +65,39 @@ Otevři `index.html` v prohlížeči spolu se složkou `assets/`. Herní kód je
 
 Na začátku jsou odemčení 4 hrdinové, ostatní se odemykají výzvami nebo za 250 🥟 zlatých knedlíků.
 
-| Hrdina | Zbraň | Odemčení |
-|---|---|---|
-| Král laviček | Těžká igelitka | Od začátku |
-| Ředitel ze školy | Poznámka do žákovské | Od začátku |
-| Babička Knedlíková | Knedlík | Od začátku |
-| Pan Vrchní | Pivní tácek | Dosáhni úrovně 15 |
-| Děda z garáže | Výfuk starého auta | Přežij 5 minut |
-| Paní Úřednice | Razítko | Zabij celkem 1 500 nepřátel |
-| Pařan z paneláku | Létající klávesnice | Získej legendární vylepšení |
-| Sídlištní stěhovák | Dupák | Poraz bosse |
-| Mistr ze sokolovny | Kungfu kopy | Zabij 600 nepřátel v jedné hře |
-| Paní z jídelny | Polévka | Vyhraj libovolnou mapu |
-| Dobrovolný hasič | Hasičská hadice | Odehraj 5 her |
-| Trenér z florbalu | Florbalák | Vyhraj Chatovou osadu |
-| Školní uklízečka | Smeták a mop | Od začátku |
-| Třídní učitel | Zabavený mobil | Zabij celkem 4 000 nepřátel |
-| Rybář Pepa | Udice | Vyhraj Koupaliště |
-| Instalatér Mirek | Hasák | Odehraj 25 her |
-| Paní s jezevčíkama | Jezevčíci | Vyhraj Školní hřiště |
-| Řidič MHD | Autobus MHD | Vyhraj Okresní nádraží |
-| Paní z pošty | Balík | Otevři celkem 30 truhel |
-| Prodavačka z večerky | Drobné | Vyhraj Tržnici |
-| Kutil Jarda | Montážní pěna | Vyhraj Sídliště na stupni 2 nebo 3 |
+| Hrdina | Class | Zbraň | Odemčení |
+|---|---|---|---|
+| Král laviček | 🛡️ Tank | Narvaná igelitka | Od začátku |
+| Babička Knedlíková | 🛡️ Tank | Váleček na těsto | Od začátku |
+| Stěhovák z osmého patra | 🛡️ Tank | Stěhovaná lednice | Poraz bosse |
+| Pan Vrchní | ⚔️ DPS | Pivní tácek | Dosáhni úrovně 15 |
+| Děda z garáže | ⚔️ DPS | Výfuk starého auta | Přežij 5 minut |
+| Pařan z paneláku | ⚔️ DPS | Létající klávesnice | Získej legendární vylepšení |
+| Sokolský zápasník | ⚔️ DPS | Údery a kopy | Zabij 600 nepřátel v jedné hře |
+| Paní s jezevčíkama | ⚔️ DPS | Jezevčíci | Vyhraj Školní hřiště |
+| Řidič MHD | ⚔️ DPS | Autobus MHD | Vyhraj Okresní nádraží |
+| Kuchařka ze školní jídelny | 💚 Support | Naběračka polévky | Vyhraj libovolnou mapu |
+| Dobrovolný hasič | 💚 Support | Hasičská hadice | Odehraj 5 her |
+| Trenér florbalu | 💚 Support | Florbalák | Vyhraj Chatovou osadu |
+| Kutil Jarda | 💚 Support | Montážní pěna | Vyhraj Sídliště na stupni 2 nebo 3 |
+| Poštovní doručovatelka | 💚 Support | Balík | Otevři celkem 30 truhel |
+| Paní Úřednice | 🌀 Kontrola | Razítko | Zabij celkem 1 500 nepřátel |
+| Domovnice | 🌀 Kontrola | Domovnický smeták | Od začátku |
+| Třídní učitel | 🌀 Kontrola | Létající křídy | Zabij celkem 4 000 nepřátel |
+| Rybář Pepa | 🌀 Kontrola | Udice | Vyhraj Koupaliště |
+| Instalatér Mirek | 🌀 Kontrola | Hasák | Odehraj 25 her |
+| Předseda SVJ | 💰 Ekonomika | Zápisy ze schůze | Od začátku |
+| Prodavačka z večerky | 💰 Ekonomika | Drobné | Vyhraj Tržnici |
 
 ### Classy hrdinů
 
 Každá karta hrdiny má ikonu hlavní role. Role pomáhá s výběrem a sestavením co-op družstva, ale sama o sobě nemění statistiky.
 
-- 🛡️ **Tank:** Král laviček, Babička Knedlíková, Sídlištní stěhovák
-- ⚔️ **DPS:** Pan Vrchní, Děda z garáže, Pařan z paneláku, Mistr ze sokolovny, Paní s jezevčíkama, Řidič MHD
-- 💚 **Support:** Paní z jídelny, Dobrovolný hasič, Trenér z florbalu, Kutil Jarda
-- 🌀 **Kontrola:** Paní Úřednice, Školní uklízečka, Třídní učitel, Rybář Pepa, Instalatér Mirek
-- 💰 **Ekonomika:** Ředitel ze školy, Paní z pošty, Prodavačka z večerky
+- 🛡️ **Tank:** Král laviček, Babička Knedlíková, Stěhovák z osmého patra
+- ⚔️ **DPS:** Pan Vrchní, Děda z garáže, Pařan z paneláku, Sokolský zápasník, Paní s jezevčíkama, Řidič MHD
+- 💚 **Support:** Kuchařka ze školní jídelny, Dobrovolný hasič, Trenér florbalu, Kutil Jarda, Poštovní doručovatelka
+- 🌀 **Kontrola:** Paní Úřednice, Domovnice, Třídní učitel, Rybář Pepa, Instalatér Mirek
+- 💰 **Ekonomika:** Předseda SVJ, Prodavačka z večerky
 
 ### Verze 0.13 – Náměstí U Knedlíku
 
