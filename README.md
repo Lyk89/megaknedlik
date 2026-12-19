@@ -43,7 +43,7 @@ Na začátku jsou odemčení 4 hrdinové, ostatní se odemykají výzvami nebo z
 |---|---|---|
 | Sekuriťák | obušek, „SEM NESMÍTE!“ | od začátku |
 | Ředitel ze školy | poznámky do žákovské | od začátku |
-| Babička Margita | knedlíky | od začátku |
+| Babička Knedlíková | knedlíky | od začátku |
 | Uklízečka ze školy | smeták a mop, smrdí | od začátku |
 | Pan Vrchní | pivo | dosáhni úrovně 15 |
 | Děda Libšo | výfuk starého auta | přežij 5 minut |

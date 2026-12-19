@@ -7,7 +7,7 @@ Toto je diagnostický audit, žádný herní parametr nebyl změněn.
 
 - Nejlepší kombinované indexy: Paní z jídelny (85.7), Míša Kulička (79.1), Paní Úřednice (78.0).
 - Nejslabší kombinované indexy: Děda Libšo (49.8), Kungfu Adam (52.0), Paní s jezevčíkama (54.8).
-- Nejdelší přežití (sekundy): Paní z jídelny (254), Babička Margita (229), Míša Kulička (209).
+- Nejdelší přežití (sekundy): Paní z jídelny (254), Babička Knedlíková (229), Míša Kulička (209).
 - Nejvíc zabití v 5 min nesmrtelného režimu: Pan Vrchní (1 790), Paní Úřednice (1 637), Uklízečka ze školy (1 636).
 - Nejnižší přežití (sekundy): Děda Libšo (129), Kungfu Adam (144), Pan Vrchní (162).
 - Nejméně zabití v nesmrtelném režimu: Paní s jezevčíkama (879), Hasič dobrovolník (940), Kungfu Adam (1 001).
@@ -41,7 +41,7 @@ Toto je diagnostický audit, žádný herní parametr nebyl změněn.
 | 2 | Míša Kulička | Tank | 209 (181–238) | 6/20 | 824 | 1 586 (956–2 401) | 2 171 | 79.1 |
 | 3 | Paní Úřednice | Kontrola | 194 (165–224) | 4/20 | 774 | 1 637 (1 315–2 006) | 1 152 | 78.0 |
 | 4 | Pan Vrchní | DPS | 162 (143–183) | 1/20 | 692 | 1 790 (1 446–2 197) | 747 | 76.9 |
-| 5 | Babička Margita | Tank | 229 (199–260) | 8/20 | 998 | 1 316 (1 180–1 409) | 1 729 | 75.0 |
+| 5 | Babička Knedlíková | Tank | 229 (199–260) | 8/20 | 998 | 1 316 (1 180–1 409) | 1 729 | 75.0 |
 | 6 | Uklízečka ze školy | Kontrola | 166 (146–188) | 1/20 | 639 | 1 636 (1 363–1 904) | 729 | 73.3 |
 | 7 | Paní z pošty | Ekonomika | 184 (156–214) | 3/20 | 743 | 1 468 (1 237–1 731) | 860 | 71.6 |
 | 8 | Prodavačka z večerky | Ekonomika | 165 (146–187) | 1/20 | 594 | 1 423 (1 033–1 904) | 1 315 | 67.2 |
@@ -69,7 +69,7 @@ Toto je diagnostický audit, žádný herní parametr nebyl změněn.
 | Míša Kulička | 194 | 223 | 194 | 496 | 2 084 | 1 681 |
 | Paní Úřednice | 125 | 186 | 278 | 1 120 | 1 713 | 2 002 |
 | Pan Vrchní | 177 | 164 | 142 | 1 563 | 2 118 | 1 361 |
-| Babička Margita | 139 | 244 | 291 | 1 373 | 1 404 | 1 085 |
+| Babička Knedlíková | 139 | 244 | 291 | 1 373 | 1 404 | 1 085 |
 | Uklízečka ze školy | 139 | 180 | 163 | 1 148 | 1 696 | 2 003 |
 | Paní z pošty | 126 | 220 | 168 | 1 803 | 1 294 | 1 482 |
 | Prodavačka z večerky | 141 | 165 | 188 | 1 128 | 1 695 | 1 172 |

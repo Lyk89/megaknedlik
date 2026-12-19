@@ -15,7 +15,7 @@ HP = maximální životy; SP = rychlost pohybu v herních jednotkách/s; CD = n�
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Sekuriťák | Tank | Obušek | 100 | 8 | 3 | 0 | ×1 | ×1 | 5 % | 0 % | ×1 | ×1 | 3,5 |
 | Ředitel ze školy | Ekonomika | Poznámka do žákovské | 100 | 8 | 0 | 0 | ×1 | ×1 | 10 % | 0 % | ×1,25 | ×1 | 3,5 |
-| Babička Margita | Tank | Knedlík | 140 | 8 | 0 | 1 | ×1 | ×1 | 5 % | 0 % | ×1 | ×1 | 3,5 |
+| Babička Knedlíková | Tank | Knedlík | 140 | 8 | 0 | 1 | ×1 | ×1 | 5 % | 0 % | ×1 | ×1 | 3,5 |
 | Pan Vrchní | DPS | Pivo | 115 | 8 | 1 | 0 | ×0,8 | ×1 | 5 % | 0 % | ×1 | ×1 | 3,5 |
 | Děda Libšo | Kontrola | Výfuk starého auta | 120 | 10,4 | 0 | 0 | ×1 | ×1 | 5 % | 0 % | ×1 | ×1 | 3,5 |
 | Paní Úřednice | Kontrola | Razítko | 100 | 8 | 0 | 0 | ×1 | ×1 | 5 % | 0 % | ×1 | ×1 | 3,5 |
@@ -41,7 +41,7 @@ HP = maximální životy; SP = rychlost pohybu v herních jednotkách/s; CD = n�
 | --- | --- | --- |
 | Sekuriťák (kotlar) | Každých 6 s kruh 5A, 8 + 2×úroveň poškození, odhození 16. | Od začátku |
 | Ředitel ze školy (frantisek) | Pasivně +25 % XP a +5 procentních bodů kritů; bez samostatného periodického útoku. | Od začátku |
-| Babička Margita (babicka) | Pasivně +40 % max. HP a 1 HP/s regenerace; bez samostatného periodického útoku. | Od začátku |
+| Babička Knedlíková (babicka) | Pasivně +40 % max. HP a 1 HP/s regenerace; bez samostatného periodického útoku. | Od začátku |
 | Pan Vrchní (vrchni) | Brnění +1, maximum životů ×1,15 a prodleva ×0,8. | Dosáhni úrovně 15 |
 | Děda Libšo (libso) | Maximum životů ×1,2. Rychlost ×1,3; poloměr kouře jeho výfuku ×1,25; kolizní poloměr 0,65 a výfuk 2,1 jednotky za vozidlem. | Přežij 5 minut |
 | Paní Úřednice (urednice) | Aura do 7 jednotek: rychlost nepřátel ×0,65. | Zabij celkem 1 500 nepřátel |
