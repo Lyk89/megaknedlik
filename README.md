@@ -12,14 +12,16 @@
 
 ## Jak hrát
 
-- **Sám:** vyber mapu, stupeň a hrdinu, napiš jméno a dej *Hrát sám*.
-- **Veřejné online lobby:** vyber hrdinu a přezdívku a stiskni *Vstoupit do lobby*. Uvidíš všechny připojené hráče, jejich hrdiny, classy a stav. Můžeš psát do společného chatu, posílat emote a pozvánky, případně lokálně ztlumit chat konkrétního hráče. Vyber Co-op nebo PvP, mapu a obtížnost a založ skupinu, nebo se připoj k existující. Každý se označí jako *Připraven*; hostitel spustí zápas. Skupina má nejvýše čtyři hráče, zatímco ve veřejném lobby mohou čekat další nezávislé skupiny. Pro veřejný zápas jsou potřeba nejméně dva hráči. Po zápase se můžeš vrátit do lobby.
-- **Soukromá hra:** v hlavním menu rozbal *Soukromá hra s kódem*. Starý způsob připojení pětimístným kódem zůstává, včetně připojení do rozehrané soukromé hry. Připojit se do běžící veřejné skupiny nelze. V co-op zápasu se při výběru vylepšení hra zastaví nejdéle na 20 s. Padlého spoluhráče oživíš, když u něj stojíš 3 s.
+- **Vstup do hry:** vyber hrdinu a přezdívku a stiskni *Vstoupit na náměstí*. Náměstí U Knedlíku je samostatná bezpečná 3D mapa bez nepřátel, automatických útoků, odměn a časového limitu. Pohybuj se WASD/šipkami nebo joystickem, otáčej kamerou a skákej mezerníkem.
+- **Sólo:** dojdi k modrému stanovišti nebo stiskni *Sólo* v horní liště. Zvol dostupnou mapu a obtížnost a spusť hru tlačítkem *Spustit sólo*. Tlačítko *Vybrat mapu pro sólo* u hrdinů otevře stejný výběr rovnou. Sólo funguje i při výpadku online připojení. Odemčení map a stupňů postupem hry zůstává.
+- **Parta a PvP:** zelené stanoviště *Parta* a červené *PvP* (případně horní lišta) otevřou výběr mapy, obtížnosti a skupiny. Hostitel založí skupinu nebo se hráč připojí k otevřené. Všichni se označí jako připravení. Veřejný zápas má nejméně dva a nejvýše čtyři hráče. Kliknutí na stanoviště není nutné: při přiblížení stiskni F nebo tlačítko na dotykové obrazovce.
+- **Sociální část:** u hospody nebo přes *Hráči a chat* otevři seznam připojených hráčů, chat, emote, pozvánky a ztlumení chatu. Na náměstí vidíš vlastní postavu a ostatní čekající hráče v jejich skinech s přezdívkou a classou; emote se krátce zobrazí nad postavou. Po zavření panelu se můžeš volně pohybovat.
+- **Soukromá hra s kódem:** tlačítko v nabídce hrdinů otevře soukromé 3D náměstí pro skupinu. Pětimístný kód a možnost připojení do rozehrané soukromé hry zůstávají. V co-op zápasu se při výběru vylepšení hra zastaví nejdéle na 20 s. Padlého spoluhráče oživíš, když u něj stojíš 3 s.
 - Po hře si můžeš uložit skóre do **žebříčku** (jméno, čas, body a postava).
 
 Ve verzi 0.9 používá společné lobby Supabase Realtime (Presence pro přítomnost, Broadcast pro chat a pozvánky). Využívá existující URL projektu a veřejný klíč, nevyžaduje novou SQL tabulku. Supabase musí povolovat veřejné Realtime kanály. Chat obsahuje posledních 70 zpráv přijatých během aktuálního připojení a neukládá se do databáze. Jde o veřejnou komunikaci pod zvolenou přezdívkou, nikoli ověřený účet či moderovaný chat. Pokud Realtime není dostupné, lze dál použít soukromé hry.
 
-Samotné zápasy běží přes WebRTC (PeerJS) mezi prohlížeči. Hostitel simuluje zápas; při jeho odpojení zápas nebo skupina končí a ostatní se vrátí do veřejného lobby, pokud v něm byli. Od verze 0.11 hostitel vypočítává pohyb všech hráčů, klient posílá pouze směr a požadavky na skok/skluz. Pro společné zápasy s Jardou obnovte hru na verzi 0.12. Používá vlastní místnosti PeerJS v4 a veřejné lobby v3, aby se nemísily verze s odlišným seznamem hrdinů, útoků a efektů. GitHub Pages podporuje síťové spojení, některé náhledy v chatu ho mohou blokovat.
+Samotné zápasy běží přes WebRTC (PeerJS) mezi prohlížeči. Hostitel simuluje zápas; při jeho odpojení zápas nebo skupina končí a ostatní se vrátí do veřejného lobby, pokud v něm byli. Od verze 0.11 hostitel vypočítává pohyb všech hráčů, klient posílá pouze směr a požadavky na skok/skluz. Pro společné 3D náměstí všichni obnovte hru na verzi 0.13. Používá vlastní místnosti PeerJS v5 a veřejné lobby v4, aby se nemísily verze s odlišným síťovým protokolem. GitHub Pages podporuje síťové spojení, některé náhledy v chatu ho mohou blokovat.
 
 Otevři `index.html` v prohlížeči spolu se složkou `assets/`. Herní kód je v HTML, ilustrace hrdinů jsou v `assets/portraits.js` a `assets/jarda.webp` a 3D knihovna Three.js se načítá z internetu.
 
@@ -70,6 +72,13 @@ Každá karta hrdiny má ikonu hlavní role. Role pomáhá s výběrem a sestave
 - 💚 **Support:** Paní z jídelny, Hasič, Trenér, Kutil Jarda
 - 🌀 **Kontrola:** Děda Libšo, Úřednice, Uklízečka, Třídní učitel, Rybář, Instalatér
 - 💰 **Ekonomika:** Ředitel, Paní z pošty, Prodavačka
+
+### Verze 0.13 – Náměstí U Knedlíku
+
+- Společný 3D hub se čtyřmi stanovišti (sólo, parta, PvP, hospoda). K dispozici je i přístup pomocí horní lišty. Herní panely jsou zavíratelné a nepřekrývají trvale mapu.
+- Výběr mapy pro sólo je nově vždy před startem, přímo na náměstí. Zamčené mapy zobrazují důvod odemčení. Hra nepoužívá bojovou simulaci v lobby a lobby se neobjevuje v žebříčku, výzvách ani odemykání.
+- Přítomnost, jména, classy a skiny využívají stávající Supabase Realtime. Pohyb a skoky se posílají omezenou frekvencí (nejvýše 5 aktualizací za sekundu při pohybu, při stání jednou za 2 s) a plynule interpolují. Po startu zápasu avatar opustí náměstí; po návratu se znovu ukáže. Pro výkon se vykreslí nejvýše 64 ostatních avatarů, seznam hráčů zůstává dostupný. Soukromé skupiny mají synchronizaci přes PeerJS. Pozice v bezpečném lobby jsou kosmetické a nejsou ověřené serverem.
+- Uložený postup i herní katalog zůstávají beze změny. Testy: `node tests/lobby-check.cjs`, `node tests/hub-map.cjs`, `node tests/input-events.cjs`.
 
 ### Verze 0.12.1 – Vánoční koledy
 

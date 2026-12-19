@@ -15,10 +15,11 @@ const global=new Target,doc=new Target,els=new Map;doc.hidden=false;doc.body=new
 const $=id=>{if(!els.has(id))els.set(id,new Target);return els.get(id)};
 const canvas=new Target;
 const test=new Function('document','addEventListener','$','renderer','matchMedia','window',`let state='play',MODE='host',myId='p0',uiChoice=false,paused=false,muted=false;
+const hub={open:false};let jumps=0,interacts=0;function hubJump(){jumps++;}function hubInteract(){interacts++;}function closeHubPanel(){resetInput();hub.open=false;}
 const p={moving:false,slideT:0,slideCd:0,face:0};const PL=()=>p;const SET={cam:1};
 function choose(){}function reroll(){}function applyVolumes(){}function ensureAudio(){}function doJump(){}
 function togglePause(){$('pause').hidden=!$('pause').hidden;resetInput();}
-`+movement+src+'return {keys,touch,p,resetInput,setState:s=>state=s,isBlocked:controlsBlocked};')(doc,global.addEventListener.bind(global),$,{domElement:canvas},()=>({matches:true}),{});
+`+movement+src+'return {keys,touch,p,hub,get jumps(){return jumps},get interacts(){return interacts},resetInput,setState:s=>state=s,isBlocked:controlsBlocked};')(doc,global.addEventListener.bind(global),$,{domElement:canvas},()=>({matches:true}),{});
 const down=(code,key,repeat=false)=>global.dispatch('keydown',{code,key,repeat,target:{tagName:'BODY'}});
 down('KeyW','w');assert(test.keys.w);global.dispatch('keyup',{code:'KeyW',key:'W'});assert(!test.keys.w);
 down('KeyW','w');global.dispatch('blur');assert(!test.keys.w);down('KeyW','w',true);assert(!test.keys.w);
@@ -29,4 +30,7 @@ joy.dispatch('pointerdown',{pointerId:3,clientX:10,clientY:50});down('KeyW','w')
 doc.hidden=false;test.setState('menu');down('KeyW','w');assert(!test.keys.w);test.setState('play');
 $('pause').hidden=false;down('KeyW','w');joy.dispatch('pointerdown',{pointerId:4,clientX:90,clientY:50});assert(!test.keys.w&&!test.touch.on);
 $('pause').hidden=true;down('KeyW','w');doc.dispatch('focusin',{target:{tagName:'TEXTAREA'}});assert(!test.keys.w);
+test.setState('lobby');down('KeyW','w');assert(test.keys.w);down('Space',' ');assert.equal(test.jumps,1);down('KeyF','f');assert.equal(test.interacts,1);
+test.resetInput();test.hub.open=true;down('KeyD','d');assert(!test.keys.d);down('Escape','Escape');assert(!test.hub.open);
+joy.dispatch('pointerdown',{pointerId:6,clientX:90,clientY:50});assert(test.touch.on);global.dispatch('blur');assert(!test.touch.on&&!test.keys.w);
 console.log('PASS physical key release, lost focus, repeat, pointer capture loss, cancellation, visibility, menu and online pause, editable focus.');

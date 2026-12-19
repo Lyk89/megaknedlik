@@ -70,12 +70,12 @@ kbd{background:#000;border-radius:5px;padding:1px 6px;font:700 13px Rubik}
 <div id="menu">
   <h1>MEGAKNEDLÍK</h1>
   <div class="sub">Survivors po česku: přežij sídliště, chaty, nádraží, tržnici, školu i koupaliště.</div>
-  <div class="note">Verze 0.12 · vyber hrdinu a vstup do společného lobby</div>
+  <div class="note">Verze 0.13 · vyber hrdinu a vstup na Náměstí U Knedlíku</div>
   <div id="bar">
     <label>Jméno <input id="nameIn" maxlength="16" placeholder="Tvoje jméno" autocomplete="nickname"></label>
     <span class="sel">Hrdina: <b id="selName"></b></span>
-    <button id="hostBtn" class="btn3">🌐 Vstoupit do lobby</button>
-    <button id="soloBtn">▶ Hrát sám</button>
+    <button id="hostBtn" class="btn3">🌐 Vstoupit na náměstí</button>
+    <button id="soloBtn">▶ Vybrat mapu pro sólo</button>
     <button id="boardBtn" class="btn2">🏆 Žebříček</button>
     <button id="statsBtn" class="btn2">📊 Statistiky</button>
     <button id="cloudBtn" class="btn2">☁️ Uložení</button>
@@ -85,7 +85,6 @@ kbd{background:#000;border-radius:5px;padding:1px 6px;font:700 13px Rubik}
   </div>
   <div id="pets"></div>
   <div id="heroes"></div>
-  <details class="menu-options"><summary>⚙️ Výběr mapy a obtížnosti pro sólo</summary><div id="maps"></div><div id="tiers"></div></details>
   <details class="menu-options"><summary>🔒 Soukromá hra s kódem</summary><div class="row"><button id="privateHostBtn" class="btn3">Vytvořit soukromou hru</button><input id="codeIn" maxlength="5" placeholder="KÓD" aria-label="Kód místnosti"><button id="joinBtn" class="btn2">Připojit se</button></div></details>
   <div id="keys"><kbd>WASD</kbd> pohyb · <kbd>Mezerník</kbd> skok (přes nepřátele) · <kbd>Shift</kbd> skluz · tah myší nebo <kbd>Q</kbd><kbd>E</kbd> otáčení kamery · <kbd>P</kbd> pauza · <kbd>M</kbd> zvuk. Útočí se samo. Sbírej koruny, vylepšuj se a přežij 3 bossy. Online hra: jeden hráč založí místnost a ostatní zadají její kód (max. 4 hráči).</div>
 </div>
@@ -254,18 +253,43 @@ tr.me td{background:rgba(255,212,0,.18)}
 .lobby-muted{color:#aebcda;font-size:13px;margin:5px 0}
 #lobby button:disabled{opacity:.46;cursor:not-allowed}#lobbyCode{font-size:18px;letter-spacing:2px;display:inline}
 @media(max-width:760px){.lobby-grid{grid-template-columns:1fr}#lobby .lobby-shell{padding:10px;border-radius:10px}#lobbyList{grid-template-columns:1fr}.lobby-panel{padding:10px}.lobby-head h2{font-size:30px}#chatLog{height:155px}}
+/* 3D náměstí je stále viditelné; výběr hry a chat jsou zavíratelné panely. */
+#lobby{background:none;pointer-events:none;padding:0;overflow:hidden;display:block}
+#lobby.hidden{display:none!important}
+#lobby .lobby-shell{width:100%;max-width:none!important;margin:0;padding:0;background:none;border:0;border-radius:0;box-shadow:none;height:100%}
+#lobby .lobby-head{position:absolute;top:10px;left:10px;right:10px;margin:0;pointer-events:auto;background:rgba(16,23,43,.94);border:2px solid #060a15;border-radius:13px;padding:8px 11px;gap:6px;align-items:center}
+#lobby .lobby-head h2{font-size:clamp(20px,3vw,30px);line-height:1.05}
+#lobby #lobbyStatus{padding:0;margin:3px 0 0;min-height:0;font-size:12px}
+#lobby .lobby-actions{gap:5px}
+#lobby .lobby-head button{font-size:12px;padding:7px 10px;min-height:35px}
+#lobby .hub-nav{display:flex;gap:5px;flex-wrap:wrap}
+#lobby .hub-nav button{background:#263654;color:white;border:1px solid #506387}
+#lobby .hub-nav button.sel{background:var(--yel);color:#152136;border-color:var(--yel)}
+#lobby .lobby-grid{display:none}
+#lobby.hub-open .lobby-grid{display:block;position:absolute;top:var(--hub-panel-top,100px);bottom:14px;right:12px;width:min(510px,calc(100% - 24px));overflow:auto;overscroll-behavior:contain;pointer-events:auto;padding:0 3px 0 0;scrollbar-width:thin}
+#lobby.hub-game .lobby-grid>div:last-child,#lobby.hub-social .lobby-grid>div:first-child{display:none}
+#lobby .lobby-panel{background:rgba(16,23,43,.97);box-shadow:3px 4px 0 #0b111c}
+#lobby .lobby-mode{display:none}
+#hubHelp{position:absolute;bottom:15px;left:16px;max-width:45%;background:rgba(15,22,38,.85);border-radius:8px;padding:8px 11px;color:#e0e9fa;font-size:12px}
+#hubPrompt{position:absolute;bottom:70px;left:50%;transform:translateX(-50%);pointer-events:auto;box-shadow:3px 4px 0 #121722;white-space:nowrap;max-width:95%}
+#lobby.hub-open #hubPrompt,#lobby.hub-open #hubHelp{display:none}
+#touchUI.hub #tSlide,#touchUI.hub #tPause{display:none}
+.tag.hub-tag{background:rgba(14,22,38,.92);padding:4px 8px;border-radius:7px;text-shadow:none;border:1px solid #526586;font-size:12px}
+.hub-tag .tag-class{font-size:10px;display:block;text-align:center;color:#c9dbeb}
+@media(max-width:760px){#lobby .lobby-head{left:5px;right:5px;top:5px;padding:6px 8px}#lobby .lobby-head h2{font-size:20px}#lobby .lobby-head button{padding:6px 8px;font-size:12px}#lobby.hub-open .lobby-grid{top:var(--hub-panel-top,134px);bottom:5px;right:5px;width:calc(100% - 10px)}#hubHelp{display:none}#hubPrompt{bottom:165px}}
 </style>
 <div id="lobby" class="modal hidden"><div class="box lobby-shell">
-  <header class="lobby-head"><div><h2 id="lobbyTitle">SÍDLIŠTNÍ LOBBY</h2><p id="lobbyStatus" role="status">Připojuji se…</p></div><div class="lobby-actions"><span class="lobby-online" id="onlineCount">● Připojuji se</span><button id="reconnectSocialBtn" class="btn2 hidden">Obnovit spojení</button><button id="leaveBtn" class="btn2">Odejít</button></div></header>
+  <header class="lobby-head"><div><h2 id="lobbyTitle">SÍDLIŠTNÍ LOBBY</h2><p id="lobbyStatus" role="status">Připojuji se…</p></div><div class="lobby-actions"><span class="lobby-online" id="onlineCount">● Připojuji se</span><button id="reconnectSocialBtn" class="btn2 hidden">Obnovit spojení</button><button id="leaveBtn" class="btn2">Změnit hrdinu</button></div><nav class="hub-nav" aria-label="Režim hry"><button id="hubSolo">▶ Sólo</button><button id="hubCoop">🤝 Parta</button><button id="hubPvp">⚔️ PvP</button><button id="hubSocial">💬 Hráči a chat</button><button id="hubClose" class="hidden">✕ Zavřít panel</button></nav></header>
+  <div id="hubHelp">WASD / šipky · pohyb · myš nebo Q/E · kamera · F u stanoviště · mezerník · skok</div><button id="hubPrompt" class="hidden"></button>
   <div class="lobby-grid">
     <div>
       <section class="lobby-panel">
         <div class="lobby-section-top"><h3 id="partyTitle">Založ skupinu</h3><span id="partyCount" class="lobby-muted">Max. 4 hráči</span></div>
-        <div id="modeRow" class="lobby-mode"><button id="modeCoop" class="tierb">🤝 Co-op</button><button id="modePvp" class="tierb">⚔️ PvP aréna</button></div>
         <div id="lobbyMap"></div><div id="lobbyMaps"></div><div id="lobbyTiers"></div>
         <div id="lobbyList"></div>
         <div id="codeRow" class="lobby-actions hidden"><small>Kód: <b id="lobbyCode">-----</b></small><button id="copyBtn" class="btn2">Kopírovat</button></div>
         <div class="lobby-actions" style="margin-top:9px">
+          <button id="soloStartBtn" class="btn3 hidden">▶ Spustit sólo</button>
           <button id="partyBtn" class="btn3">＋ Založit skupinu</button><button id="readyBtn" class="btn2 hidden">✓ Připraven</button>
           <button id="startBtn" class="btn3 hidden">▶ Start zápasu</button><button id="partyLeaveBtn" class="btn2 hidden">Opustit skupinu</button>
         </div><p id="readyHint" class="lobby-muted"></p>
@@ -1355,13 +1379,58 @@ function buildVanoce(){
   shop(-30,10,14,8,6,0xffebee,'SVAŘÁK A PUNČ','#b71c1c','#ffffff');
   trees(80,pineGeo,14);breakables(45,['darek','darek','popelnice']);
 }
+/* Samostatné bezpečné náměstí. Není součástí výher, výzev ani bojových map. */
+const HUB_LIMIT=24,HUB_MAP={id:'hub',name:'Náměstí U Knedlíku',sky:0xb5d5ef,fog:[46,120],ground:'#7c9b68'};
+const HUB_STATIONS=[
+  {id:'solo',text:'SÓLO',x:-15,z:-12,color:0x30b9ff},
+  {id:'coop',text:'PARTA',x:0,z:-17,color:0x61e494},
+  {id:'pvp',text:'PVP',x:15,z:-12,color:0xff6859},
+  {id:'social',text:'HOSPODA',x:15,z:14,color:0xffc64b}
+];
+function buildHub(){
+  const box=(x,y,z,w,h,d,c)=>{const m=W(new THREE.Mesh(new THREE.BoxGeometry(w,h,d),new THREE.MeshLambertMaterial({color:c})));m.position.set(x,y,z);return m;};
+  const disc=(x,z,r,y,c)=>{const m=W(new THREE.Mesh(new THREE.CircleGeometry(r,40),new THREE.MeshLambertMaterial({color:c})));m.rotation.x=-Math.PI/2;m.position.set(x,y,z);return m;};
+  strip(walkTex,0,0,48,48,.025);
+  strip(walkTex,0,0,8,50,.035);strip(walkTex,0,0,50,8,.035);
+  for(const s of HUB_STATIONS){
+    const{x,z,color}=s;
+    disc(x,z,3.8,.045,color);disc(x,z,3.35,.055,0x29354a);
+    box(x-3,2,z-2.6,.6,4,.65,color);box(x+3,2,z-2.6,.6,4,.65,color);
+    box(x,4.2,z-2.6,6.6,.6,.85,color);
+    const sign=W(new THREE.Mesh(new THREE.PlaneGeometry(6.6,1.65),new THREE.MeshBasicMaterial({map:signTex(s.text,'#1b2438','#fff3d4'),side:THREE.DoubleSide})));
+    sign.position.set(x,5,z-2.55);
+    for(const dx of[-3,3])colliders.push({x:x+dx,z:z-2.6,hw:.3,hd:.325});
+  }
+  // Centrální kašna, zeleň, lavičky a paneláky v pozadí.
+  box(0,.35,0,5.2,.7,5.2,0xa7b0b5);box(0,.72,0,4.6,.08,4.6,0x4abde5);
+  box(0,1.3,0,.8,1.2,.8,0xe5e3d6);disc(0,0,1.1,1.96,0x55caff);
+  colliders.push({x:0,z:0,hw:2.6,hd:2.6});
+  for(const[x,z]of[[-20,2],[20,1],[-19,15],[-7,20],[8,20],[-23,-22],[23,-22]]){
+    box(x,.2,z,2.7,.4,2.7,0xb7a58d);box(x,.42,z,2.4,.08,2.4,0x477844);
+    const tr=W(new THREE.Mesh(treeGeo,vcMat));tr.position.set(x,.4,z);colliders.push({x,z,hw:1.35,hd:1.35});
+  }
+  for(const[x,z]of[[-7,5],[7,5],[-10,16],[10,16]]){
+    box(x,.55,z,3,.18,.65,0x9d6336);box(x,1,z-.32,3,.65,.14,0x9d6336);
+    box(x-1,.25,z,.2,.5,.5,0x38414a);box(x+1,.25,z,.2,.5,.5,0x38414a);colliders.push({x,z,hw:1.5,hd:.4});
+  }
+  building(-20,-33,17,9,16,'#b4b6a4');building(0,-33,18,9,19,'#ccc0ac');building(20,-33,17,9,15,'#99bacc');
+  shop(11,30,16,8,6,0xdfc79c,'U KNEDLÍKU','#32523b','#fff5ba');
+  shop(-13,30,14,8,5,0xe1e1dc,'VEČERKA','#853836','#ffffff');
+  for(const x of[-25,25])for(const z of[-18,-6,6,18]){
+    box(x,.55,z,.4,1.1,3.6,0xacb9bc);
+  }
+  for(const[x,z]of[[-20,-6],[20,-6],[-5,18],[5,18]]){
+    box(x,2.3,z,.18,4.6,.18,0x485058);box(x,4.6,z,.9,.22,.9,0xffe6a3);
+    colliders.push({x,z,hw:.09,hd:.09});
+  }
+}
 const inPool=(x,z)=>curMap&&curMap.id==='koupaliste'&&POOLS.some(p=>Math.abs(x-p.x)<p.hw&&Math.abs(z-p.z)<p.hd);
 function buildWorld(mapId,seed){
-  const M=MAP_BY_ID[mapId]||MAPS[0];
+  const M=mapId==='hub'?HUB_MAP:MAP_BY_ID[mapId]||MAPS[0];
   if(worldGroup){scene.remove(worldGroup);worldGroup.traverse(o=>{if(!o.isMesh)return;if(!o.geometry.userData.shared)o.geometry.dispose();
     for(const m of[].concat(o.material)){if(m.userData.shared||m===vcMat)continue;if(m.map&&!Object.values(groundTex).includes(m.map)&&m.map.image)m.map.dispose();m.dispose();}});}
   worldGroup=new THREE.Group();scene.add(worldGroup);colliders.length=0;HILLS=[];RAMPS=[];BREAKS=[];curMap=M;seedRng(seed);
-  ({vanoce:buildVanoce,chaty:buildChaty,nadrazi:buildNadrazi,trznice:buildTrznice,skola:buildSkola,koupaliste:buildKoupaliste}[M.id]||buildSidliste)();
+  ({hub:buildHub,vanoce:buildVanoce,chaty:buildChaty,nadrazi:buildNadrazi,trznice:buildTrznice,skola:buildSkola,koupaliste:buildKoupaliste}[M.id]||buildSidliste)();
   const gg=new THREE.PlaneGeometry(320,320,HILLS.length?110:1,HILLS.length?110:1);
   if(HILLS.length){const pa=gg.attributes.position;for(let i=0;i<pa.count;i++)pa.setZ(i,terrainH(pa.getX(i),-pa.getY(i)));gg.computeVertexNormals();}
   const ground=W(new THREE.Mesh(gg,new THREE.MeshLambertMaterial({map:getGroundTex(M)})));ground.rotation.x=-Math.PI/2;
@@ -2210,7 +2279,7 @@ function advanceRemotePlayers(dt){
 }
 
 /* ================= SÍŤ (PeerJS) ================= */
-const PEER_PREFIX='megaknedlik-v4-',CODE_CH='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+const PEER_PREFIX='megaknedlik-v5-',CODE_CH='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 let lobbyPvp=false,selPvp=false,lobbyTier=1,lobbyMap='sidliste',peer=null,hostConn=null,roomCode='',lobby=[],pidSeq=1,CS=null,netOut=[],netT=0,sendT=0;
 const conns=new Map();let partyPublic=false,partyOnline=false,partyTimer=null;
 const makeCode=()=>Array.from({length:5},()=>CODE_CH[(Math.random()*CODE_CH.length)|0]).join('');
@@ -2259,6 +2328,7 @@ function hostOnData(conn,d){
   if(d.t==='ready'&&state==='lobby'&&conn.pid&&conns.get(conn.pid)===conn){
     const q=lobby.find(x=>x.id===conn.pid);if(q){q.ready=!!d.ready;broadcastLobby();}return;
   }
+  if(d.t==='hubPose'&&state==='lobby'&&conn.pid&&conns.get(conn.pid)===conn){const q=lobby.find(x=>x.id===conn.pid),pose=hubPose(d.pose);if(q&&pose){q.pose=pose;broadcast({t:'hubPose',id:q.id,pose});}return;}
   const P=conn.pid&&PL(conn.pid);if(!P||conns.get(conn.pid)!==conn||state!=='play'||G.over)return;
   if(d.t==='i'){if(state!=='play'||G.over||G.players.some(q=>q.choices&&!q.dead)){clearRemoteInput(P);return;}acceptRemoteInput(P,d);}
   else if(d.t==='p')applyChoice(P,d.i|0);
@@ -2270,7 +2340,7 @@ function hostOnClose(conn){
   if(state==='lobby')broadcastLobby();
   else if(G){const P=PL(conn.pid);if(P){G.players=G.players.filter(p=>p!==P);emit({k:'ban',t:P.name+' odešel ze hry',d:2});}publishSocial();}
 }
-function broadcastLobby(){renderLobby();broadcast({t:'lobby',l:lobby.map(q=>[q.id,q.name,q.hero,q.ready?1:0,q.skin]),c:roomCode,m:selMap,tr:selTier,pv:selPvp?1:0});publishSocial();}
+function broadcastLobby(){renderLobby();broadcast({t:'lobby',l:lobby.map(q=>[q.id,q.name,q.hero,q.ready?1:0,q.skin,q.pose||null]),c:roomCode,m:selMap,tr:selTier,pv:selPvp?1:0});publishSocial();}
 function joinGame(code,publicParty=false){
   code=String(code||'').trim().toUpperCase().replace(/[^A-Z0-9]/g,'');
   if(code.length!==5){toast('Zadej pětimístný kód místnosti.');return;}
@@ -2294,7 +2364,8 @@ function clientOnData(d){
   switch(d.t){
     case'deny':netError(d.m);break;
     case'welcome':myId=d.id;partyOnline=true;clearTimeout(partyTimer);lobbyStatus('Připojeno. Označ se jako připravený.');publishSocial();break;
-    case'lobby':lobby=(d.l||[]).slice(0,4).map(([id,name,hero,ready,skin])=>({id,name:cleanName(name),hero,ready:!!ready,skin}));lobbyMap=MAP_BY_ID[d.m]?d.m:'sidliste';lobbyTier=clamp(d.tr|0||1,1,3);lobbyPvp=!!d.pv;renderLobby();publishSocial();break;
+    case'lobby':lobby=(d.l||[]).slice(0,4).map(([id,name,hero,ready,skin,pose])=>({id,name:cleanName(name),hero,ready:!!ready,skin,pose:hubPose(pose)}));lobbyMap=MAP_BY_ID[d.m]?d.m:'sidliste';lobbyTier=clamp(d.tr|0||1,1,3);lobbyPvp=!!d.pv;renderLobby();publishSocial();break;
+    case'hubPose':{const q=lobby.find(x=>x.id===d.id),p=hubPose(d.pose);if(state==='lobby'&&q&&q.id!==myId&&p)q.pose=p;break;}
     case'relobby':state='lobby';G=null;LP=null;showLobby(false);lobbyStatus('Další kolo! Označ se jako připravený.');publishSocial();break;
     case'start':{buildWorld(MAP_BY_ID[d.map]?d.map:'sidliste',d.seed|0);LP=newPlayer(myId,myName(),selHero,0,myMeta(),mySkin());LP.init=false;CS=null;state='play';enterPlay();publishSocial();break;}
     case's':if(state==='play'){CS=d;CS.rt=performance.now();processEvents(d.V||[]);}break;
@@ -2308,30 +2379,54 @@ function clientOnData(d){
    Supabase Realtime Presence a Broadcast: bez ukládání chatu do DB.
    Hra samotná stále běží přes PeerJS. Každá skupina má vlastní spojení.
 */
-const SOC={active:false,channel:null,client:null,id:'',connected:false,players:[],messages:[],lastSend:0,seen:new Map(),muted:new Set(),invite:null,lastInvite:0,epoch:0};
-const SOCIAL_TOPIC='megaknedlik-public-lobby-v3';
+const SOC={active:false,channel:null,client:null,id:'',connected:false,players:[],poses:new Map(),emotes:new Map(),messages:[],lastSend:0,seen:new Map(),muted:new Set(),invite:null,lastInvite:0,epoch:0};
+const SOCIAL_TOPIC='megaknedlik-public-lobby-v4';
+const hub={x:0,z:12,y:0,vy:0,face:Math.PI,moving:false,mode:'coop',open:false,tab:'game',near:null,sendIn:0,heartbeat:0,lastSent:null};
+function hubPose(p){
+  if(!p||![p.x,p.z,p.y,p.face].every(Number.isFinite)||Math.abs(p.x)>HUB_LIMIT+.1||Math.abs(p.z)>HUB_LIMIT+.1||p.y<0||p.y>4)return null;
+  return {x:p.x,z:p.z,y:p.y,face:Math.atan2(Math.sin(p.face),Math.cos(p.face)),moving:!!p.moving};
+}
+function localHubPose(){return {x:r2(hub.x),z:r2(hub.z),y:r2(hub.y),face:r2(hub.face),moving:hub.moving};}
+function receiveHubPose(p){
+  if(!p||typeof p.id!=='string'||p.id===SOC.id||!SOC.players.some(q=>q.id===p.id&&!q.playing))return;
+  const pose=hubPose(p);if(!pose)return;
+  SOC.poses.set(p.id,pose);
+}
+function sendHubPose(dt){
+  hub.heartbeat-=dt;hub.sendIn-=dt;if(hub.sendIn>0)return;hub.sendIn=.2;
+  const pose=localHubPose(),prev=hub.lastSent;
+  const changed=!prev||JSON.stringify(pose)!==JSON.stringify(prev);
+  if(!changed&&hub.heartbeat>0)return;hub.heartbeat=2;hub.lastSent=pose;
+  if(SOC.active&&SOC.connected&&SOC.channel){try{Promise.resolve(SOC.channel.send({type:'broadcast',event:'hubPose',payload:{id:SOC.id,...pose}})).catch(()=>{});}catch(_){}}
+  // Stejný bezpečný prostor funguje i v soukromé skupině bez veřejného lobby.
+  if(hasParty()&&partyOnline){
+    if(MODE==='host'){const me=lobby.find(q=>q.id===myId);if(me)me.pose=pose;broadcast({t:'hubPose',id:myId,pose});}
+    else if(hostConn?.open)try{hostConn.send({t:'hubPose',pose});}catch(_){}
+  }
+}
 const socialCode=v=>/^[A-Z0-9]{5}$/.test(String(v||''))?String(v):'';
 const hasParty=()=>!!roomCode&&(MODE==='host'||MODE==='client');
 function closeSocial(){
   SOC.epoch++;const ch=SOC.channel,client=SOC.client;
-  SOC.active=false;SOC.channel=null;SOC.client=null;SOC.connected=false;SOC.players=[];SOC.messages=[];SOC.invite=null;SOC.seen.clear();SOC.muted.clear();SOC.lastSend=0;SOC.lastInvite=0;
+  SOC.active=false;SOC.channel=null;SOC.client=null;SOC.connected=false;SOC.players=[];SOC.poses.clear();SOC.emotes.clear();SOC.messages=[];SOC.invite=null;SOC.seen.clear();SOC.muted.clear();SOC.lastSend=0;SOC.lastInvite=0;
   if(ch&&client)try{Promise.resolve(client.removeChannel(ch)).catch(()=>{});}catch(e){}
 }
-function enterPublicLobby(){
+function enterPublicLobby(initialMode=''){
   leaveNet();MODE='solo';myId='p0';state='lobby';G=null;LP=null;selPvp=false;
+  hub.mode=initialMode==='solo'?'solo':'coop';hub.open=!!initialMode;hub.tab='game';
   SOC.active=true;SOC.id=typeof crypto!=='undefined'&&crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2);
-  showLobby(false);lobbyStatus('Připojuji tě do společného lobby…');connectSocial();
+  showLobby(false);lobbyStatus('Připojuji tě na náměstí…');connectSocial();
 }
 function returnPublicLobby(message=''){
   leavePartyNet();MODE='solo';myId='p0';state='lobby';G=null;LP=null;clearView();setMusic('sidliste',false);$('touchUI').classList.add('hidden');
-  showLobby(false);lobbyStatus(message||'Jsi ve společném lobby. Vyber mapu nebo se připoj ke skupině.');publishSocial();
+  hub.open=false;hub.mode='coop';hub.tab='game';selPvp=false;showLobby(false);lobbyStatus(message||'Jsi na náměstí. Vyber stanoviště nebo skupinu.');publishSocial();
 }
 function retrySocial(){
-  if(!SOC.active||SOC.connected)return;const ch=SOC.channel,client=SOC.client;SOC.epoch++;SOC.channel=null;SOC.client=null;SOC.players=[];if(ch&&client)try{Promise.resolve(client.removeChannel(ch)).catch(()=>{});}catch(e){}connectSocial();
+  if(!SOC.active||SOC.connected)return;const ch=SOC.channel,client=SOC.client;SOC.epoch++;SOC.channel=null;SOC.client=null;SOC.players=[];SOC.poses.clear();SOC.emotes.clear();if(ch&&client)try{Promise.resolve(client.removeChannel(ch)).catch(()=>{});}catch(e){}connectSocial();
 }
 function connectSocial(){
   if(!SOC.active||SOC.channel)return;
-  if(!window.supabase?.createClient){lobbyStatus('Veřejné lobby se nenačetlo. Zkus obnovit stránku nebo použij soukromou hru.');renderSocial();return;}
+  if(!window.supabase?.createClient){lobbyStatus('Náměstí offline. Sólo funguje bez připojení.');renderSocial();return;}
   const epoch=SOC.epoch;
   try{
     const client=SOC.client=window.supabase.createClient(SCORE_API.url,SCORE_API.key,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false}});
@@ -2342,10 +2437,11 @@ function connectSocial(){
       SOC.players=Object.entries(ch.presenceState()).flatMap(([id,entries])=>{
         const p=Array.isArray(entries)?entries[entries.length-1]:null;
         if(!p||id.length>100||!HERO_BY_ID[p.hero])return [];
-        return [{id,name:cleanName(p.name),hero:p.hero,room:socialCode(p.room),host:!!p.host,public:!!p.public,
+        return [{id,name:cleanName(p.name),hero:p.hero,skin:SKINS[p.skin]?p.skin:'normal',pose:hubPose(p.pose),room:socialCode(p.room),host:!!p.host,public:!!p.public,
           playing:!!p.playing,ready:!!p.ready,count:clamp(p.count|0,0,4),map:MAP_BY_ID[p.map]?p.map:'sidliste',tier:clamp(p.tier|0||1,1,3),pvp:!!p.pvp}];
-      });renderSocial();
+      });for(const id of SOC.poses.keys())if(!SOC.players.some(q=>q.id===id&&!q.playing))SOC.poses.delete(id);for(const id of SOC.emotes.keys())if(!SOC.players.some(q=>q.id===id))SOC.emotes.delete(id);renderSocial();
     });
+    ch.on('broadcast',{event:'hubPose'},({payload})=>{if(valid())receiveHubPose(payload);});
     ch.on('broadcast',{event:'chat'},({payload})=>{if(valid())receiveSocialChat(payload);});
     ch.on('broadcast',{event:'invite'},({payload})=>{
       if(!valid()||!payload||payload.to!==SOC.id||hasParty()||state!=='lobby')return;
@@ -2354,18 +2450,18 @@ function connectSocial(){
     });
     ch.subscribe(status=>{
       if(!valid())return;SOC.connected=status==='SUBSCRIBED';
-      if(SOC.connected){lobbyStatus(hasParty()?'Připojeno do lobby.':'Jsi ve společném lobby. Najdi spoluhráče nebo založ skupinu.');publishSocial();}
+      if(SOC.connected){lobbyStatus(hasParty()?'Připojeno do lobby.':'Jsi na náměstí. Vyber sólo, partu nebo PvP.');publishSocial();}
       else if(['CHANNEL_ERROR','TIMED_OUT','CLOSED'].includes(status)){
-        SOC.players=[];lobbyStatus('Veřejné lobby je dočasně nedostupné. Připojení se obnovuje; soukromé hry fungují nezávisle.');
+        SOC.players=[];SOC.poses.clear();lobbyStatus('Náměstí offline. Sólo funguje; online spojení se obnovuje.');
       }renderSocial();if(state==='lobby')renderLobby();
     });
-  }catch(e){SOC.connected=false;lobbyStatus('Veřejné lobby se nepodařilo připojit. Zkus to znovu za chvíli.');renderSocial();}
+  }catch(e){SOC.connected=false;lobbyStatus('Náměstí offline. Sólo funguje bez připojení.');renderSocial();}
 }
 function publishSocial(){
   if(!SOC.active||!SOC.connected||!SOC.channel)return;
   const member=lobby.find(p=>p.id===myId),joined=hasParty()&&partyOnline;
-  const data={name:myName(),hero:selHero,room:joined?roomCode:'',host:joined&&MODE==='host',public:joined&&partyPublic,
-    playing:joined&&(state==='play'||state==='over'),ready:!!member?.ready,count:joined&&MODE==='host'?lobby.length:0,
+  const data={name:myName(),hero:selHero,skin:mySkin(),pose:localHubPose(),room:joined?roomCode:'',host:joined&&MODE==='host',public:joined&&partyPublic,
+    playing:state==='play'||state==='over',ready:!!member?.ready,count:joined&&MODE==='host'?lobby.length:0,
     map:MODE==='client'?lobbyMap:selMap,tier:MODE==='client'?lobbyTier:selTier,pvp:MODE==='client'?lobbyPvp:selPvp};
   try{Promise.resolve(SOC.channel.track(data)).catch(()=>{});}catch(e){}
 }
@@ -2375,6 +2471,7 @@ function receiveSocialChat(p){
   const now=Date.now(),prev=SOC.seen.get(p.id)||0;if(now-prev<650)return;
   if(SOC.seen.size>512)SOC.seen.clear();SOC.seen.set(p.id,now);
   const known=SOC.players.find(x=>x.id===p.id);if(!known&&p.id!==SOC.id)return;
+  if(['👋','👍','😂','🥟','🔥'].includes(text))SOC.emotes.set(p.id,{text,until:Date.now()+2400});
   SOC.messages.push({name:p.id===SOC.id?myName():known.name,text,time:new Date().toLocaleTimeString('cs-CZ',{hour:'2-digit',minute:'2-digit'})});
   if(SOC.messages.length>70)SOC.messages.shift();renderSocialChat();
 }
@@ -2391,7 +2488,7 @@ async function sendSocialChat(text){
 }
 function renderSocial(){
   const live=SOC.active&&SOC.connected;
-  $('onlinePanel').classList.toggle('hidden',!SOC.active);$('chatPanel').classList.toggle('hidden',!SOC.active);$('publicGroupsPanel').classList.toggle('hidden',!SOC.active);
+  $('onlinePanel').classList.toggle('hidden',!SOC.active);$('chatPanel').classList.toggle('hidden',!SOC.active);$('publicGroupsPanel').classList.toggle('hidden',!SOC.active||(!hasParty()&&hub.mode==='solo'));
   $('reconnectSocialBtn').classList.toggle('hidden',!SOC.active||live);$('onlineCount').classList.toggle('hidden',!SOC.active);$('onlineCount').textContent=live?'● Online: '+SOC.players.length:'○ Lobby offline';
   $('chatSend').disabled=!live;$('chatInput').disabled=!live;for(const b of $('emoteRow').children)b.disabled=!live;
   if(!SOC.active)return;
@@ -2402,7 +2499,7 @@ function renderSocial(){
     return `<div class="party-card"><div><b>${esc(p.name)} · ${p.pvp?'⚔️ PvP':'🤝 Co-op'}</b><small>${m.icon} ${esc(m.name)} · stupeň ${p.tier} · ${p.count}/4</small></div><button class="btn3" data-room="${esc(p.room)}" ${disabled?'disabled':''}>${own?'Tvoje':p.count>=4?'Plná':'Připojit'}</button></div>`;
   }).join(''):'<p class="lobby-muted">Zatím žádné otevřené skupiny. Založ první!</p>';
   $('onlinePlayers').innerHTML=players.length?players.map(p=>{const h=HERO_BY_ID[p.hero],self=p.id===SOC.id,status=p.playing?'Ve hře':p.room?(p.ready?'Připraven':'Ve skupině'):'Hledá hru';
-    const canInvite=live&&MODE==='host'&&partyOnline&&partyPublic&&state==='lobby'&&lobby.length<4&&!self&&!p.room;
+    const canInvite=live&&MODE==='host'&&partyOnline&&partyPublic&&state==='lobby'&&lobby.length<4&&!self&&!p.room&&!p.playing;
     return `<div class="lp"><img alt="" src="${PORT[h.id]||''}"><div><b>${esc(p.name)}${self?' (ty)':''}</b><div class="player-sub">${esc(h.name)} · ${status}</div>${heroClassHtml(h)}</div>${canInvite?`<button class="btn2" data-invite="${esc(p.id)}">Pozvat</button>`:''}${!self?`<button class="btn2" data-mute="${esc(p.id)}" title="${SOC.muted.has(p.id)?'Zrušit ztlumení':'Ztlumit chat hráče'}" aria-label="${SOC.muted.has(p.id)?'Zrušit ztlumení':'Ztlumit chat hráče'}">${SOC.muted.has(p.id)?'🔊':'🔇'}</button>`:''}</div>`;
   }).join(''):'<p class="lobby-muted">'+(live?'Čekáme na online hráče…':'Čekáme na připojení…')+'</p>';
   const inv=SOC.invite&&Date.now()-SOC.invite.at<30000&&!hasParty()?SOC.invite:null;
@@ -2410,7 +2507,7 @@ function renderSocial(){
   $('inviteBox').innerHTML=inv?`<b>${esc(inv.name)}</b> tě zve do skupiny. <button id="acceptInvite" class="btn3">Přijmout</button> <button id="ignoreInvite" class="btn2">Odmítnout</button>`:'';
 }
 function invitePlayer(id){
-  const p=SOC.players.find(x=>x.id===id);if(!p||p.room||!SOC.connected||MODE!=='host'||!partyOnline||lobby.length>=4||!partyPublic)return;
+  const p=SOC.players.find(x=>x.id===id);if(!p||p.room||p.playing||!SOC.connected||MODE!=='host'||!partyOnline||lobby.length>=4||!partyPublic)return;
   if(Date.now()-SOC.lastInvite<2000){toast('Chvilku počkej s další pozvánkou.');return;}SOC.lastInvite=Date.now();
   SOC.channel.send({type:'broadcast',event:'invite',payload:{from:SOC.id,to:p.id,room:roomCode}}).then(status=>toast(status==='ok'?'Pozvánka odeslána.':'Pozvánku se nepodařilo odeslat.')).catch(()=>toast('Pozvánku se nepodařilo odeslat.'));
 }
@@ -2721,15 +2818,107 @@ function hud(S){
   if(S.B){$('bossname').textContent=S.B[0];$('bossfill').style.width=Math.max(0,S.B[1]*100)+'%';}
 }
 
+/* V lobby se nespouští simUpdate ani bojové funkce. Avataři mají jen vizuální pozici. */
+const hubViews=new Map();
+function dropHubAvatar(o){scene.remove(o.g);scene.remove(o.sh);o.tag.remove();o.bubble.remove();}
+function clearHub(){for(const o of hubViews.values())dropHubAvatar(o);hubViews.clear();hub.near=null;hub.lastSent=null;$('touchUI').classList.remove('hub');$('hubPrompt').classList.add('hidden');}
+function initHub(){
+  if(curMap?.id!=='hub'){
+    clearHub();buildWorld('hub',4242);applyEnv(null,1);rain.visible=false;
+    const a=rand(0,Math.PI*2);hub.x=Math.sin(a)*1.8;hub.z=12+Math.cos(a)*1.8;hub.y=hub.vy=0;hub.face=Math.PI;hub.moving=false;hub.sendIn=0;yaw=0;
+  }
+}
+function hubPanel(){
+  if(state!=='lobby')return;
+  const el=$('lobby');
+  el.classList.toggle('hub-open',hub.open);el.classList.toggle('hub-game',hub.tab==='game');el.classList.toggle('hub-social',hub.tab==='social');
+  $('hubClose').classList.toggle('hidden',!hub.open);
+  for(const [id,mode]of[['hubSolo','solo'],['hubCoop','coop'],['hubPvp','pvp'],['hubSocial','social']]){
+    $(id).classList.toggle('sel',hub.open&&(mode==='social'?hub.tab==='social':hub.tab==='game'&&hub.mode===mode));
+  }
+  $('hubSolo').disabled=hasParty();$('hubCoop').disabled=false;$('hubPvp').disabled=false;$('hubSocial').classList.toggle('hidden',!SOC.active);
+  $('touchUI').classList.toggle('hidden',!IS_TOUCH||hub.open);$('touchUI').classList.add('hub');
+  const head=el.querySelector('.lobby-head');if(head)el.style.setProperty('--hub-panel-top',Math.ceil(head.getBoundingClientRect().bottom+10)+'px');
+  if(hub.open)$('hubPrompt').classList.add('hidden');
+}
+function openHub(mode){
+  if(state!=='lobby')return;
+  resetInput();hub.open=true;hub.tab=mode==='social'?'social':'game';
+  if(mode!=='social'){
+    if(mode==='solo'&&hasParty()){toast('Nejprve opusť skupinu.');hub.mode=(MODE==='client'?lobbyPvp:selPvp)?'pvp':'coop';renderLobby();return;}
+    if(MODE==='client'){hub.mode=lobbyPvp?'pvp':'coop';}
+    else{hub.mode=mode;const pv=mode==='pvp';if(selPvp!==pv){changePartySettings(()=>{selPvp=pv;});}}
+  }
+  renderLobby();
+}
+function closeHubPanel(){if(document.activeElement&&editing(document.activeElement))document.activeElement.blur();resetInput();hub.open=false;hubPanel();}
+function hubInteract(){if(state==='lobby'&&!hub.open&&hub.near)openHub(hub.near.id);}
+function hubJump(){if(hub.y<=.01&&hub.vy<=0){hub.vy=8;hub.y=.01;}}
+function hubMovement(dt){
+  const block=controlsBlocked();if(block){hub.moving=false;}else{
+    if(keys.q)yaw+=2.2*dt*SET.cam;if(keys.e)yaw-=2.2*dt*SET.cam;
+    let ix=(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0),iz=(keys.w||keys.arrowup?1:0)-(keys.s||keys.arrowdown?1:0);
+    if(touch.on){ix=touch.x;iz=-touch.y;}
+    const mx=-Math.sin(yaw)*iz+Math.cos(yaw)*ix,mz=-Math.cos(yaw)*iz-Math.sin(yaw)*ix,len=Math.hypot(mx,mz);
+    const ox=hub.x,oz=hub.z;
+    if(len>.15){const mul=7.5*dt/Math.max(1,len);hub.x+=mx*mul;hub.z+=mz*mul;hub.face=Math.atan2(mx,mz);}
+    collide(hub,.55,0);hub.x=clamp(hub.x,-HUB_LIMIT,HUB_LIMIT);hub.z=clamp(hub.z,-HUB_LIMIT,HUB_LIMIT);
+    hub.moving=Math.hypot(hub.x-ox,hub.z-oz)>.001;
+  }
+  hub.vy-=24*dt;hub.y=Math.max(0,hub.y+hub.vy*dt);if(!hub.y)hub.vy=0;
+  hub.near=HUB_STATIONS.find(s=>Math.hypot(s.x-hub.x,s.z-hub.z)<4.4)||null;
+  const prompt=$('hubPrompt');prompt.classList.toggle('hidden',hub.open||!hub.near);
+  if(hub.near)prompt.textContent=(IS_TOUCH?'':'F · ')+({solo:'Vybrat mapu pro sólo',coop:'Vybrat mapu a partu',pvp:'Vybrat PvP arénu',social:'Hráči a chat'}[hub.near.id]);
+}
+function hubActors(){
+  const meId=SOC.active?SOC.id:'local',self={id:meId,name:myName(),hero:selHero,skin:mySkin(),pose:hub,self:true};
+  const others=SOC.active&&SOC.connected?SOC.players.filter(p=>p.id!==meId&&!p.playing).map(p=>({...p,pose:SOC.poses.get(p.id)||p.pose})):
+    lobby.filter(p=>p.id!==myId).map(p=>({...p,id:'party:'+p.id}));
+  // Presence může přijít dříve než první pohyb; ukaž hráče u vstupu.
+  return [self,...others.slice(0,64).map((p,i)=>({...p,pose:p.pose||{x:(i%7-3)*1.35,z:9+Math.floor(i/7)*1.2,y:0,face:Math.PI,moving:false}}))];
+}
+function updateHubAvatars(dt){
+  const seen=new Set();
+  for(const p of hubActors()){
+    const skin=SKINS[p.skin]?p.skin:'normal',id=HERO_BY_ID[p.hero]?p.hero:'kotlar',h=HERO_BY_ID[id],pos=p.pose;let o=hubViews.get(p.id);
+    seen.add(p.id);
+    if(o&&(o.hero!==id||o.skin!==skin)){dropHubAvatar(o);hubViews.delete(p.id);o=null;}
+    if(!o){
+      const g=makeHeroMesh(id,skin);g.position.set(pos.x,pos.y,pos.z);g.rotation.y=pos.face;scene.add(g);
+      const sh=new THREE.Mesh(flatCircle,shadowMat);sh.scale.setScalar(id==='libso'?1.4:.65);scene.add(sh);
+      const tag=document.createElement('div'),bubble=document.createElement('div');tag.className='tag hub-tag';bubble.className='bubble';$('tags').appendChild(tag);$('tags').appendChild(bubble);
+      o={g,sh,tag,bubble,hero:id,skin,walk:0,rot:pos.face};hubViews.set(p.id,o);
+    }
+    const k=p.self?1:1-Math.exp(-dt*13),g=o.g;
+    g.position.x+=(pos.x-g.position.x)*k;g.position.z+=(pos.z-g.position.z)*k;g.position.y+=(pos.y-g.position.y)*k;
+    o.rot+=Math.atan2(Math.sin(pos.face-o.rot),Math.cos(pos.face-o.rot))*Math.min(1,dt*14);g.rotation.y=o.rot;
+    if(pos.moving)o.walk+=dt*13;const swing=pos.moving?Math.sin(o.walk)*.65:0;
+    g.userData.legs.forEach((l,i)=>l.rotation.x=swing*(i?-1:1));o.sh.position.set(g.position.x,.07,g.position.z);
+    const label=p.name+(p.self?' (ty)':'')+' · '+HERO_CLASSES[h.classId].icon+' '+HERO_CLASSES[h.classId].label;
+    if(o.label!==label){o.label=label;o.tag.textContent=label;o.tag.className='tag hub-tag'+(p.self?' me':'');}
+    const e=SOC.emotes.get(p.id);o.bubble.textContent=e&&e.until>Date.now()&&!SOC.muted.has(p.id)?e.text:'';
+  }
+  for(const[id,o]of hubViews)if(!seen.has(id)){dropHubAvatar(o);hubViews.delete(id);}
+}
+function hubOverlays(){
+  for(const o of hubViews.values()){
+    const g=o.g,p=toScreen(g.position.x,g.position.y+(o.hero==='libso'?2.4:2.9),g.position.z);
+    const visible=p&&p[0]>=0&&p[0]<=innerWidth&&p[1]>=0&&p[1]<=innerHeight;
+    o.tag.style.display=visible?'block':'none';o.bubble.style.opacity=visible&&o.bubble.textContent?1:0;
+    if(visible){o.tag.style.left=p[0]+'px';o.tag.style.top=p[1]+'px';o.bubble.style.left=p[0]+'px';o.bubble.style.top=(p[1]-26)+'px';}
+  }
+}
+function tickHub(dt){hubMovement(dt);sendHubPose(dt);updateHubAvatars(dt);}
+
 /* ================= UI ================= */
 let selHero='kotlar',selMap='sidliste',selTier=1,lastChoices=null;
 const myName=()=>cleanName($('nameIn').value);
 function toast(m){const t=$('toast');t.textContent=m;t.classList.remove('hidden');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.add('hidden'),5000);}
 function hideAll(){resetInput();inputFrozen=false;['menu','lobby','levelup','pause','over','board','hud','shop','statsM','settings','tut','cloud','perkM'].forEach(i=>$(i).classList.add('hidden'));uiChoice=false;paused=false;}
-function enterPlay(){hideAll();clearView();invKey='';$('touchUI').classList.toggle('hidden',!IS_TOUCH);ensureAudio();setMusic(curMap?curMap.id:'sidliste',true);$('hud').classList.remove('hidden');$('help').textContent=MODE==='solo'?'Mezerník 2× = dvojskok · P pauza · M zvuk':'Mezerník 2× = dvojskok · při výběru vylepšení se hra všem zastaví · stůj u padlého kámoše 3 s a oživíš ho · M zvuk';}
-function toMenu(){G=null;LP=null;MODE='solo';myId='p0';state='menu';$('touchUI').classList.add('hidden');setMusic('sidliste',false);hideAll();clearView();applyEnv(null,1);buildWorld(selMap,4242);renderMenu();$('menu').classList.remove('hidden');}
-function startSolo(hero){if(hero)selHero=hero;if(!heroUnlocked(selHero))selHero='kotlar';if(!mapUnlocked(selMap))selMap='sidliste';leaveNet();MODE='solo';myId='p0';
-  if(!tierUnlocked(selMap,selTier))selTier=1;buildWorld(selMap,(Math.random()*1e9)|0);newGame([{id:'p0',name:myName(),hero:selHero,meta:myMeta(),skin:mySkin()}],selMap,selTier);state='play';enterPlay();
+function enterPlay(){hideAll();clearView();clearHub();invKey='';$('touchUI').classList.toggle('hidden',!IS_TOUCH);ensureAudio();setMusic(curMap?curMap.id:'sidliste',true);$('hud').classList.remove('hidden');$('help').textContent=MODE==='solo'?'Mezerník 2× = dvojskok · P pauza · M zvuk':'Mezerník 2× = dvojskok · při výběru vylepšení se hra všem zastaví · stůj u padlého kámoše 3 s a oživíš ho · M zvuk';}
+function toMenu(){clearHub();G=null;LP=null;MODE='solo';myId='p0';state='menu';$('touchUI').classList.add('hidden');setMusic('sidliste',false);hideAll();clearView();applyEnv(null,1);buildWorld(selMap,4242);renderMenu();$('menu').classList.remove('hidden');}
+function startSolo(hero){if(hero)selHero=hero;if(!heroUnlocked(selHero))selHero='kotlar';if(!MAP_BY_ID[selMap]||!mapUnlocked(selMap))selMap='sidliste';if(SOC.active)leavePartyNet();else leaveNet();MODE='solo';myId='p0';
+  if(!tierUnlocked(selMap,selTier))selTier=1;buildWorld(selMap,(Math.random()*1e9)|0);newGame([{id:'p0',name:myName(),hero:selHero,meta:myMeta(),skin:mySkin()}],selMap,selTier);state='play';enterPlay();publishSocial();
   emit({k:'ban',t:'PŘEŽIJ: '+MAP_BY_ID[selMap].name.toUpperCase()+'!',d:2});say(G.players[0],G.players[0].hero.quotes[0]);}
 function partyCanStart(){
   return MODE==='host'&&partyOnline&&state==='lobby'&&lobby.length>=(selPvp||partyPublic?2:1)&&lobby.every(q=>q.ready);
@@ -2741,30 +2930,34 @@ function startHostGame(){
   emit({k:'ban',t:G.pvp?'⚔ PVP ARÉNA: POSLEDNÍ PŘEŽIVŠÍ VYHRÁVÁ!':'PŘEŽIJTE: '+MAP_BY_ID[selMap].name.toUpperCase()+'!',d:3});
 }
 function showLobby(isHost){
-  hideAll();clearView();$('touchUI').classList.add('hidden');$('lobby').classList.remove('hidden');$('lobby').classList.toggle('private',!SOC.active);
-  $('lobbyTitle').textContent=SOC.active?'SÍDLIŠTNÍ LOBBY':'SOUKROMÁ HRA';renderLobby();renderSocialChat();
+  hideAll();clearView();setMusic('sidliste',false);initHub();$('lobby').classList.remove('hidden');$('lobby').classList.toggle('private',!SOC.active);
+  if(hasParty()){hub.mode=(MODE==='client'?lobbyPvp:selPvp)?'pvp':'coop';hub.tab='game';hub.open=true;}
+  $('lobbyTitle').textContent=SOC.active?'NÁMĚSTÍ U KNEDLÍKU':'SOUKROMÉ NÁMĚSTÍ';renderLobby();renderSocialChat();
 }
 function lobbyStatus(m){$('lobbyStatus').textContent=m;}
 function renderLobby(){
-  const joined=hasParty(),host=MODE==='host',client=MODE==='client',canEdit=!client&&state==='lobby',
+  if(state==='lobby'&&MODE!=='client'&&(!MAP_BY_ID[selMap]||!mapUnlocked(selMap))){selMap='sidliste';selTier=1;}
+  if(state==='lobby'&&MODE!=='client'&&!tierUnlocked(selMap,selTier))selTier=1;
+  const joined=hasParty(),host=MODE==='host',client=MODE==='client',canEdit=!client&&state==='lobby',solo=!joined&&hub.mode==='solo',
     map=client?lobbyMap:selMap,tier=client?lobbyTier:selTier,pvp=client?lobbyPvp:selPvp,mm=MAP_BY_ID[map]||MAPS[0],me=lobby.find(q=>q.id===myId);
-  $('partyTitle').textContent=joined?'Tvoje skupina':'Založ skupinu';
-  $('partyCount').textContent=joined?lobby.length+'/4 hráči':'Max. 4 hráči';
-  $('lobbyMap').textContent=mm.icon+' '+mm.name+' · '+TIERS[tier-1].name+' · '+(pvp?'⚔️ PvP aréna':'🤝 Co-op');
-  $('modeCoop').classList.toggle('sel',!pvp);$('modePvp').classList.toggle('sel',pvp);$('modeCoop').disabled=!canEdit;$('modePvp').disabled=!canEdit;
+  if(joined)hub.mode=pvp?'pvp':'coop';
+  $('partyTitle').textContent=solo?'Vyber mapu a obtížnost':joined?'Tvoje skupina':pvp?'PvP aréna':'Založ partu';
+  $('partyCount').textContent=solo?'1 hráč':joined?lobby.length+'/4 hráči':'Max. 4 hráči';
+  $('lobbyMap').textContent=mm.icon+' '+mm.name+' · '+TIERS[tier-1].name+' · '+(solo?'▶ Sólo':pvp?'⚔️ PvP aréna':'🤝 Co-op');
+  $('soloStartBtn').classList.toggle('hidden',!solo);$('soloStartBtn').disabled=!mapUnlocked(map)||!tierUnlocked(map,tier);
   $('lobbyMaps').innerHTML=MAPS.map(m=>{
     const allowed=mapUnlocked(m.id),selected=m.id===map,disabled=!canEdit||!allowed;
-    return `<button data-map="${m.id}" class="${selected?'sel':''}" ${disabled?'disabled':''} title="${esc(!allowed&&!client?'Mapa se odemkne výhrou na předchozí mapě':m.desc)}">${!allowed&&!client?'🔒 ':''}${m.icon} ${esc(m.name)}</button>`;
+    return `<button data-map="${m.id}" class="${selected?'sel':''}" ${disabled?'disabled':''} title="${esc(!allowed&&!client?m.event?'Dostupné v prosinci a lednu nebo po předchozí výhře':'Odemkneš výhrou: '+(MAP_BY_ID[m.unlock]?.name||'předchozí mapa'):m.desc)}">${!allowed&&!client?'🔒 ':''}${m.icon} ${esc(m.name)}${!allowed&&!client?'<br><small>'+esc(m.event?'Vánoční event':'Vyhraj '+(MAP_BY_ID[m.unlock]?.name||'předchozí mapu'))+'</small>':''}</button>`;
   }).join('');
   $('lobbyTiers').innerHTML=TIERS.map((t,i)=>`<button data-tier="${i+1}" class="tierb${tier===i+1?' sel':''}" ${!canEdit||!tierUnlocked(map,i+1)?'disabled':''}>${esc(t.name)}</button>`).join('');
   $('lobbyList').innerHTML=lobby.map((q,i)=>{const h=HERO_BY_ID[q.hero]||HEROES[0];return `<div class="lp"><img alt="" src="${PORT[h.id]||''}"><div><b>${esc(q.name)}${q.id===myId?' (ty)':''}</b>${i===0?' <span class="hostb">hostitel</span>':''}<div class="player-sub">${esc(h.name)}</div>${heroClassHtml(h)}<span class="ready-tag${q.ready?'':' waiting'}">${q.ready?'✓ Připraven':'○ Čeká'}</span></div></div>`;}).join('');
   $('codeRow').classList.toggle('hidden',!joined||SOC.active);$('lobbyCode').textContent=roomCode||'-----';
-  $('partyBtn').classList.toggle('hidden',joined||!SOC.active);$('partyBtn').disabled=!SOC.connected;
+  $('partyBtn').classList.toggle('hidden',solo||joined||!SOC.active);$('partyBtn').disabled=!SOC.connected;
   $('readyBtn').classList.toggle('hidden',!joined);$('readyBtn').disabled=!partyOnline||!me;$('readyBtn').textContent=me?.ready?'✕ Zrušit připravenost':'✓ Připraven';
   $('startBtn').classList.toggle('hidden',!host);$('startBtn').disabled=!partyCanStart();
   $('partyLeaveBtn').classList.toggle('hidden',!joined||!SOC.active);
-  $('readyHint').textContent=joined?(client?'Mapu a režim vybírá hostitel.':'Změna mapy, režimu nebo obtížnosti zruší připravenost všech.')+(pvp?' PvP vyžaduje nejméně dva hráče.':''):'Vyber režim a mapu, nebo se připoj k otevřené skupině.';
-  renderSocial();
+  $('readyHint').textContent=solo?'Zvol dostupnou mapu. Zamčené mapy odemkneš postupem hry.':joined?(client?'Mapu a režim vybírá hostitel.':'Změna mapy, režimu nebo obtížnosti zruší připravenost všech.')+(pvp?' PvP vyžaduje nejméně dva hráče.':''):'Vyber režim a mapu, nebo se připoj k otevřené skupině.';
+  renderSocial();$('publicGroupsPanel').classList.toggle('hidden',solo||!SOC.active);hubPanel();
 }
 let choiceRR=0,choiceBN=0;
 function cardHtml(c,i){
@@ -2849,9 +3042,10 @@ $('againBtn').onclick=()=>{
   else if(MODE==='host'){G=null;state='lobby';for(const q of lobby)q.ready=false;clearView();showLobby(true);lobbyStatus('Další kolo! Až budou všichni připravení, dej Start.');broadcast({t:'relobby'});broadcastLobby();}
 };
 $('menuBtn').onclick=()=>{if(SOC.active)returnPublicLobby();else{leaveNet();toMenu();}};
-$('soloBtn').onclick=()=>{ensureAudio();if(!SAVE.tut)showTut(()=>startSolo());else startSolo();};
+$('soloBtn').onclick=()=>{ensureAudio();enterPublicLobby('solo');};
+$('soloStartBtn').onclick=()=>{if(state!=='lobby'||hasParty()||!mapUnlocked(selMap)||!tierUnlocked(selMap,selTier))return;resetInput();if(!SAVE.tut)showTut(()=>startSolo());else startSolo();};
 $('hostBtn').onclick=()=>{ensureAudio();enterPublicLobby();};
-$('privateHostBtn').onclick=()=>{ensureAudio();hostGame(false);};
+$('privateHostBtn').onclick=()=>{ensureAudio();selPvp=false;hostGame(false);};
 $('joinBtn').onclick=()=>{ensureAudio();joinGame($('codeIn').value);};
 $('codeIn').addEventListener('keydown',e=>{if(e.key==='Enter')$('joinBtn').click();});
 $('startBtn').onclick=startHostGame;
@@ -2912,18 +3106,20 @@ async function showBoard(hl){
 /* ================= VSTUP ================= */
 const keyName=e=>({KeyW:'w',KeyA:'a',KeyS:'s',KeyD:'d',KeyQ:'q',KeyE:'e',ArrowUp:'arrowup',ArrowDown:'arrowdown',ArrowLeft:'arrowleft',ArrowRight:'arrowright',Space:' ',ShiftLeft:'shift',ShiftRight:'shift'}[e.code]||String(e.key||'').toLowerCase());
 const editing=el=>!!(el&&(el.isContentEditable||['INPUT','TEXTAREA','SELECT'].includes(el.tagName)));
-function controlsBlocked(){return state!=='play'||uiChoice||paused||inputFrozen||document.hidden||!$('pause').classList.contains('hidden');}
+function controlsBlocked(){if(state==='lobby')return hub.open||inputFrozen||document.hidden||!$('tut').classList.contains('hidden')||editing(document.activeElement);return state!=='play'||uiChoice||paused||inputFrozen||document.hidden||!$('pause').classList.contains('hidden');}
 addEventListener('keydown',e=>{
   if(editing(e.target))return;
   const k=keyName(e);
-  if(state==='play'&&[' ','arrowup','arrowdown','arrowleft','arrowright'].includes(k))e.preventDefault();
+  if((state==='play'||state==='lobby')&&[' ','arrowup','arrowdown','arrowleft','arrowright'].includes(k))e.preventDefault();
   if(e.repeat)return; // A held key must not re-arm movement after a reset.
   if(uiChoice&&['1','2','3'].includes(k)){choose(+k-1);return;}
   if(uiChoice&&k==='r'){reroll();return;}
+  if(state==='lobby'){if(k==='escape'){if(hub.open&&!editing(document.activeElement))closeHubPanel();return;}if(k==='f'&&!controlsBlocked()){hubInteract();return;}}
   if(k==='p'||k==='escape'){togglePause();return;}
   if(k==='m'){muted=!muted;applyVolumes();return;}
   if(controlsBlocked())return;
   if(['w','a','s','d','arrowup','arrowdown','arrowleft','arrowright','q','e'].includes(k))keys[k]=true;
+  if(state==='lobby'){if(k===' ')hubJump();return;}
   const m=localMover();if(!m||m.dead)return;
   if(k===' ')doJump(m);
   if(k==='shift')doSlide(m);
@@ -2951,13 +3147,14 @@ if(IS_TOUCH)document.body.classList.add('touch');
   joy.addEventListener('pointerup',end);joy.addEventListener('pointercancel',end);joy.addEventListener('lostpointercapture',end);
   addEventListener('pointerup',end);addEventListener('pointercancel',end);
   const tap=(id,f)=>$(id).addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();ensureAudio();f();});
-  tap('tJump',()=>{if(!controlsBlocked())doJump(localMover());});
+  tap('tJump',()=>{if(!controlsBlocked()){if(state==='lobby')hubJump();else doJump(localMover());}});
   tap('tSlide',()=>{if(!controlsBlocked())doSlide(localMover());});
   tap('tPause',()=>togglePause());
 }
 /* ================= SMYČKA ================= */
 let last=performance.now();
 function tick(dt){
+  if(state==='lobby'){tickHub(dt);return;}
   if(state==='play'){
     const choosing=MODE==='host'&&G?G.players.filter(p=>p.choices&&!p.dead):[];
     const netPause=MODE==='client'?!!(CS&&CS.pz):choosing.length>0;
@@ -2995,12 +3192,13 @@ function frame(now){
   const dt=Math.min(0.05,(now-last)/1000);last=now;
   tick(dt);
   const run=state==='play'&&!(MODE==='solo'&&(paused||uiChoice));
-  if((state==='play'||state==='over')&&lastS){
+  if(state==='lobby'){const d=21,ht=17;camera.position.set(hub.x+Math.sin(yaw)*d,ht,hub.z+Math.cos(yaw)*d);camera.lookAt(hub.x,1.3,hub.z);}
+  else if((state==='play'||state==='over')&&lastS){
     const me=VP.get(myId);
     if(me){const p=me.g.position,dist=14,ht=11;camera.position.set(p.x+Math.sin(yaw)*dist,ht+p.y*0.8,p.z+Math.cos(yaw)*dist);camera.lookAt(p.x,1.2+p.y,p.z);}
   }else{menuAng+=dt*0.08;camera.position.set(Math.sin(menuAng)*60,32,Math.cos(menuAng)*60);camera.lookAt(0,0,0);}
   renderer.render(scene,camera);
-  if(state==='play'||state==='over')overlays(dt,run);
+  if(state==='play'||state==='over')overlays(dt,run);else if(state==='lobby')hubOverlays();
 }
 
 /* ================= MENU ================= */
@@ -3019,17 +3217,7 @@ function portraits(){
 }
 const portraitsById={...window.MK_PORTRAITS,jarda:'assets/jarda.webp'};
 const PORT=HEROES.every(h=>portraitsById[h.id])?portraitsById:portraits();
-function renderMenu(){renderHeroes();renderMaps();renderPets();$('knCount').textContent=SAVE.kn;}
-function renderMaps(){
-  $('maps').innerHTML=MAPS.map(m=>{const ok=mapUnlocked(m.id),prev=m.unlock&&MAP_BY_ID[m.unlock],won=SAVE.maps[m.id]|0,chs=CHALLENGES[m.id]||[],dn=SAVE.ch[m.id]||[];
-    return`<button class="mapc${m.id===selMap?' sel':''}${ok?'':' locked'}" data-m="${m.id}" ${ok?'':'aria-disabled="true"'}><b>${m.icon} ${m.name}</b><span>${ok?m.desc:'🔒 Vyhraj mapu '+prev.name}</span>
-      <span class="chp">Výzvy: ${chs.map(c=>dn.includes(c.id)?'✅':'⬜').join('')}</span>${won?'<span class="won">✓ vyhráno na stupni '+won+'</span>':''}</button>`;}).join('');
-  if(!tierUnlocked(selMap,selTier))selTier=1;
-  $('tiers').innerHTML=TIERS.map((t,i)=>{const ok=tierUnlocked(selMap,i+1);return`<button class="tierb${selTier===i+1?' sel':''}" data-t="${i+1}" ${ok?'':'disabled'} title="${ok?'':'Odemkneš vítězstvím na předchozím stupni'}">${ok?'':'🔒 '}${t.name}<span>body ×${t.sc}</span></button>`;}).join('')+
-    `<span class="tierh">Vyšší stupeň = silnější nepřátelé, víc bodů a knedlíků</span>`;
-}
-$('maps').addEventListener('click',e=>{const b=e.target.closest('.mapc');if(!b)return;const id=b.dataset.m;if(!mapUnlocked(id)){toast('Tuhle mapu odemkneš vítězstvím na předchozí mapě.');return;}
-  if(selMap!==id){selMap=id;buildWorld(selMap,4242);renderMaps();}});
+function renderMenu(){renderHeroes();renderPets();$('knCount').textContent=SAVE.kn;}
 function renderShop(){
   $('shopKn').textContent=SAVE.kn;
   $('shopList').innerHTML=Object.entries(SHOP).map(([k,it])=>{const l=SAVE.up[k]|0,max=l>=it.max,c=max?0:it.cost(l);
@@ -3057,9 +3245,7 @@ $('perkList').addEventListener('click',e=>{const b=e.target.closest('button[data
   if(heroLevel(perkHero)-perkSpent(perkHero)<=0||(cur[pd.id]|0)>=pd.max)return;cur[pd.id]=(cur[pd.id]|0)+1;writeSave();cloudSaveSoon();sfx('lvl');renderPerks();renderHeroes();});
 $('perkReset').onclick=()=>{SAVE.perks[perkHero]={};writeSave();cloudSaveSoon();renderPerks();renderHeroes();};
 $('perkClose').onclick=()=>{$('perkM').classList.add('hidden');};
-$('modeCoop').onclick=()=>{if(selPvp)changePartySettings(()=>{selPvp=false;});};
-$('modePvp').onclick=()=>{if(!selPvp)changePartySettings(()=>{selPvp=true;});};
-$('tiers').addEventListener('click',e=>{const b=e.target.closest('.tierb');if(!b||b.disabled)return;selTier=+b.dataset.t;renderMaps();});
+$('hubSolo').onclick=()=>openHub('solo');$('hubCoop').onclick=()=>openHub('coop');$('hubPvp').onclick=()=>openHub('pvp');$('hubSocial').onclick=()=>openHub('social');$('hubClose').onclick=closeHubPanel;$('hubPrompt').onclick=hubInteract;addEventListener('resize',()=>{if(state==='lobby')hubPanel();});
 function renderStats(){
   const T=SAVE.st,ek=Object.keys(ETYPES).filter(k=>!ETYPES[k].static&&!ETYPES[k].reaper);
   $('statsBody').innerHTML=`<div class="stats">${[['Odehráno',T.games],['Výher',T.wins],['Zabito celkem',T.kills.toLocaleString('cs-CZ')],['Nejlepší skóre',T.best.toLocaleString('cs-CZ')],['Nejdéle přežito',fmt(T.bestTime)],['Poraženo bossů',T.bossKills]].map(([a,b])=>`<div>${a}<b>${b}</b></div>`).join('')}</div>
@@ -3192,7 +3378,7 @@ async function simBatch({heroes=HEROES.map(h=>h.id),strategies=['defensive','agg
     await new Promise(resolve=>setTimeout(resolve,0));}
   return results;
 }
-window.__game={simRun,simBatch,get lastS(){return lastS},set selPvp(v){selPvp=v},renderPerks,set perkHero(v){perkHero=v},get SAVE(){return SAVE},buildWorld,get colliders(){return colliders.length},set selMap(v){selMap=v},set selTier(v){selTier=v},set selHero(v){selHero=v},reroll,banCard,get state(){return state},get G(){return G},get ui(){return uiChoice},get mode(){return MODE},startSolo,tick,choose,hostGame,joinGame,startHostGame,
+window.__game={hub,hubViews,openHub,closeHubPanel,enterPublicLobby,hubActors,simRun,simBatch,get lastS(){return lastS},set selPvp(v){selPvp=v},renderPerks,set perkHero(v){perkHero=v},get SAVE(){return SAVE},buildWorld,get colliders(){return colliders.length},set selMap(v){selMap=v},set selTier(v){selTier=v},set selHero(v){selHero=v},reroll,banCard,get state(){return state},get G(){return G},get ui(){return uiChoice},get mode(){return MODE},startSolo,tick,choose,hostGame,joinGame,startHostGame,
   get code(){return roomCode},get lobby(){return lobby},get CS(){return CS},keys};
 requestAnimationFrame(frame);
 }
