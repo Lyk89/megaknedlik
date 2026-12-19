@@ -1,0 +1,222 @@
+[
+  {
+    "id": "babicka",
+    "name": "Babička Knedlíková",
+    "survival": 300,
+    "kills": 1433.5,
+    "min_t": 300,
+    "max_t": 300,
+    "min_k": 1264,
+    "max_k": 1603
+  },
+  {
+    "id": "jezkova",
+    "name": "Paní s jezevčíkama",
+    "survival": 266,
+    "kills": 2154,
+    "min_t": 198,
+    "max_t": 300,
+    "min_k": 1344,
+    "max_k": 2964
+  },
+  {
+    "id": "hasic",
+    "name": "Dobrovolný hasič",
+    "survival": 265,
+    "kills": 1616.5,
+    "min_t": 195,
+    "max_t": 300,
+    "min_k": 899,
+    "max_k": 2334
+  },
+  {
+    "id": "jidelna",
+    "name": "Paní z jídelny",
+    "survival": 265,
+    "kills": 1938,
+    "min_t": 195,
+    "max_t": 300,
+    "min_k": 1352,
+    "max_k": 2524
+  },
+  {
+    "id": "vrchni",
+    "name": "Pan Vrchní",
+    "survival": 250.33333333333334,
+    "kills": 1569,
+    "min_t": 151,
+    "max_t": 300,
+    "min_k": 1063,
+    "max_k": 2075
+  },
+  {
+    "id": "postarka",
+    "name": "Paní z pošty",
+    "survival": 248.66666666666666,
+    "kills": 1148,
+    "min_t": 146,
+    "max_t": 300,
+    "min_k": 1042,
+    "max_k": 1254
+  },
+  {
+    "id": "kotlar",
+    "name": "Sekuriťák",
+    "survival": 246,
+    "kills": 1115,
+    "min_t": 138,
+    "max_t": 300,
+    "min_k": 884,
+    "max_k": 1346
+  },
+  {
+    "id": "misa",
+    "name": "Sídlištní stěhovák",
+    "survival": 245.66666666666666,
+    "kills": 2049,
+    "min_t": 137,
+    "max_t": 300,
+    "min_k": 600,
+    "max_k": 3498
+  },
+  {
+    "id": "uklizecka",
+    "name": "Školní uklízečka",
+    "survival": 242.33333333333334,
+    "kills": 2721.5,
+    "min_t": 127,
+    "max_t": 300,
+    "min_k": 2659,
+    "max_k": 2784
+  },
+  {
+    "id": "ucitel",
+    "name": "Třídní učitel",
+    "survival": 236.33333333333334,
+    "kills": 1119.5,
+    "min_t": 109,
+    "max_t": 300,
+    "min_k": 821,
+    "max_k": 1418
+  },
+  {
+    "id": "jarda",
+    "name": "Kutil Jarda",
+    "survival": 232.33333333333334,
+    "kills": 1072.5,
+    "min_t": 136,
+    "max_t": 300,
+    "min_k": 1054,
+    "max_k": 1091
+  },
+  {
+    "id": "lavicky",
+    "name": "Král laviček",
+    "survival": 229.33333333333334,
+    "kills": 992,
+    "min_t": 135,
+    "max_t": 300,
+    "min_k": 620,
+    "max_k": 1364
+  },
+  {
+    "id": "adam",
+    "name": "Mistr ze sokolovny",
+    "survival": 219.33333333333334,
+    "kills": 1346.5,
+    "min_t": 151,
+    "max_t": 300,
+    "min_k": 1272,
+    "max_k": 1421
+  },
+  {
+    "id": "rybar",
+    "name": "Rybář Pepa",
+    "survival": 206,
+    "kills": 1199.5,
+    "min_t": 128,
+    "max_t": 300,
+    "min_k": 949,
+    "max_k": 1450
+  },
+  {
+    "id": "libso",
+    "name": "Děda z garáže",
+    "survival": 202.66666666666666,
+    "kills": 959,
+    "min_t": 135,
+    "max_t": 300,
+    "min_k": 949,
+    "max_k": 969
+  },
+  {
+    "id": "ridic",
+    "name": "Řidič MHD",
+    "survival": 193.33333333333334,
+    "kills": 1481.5,
+    "min_t": 138,
+    "max_t": 300,
+    "min_k": 1280,
+    "max_k": 1683
+  },
+  {
+    "id": "urednice",
+    "name": "Paní Úřednice",
+    "survival": 191.66666666666666,
+    "kills": 1324,
+    "min_t": 124,
+    "max_t": 300,
+    "min_k": 1210,
+    "max_k": 1438
+  },
+  {
+    "id": "trener",
+    "name": "Trenér z florbalu",
+    "survival": 184.33333333333334,
+    "kills": 651.5,
+    "min_t": 126,
+    "max_t": 279,
+    "min_k": 474,
+    "max_k": 829
+  },
+  {
+    "id": "prodavacka",
+    "name": "Prodavačka z večerky",
+    "survival": 181.33333333333334,
+    "kills": 1484.5,
+    "min_t": 96,
+    "max_t": 300,
+    "min_k": 1339,
+    "max_k": 1630
+  },
+  {
+    "id": "instalater",
+    "name": "Instalatér Mirek",
+    "survival": 177.66666666666666,
+    "kills": 1452,
+    "min_t": 107,
+    "max_t": 300,
+    "min_k": 937,
+    "max_k": 1967
+  },
+  {
+    "id": "filda",
+    "name": "Pařan z paneláku",
+    "survival": 165.66666666666666,
+    "kills": 996,
+    "min_t": 151,
+    "max_t": 191,
+    "min_k": 791,
+    "max_k": 1201
+  },
+  {
+    "id": "frantisek",
+    "name": "Ředitel ze školy",
+    "survival": 157,
+    "kills": 1172,
+    "min_t": 108,
+    "max_t": 223,
+    "min_k": 1094,
+    "max_k": 1250
+  }
+]

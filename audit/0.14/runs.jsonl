@@ -1,0 +1,110 @@
+{"hero": "babicka", "mode": "normal", "seed": 10101, "strategy": "balanced", "t": 300}
+{"hero": "babicka", "mode": "normal", "seed": 10102, "strategy": "defensive", "t": 300}
+{"hero": "babicka", "mode": "normal", "seed": 10103, "strategy": "aggressive", "t": 300}
+{"hero": "babicka", "mode": "immortal", "seed": 20101, "strategy": "balanced", "t": 300, "kills": 1264}
+{"hero": "babicka", "mode": "immortal", "seed": 20102, "strategy": "defensive", "t": 300, "kills": 1603}
+{"hero": "jezkova", "mode": "normal", "seed": 10101, "strategy": "balanced", "t": 198}
+{"hero": "jezkova", "mode": "normal", "seed": 10102, "strategy": "defensive", "t": 300}
+{"hero": "jezkova", "mode": "normal", "seed": 10103, "strategy": "aggressive", "t": 300}
+{"hero": "jezkova", "mode": "immortal", "seed": 20101, "strategy": "balanced", "t": 300, "kills": 2964}
+{"hero": "jezkova", "mode": "immortal", "seed": 20102, "strategy": "defensive", "t": 300, "kills": 1344}
+{"hero": "hasic", "mode": "normal", "seed": 10101, "strategy": "balanced", "t": 300}
+{"hero": "hasic", "mode": "normal", "seed": 10102, "strategy": "defensive", "t": 195}
+{"hero": "hasic", "mode": "normal", "seed": 10103, "strategy": "aggressive", "t": 300}
+{"hero": "hasic", "mode": "immortal", "seed": 20101, "strategy": "balanced", "t": 300, "kills": 2334}
+{"hero": "hasic", "mode": "immortal", "seed": 20102, "strategy": "defensive", "t": 300, "kills": 899}
+{"hero": "jidelna", "mode": "normal", "seed": 10101, "strategy": "balanced", "t": 195}
+{"hero": "jidelna", "mode": "normal", "seed": 10102, "strategy": "defensive", "t": 300}
+{"hero": "jidelna", "mode": "normal", "seed": 10103, "strategy": "aggressive", "t": 300}
+{"hero": "jidelna", "mode": "immortal", "seed": 20101, "strategy": "balanced", "t": 300, "kills": 2524}
+{"hero": "jidelna", "mode": "immortal", "seed": 20102, "strategy": "defensive", "t": 300, "kills": 1352}
+{"hero": "postarka", "mode": "normal", "seed": 10101, "strategy": "balanced", "t": 146}
+{"hero": "postarka", "mode": "normal", "seed": 10102, "strategy": "defensive", "t": 300}
+{"hero": "postarka", "mode": "normal", "seed": 10103, "strategy": "aggressive", "t": 300}
+{"hero": "postarka", "mode": "immortal", "seed": 20101, "strategy": "balanced", "t": 300, "kills": 1254}
+{"hero": "postarka", "mode": "immortal", "seed": 20102, "strategy": "defensive", "t": 300, "kills": 1042}
+{"hero": "misa", "mode": "normal", "seed": 10101, "strategy": "balanced", "t": 300}
+{"hero": "misa", "mode": "normal", "seed": 10102, "strategy": "defensive", "t": 137}
+{"hero": "misa", "mode": "normal", "seed": 10103, "strategy": "aggressive", "t": 300}
+{"hero": "misa", "mode": "immortal", "seed": 20101, "strategy": "balanced", "t": 300, "kills": 3498}
+{"hero": "misa", "mode": "immortal", "seed": 20102, "strategy": "defensive", "t": 300, "kills": 600}
+{"hero": "kotlar", "mode": "normal", "seed": 10101, "strategy": "balanced", "t": 300}
+{"hero": "kotlar", "mode": "normal", "seed": 10102, "strategy": "defensive", "t": 138}
+{"hero": "kotlar", "mode": "normal", "seed": 10103, "strategy": "aggressive", "t": 300}
+{"hero": "kotlar", "mode": "immortal", "seed": 20101, "strategy": "balanced", "t": 300, "kills": 884}
+{"hero": "kotlar", "mode": "immortal", "seed": 20102, "strategy": "defensive", "t": 300, "kills": 1346}
+{"hero": "uklizecka", "mode": "normal", "seed": 10101, "strategy": "balanced", "t": 300}
+{"hero": "uklizecka", "mode": "normal", "seed": 10102, "strategy": "defensive", "t": 127}
+{"hero": "uklizecka", "mode": "normal", "seed": 10103, "strategy": "aggressive", "t": 300}
+{"hero": "uklizecka", "mode": "immortal", "seed": 20101, "strategy": "balanced", "t": 300, "kills": 2784}
+{"hero": "uklizecka", "mode": "immortal", "seed": 20102, "strategy": "defensive", "t": 300, "kills": 2659}
+{"hero": "ucitel", "mode": "normal", "seed": 10101, "strategy": "balanced", "t": 109}
+{"hero": "ucitel", "mode": "normal", "seed": 10102, "strategy": "defensive", "t": 300}
+{"hero": "ucitel", "mode": "normal", "seed": 10103, "strategy": "aggressive", "t": 300}
+{"hero": "ucitel", "mode": "immortal", "seed": 20101, "strategy": "balanced", "t": 300, "kills": 1418}
+{"hero": "ucitel", "mode": "immortal", "seed": 20102, "strategy": "defensive", "t": 300, "kills": 821}
+{"hero": "jarda", "mode": "normal", "seed": 10101, "strategy": "balanced", "t": 300}
+{"hero": "jarda", "mode": "normal", "seed": 10102, "strategy": "defensive", "t": 136}
+{"hero": "jarda", "mode": "normal", "seed": 10103, "strategy": "aggressive", "t": 261}
+{"hero": "jarda", "mode": "immortal", "seed": 20101, "strategy": "balanced", "t": 300, "kills": 1091}
+{"hero": "jarda", "mode": "immortal", "seed": 20102, "strategy": "defensive", "t": 300, "kills": 1054}
+{"hero": "lavicky", "mode": "normal", "seed": 10101, "strategy": "balanced", "t": 300}
+{"hero": "lavicky", "mode": "normal", "seed": 10102, "strategy": "defensive", "t": 253}
+{"hero": "lavicky", "mode": "normal", "seed": 10103, "strategy": "aggressive", "t": 135}
+{"hero": "lavicky", "mode": "immortal", "seed": 20101, "strategy": "balanced", "t": 300, "kills": 1364}
+{"hero": "lavicky", "mode": "immortal", "seed": 20102, "strategy": "defensive", "t": 300, "kills": 620}
+{"hero": "adam", "mode": "normal", "seed": 10101, "strategy": "balanced", "t": 207}
+{"hero": "adam", "mode": "normal", "seed": 10102, "strategy": "defensive", "t": 151}
+{"hero": "adam", "mode": "normal", "seed": 10103, "strategy": "aggressive", "t": 300}
+{"hero": "adam", "mode": "immortal", "seed": 20101, "strategy": "balanced", "t": 300, "kills": 1272}
+{"hero": "adam", "mode": "immortal", "seed": 20102, "strategy": "defensive", "t": 300, "kills": 1421}
+{"hero": "rybar", "mode": "normal", "seed": 10101, "strategy": "balanced", "t": 190}
+{"hero": "rybar", "mode": "normal", "seed": 10102, "strategy": "defensive", "t": 128}
+{"hero": "rybar", "mode": "normal", "seed": 10103, "strategy": "aggressive", "t": 300}
+{"hero": "rybar", "mode": "immortal", "seed": 20101, "strategy": "balanced", "t": 300, "kills": 1450}
+{"hero": "rybar", "mode": "immortal", "seed": 20102, "strategy": "defensive", "t": 300, "kills": 949}
+{"hero": "vrchni", "mode": "normal", "seed": 10101, "strategy": "balanced", "t": 151}
+{"hero": "vrchni", "mode": "normal", "seed": 10102, "strategy": "defensive", "t": 300}
+{"hero": "vrchni", "mode": "normal", "seed": 10103, "strategy": "aggressive", "t": 300}
+{"hero": "vrchni", "mode": "immortal", "seed": 20101, "strategy": "balanced", "t": 300, "kills": 1063}
+{"hero": "vrchni", "mode": "immortal", "seed": 20102, "strategy": "defensive", "t": 300, "kills": 2075}
+{"hero": "libso", "mode": "normal", "seed": 10101, "strategy": "balanced", "t": 300}
+{"hero": "libso", "mode": "normal", "seed": 10102, "strategy": "defensive", "t": 135}
+{"hero": "libso", "mode": "normal", "seed": 10103, "strategy": "aggressive", "t": 173}
+{"hero": "libso", "mode": "immortal", "seed": 20101, "strategy": "balanced", "t": 300, "kills": 969}
+{"hero": "libso", "mode": "immortal", "seed": 20102, "strategy": "defensive", "t": 300, "kills": 949}
+{"hero": "ridic", "mode": "normal", "seed": 10101, "strategy": "balanced", "t": 300}
+{"hero": "ridic", "mode": "normal", "seed": 10102, "strategy": "defensive", "t": 138}
+{"hero": "ridic", "mode": "normal", "seed": 10103, "strategy": "aggressive", "t": 142}
+{"hero": "ridic", "mode": "immortal", "seed": 20101, "strategy": "balanced", "t": 300, "kills": 1683}
+{"hero": "ridic", "mode": "immortal", "seed": 20102, "strategy": "defensive", "t": 300, "kills": 1280}
+{"hero": "urednice", "mode": "normal", "seed": 10101, "strategy": "balanced", "t": 300}
+{"hero": "urednice", "mode": "normal", "seed": 10102, "strategy": "defensive", "t": 124}
+{"hero": "urednice", "mode": "normal", "seed": 10103, "strategy": "aggressive", "t": 151}
+{"hero": "urednice", "mode": "immortal", "seed": 20101, "strategy": "balanced", "t": 300, "kills": 1438}
+{"hero": "urednice", "mode": "immortal", "seed": 20102, "strategy": "defensive", "t": 300, "kills": 1210}
+{"hero": "trener", "mode": "normal", "seed": 10101, "strategy": "balanced", "t": 148}
+{"hero": "trener", "mode": "normal", "seed": 10102, "strategy": "defensive", "t": 126}
+{"hero": "trener", "mode": "normal", "seed": 10103, "strategy": "aggressive", "t": 279}
+{"hero": "trener", "mode": "immortal", "seed": 20101, "strategy": "balanced", "t": 300, "kills": 474}
+{"hero": "trener", "mode": "immortal", "seed": 20102, "strategy": "defensive", "t": 300, "kills": 829}
+{"hero": "prodavacka", "mode": "normal", "seed": 10101, "strategy": "balanced", "t": 96}
+{"hero": "prodavacka", "mode": "normal", "seed": 10102, "strategy": "defensive", "t": 300}
+{"hero": "prodavacka", "mode": "normal", "seed": 10103, "strategy": "aggressive", "t": 148}
+{"hero": "prodavacka", "mode": "immortal", "seed": 20101, "strategy": "balanced", "t": 300, "kills": 1339}
+{"hero": "prodavacka", "mode": "immortal", "seed": 20102, "strategy": "defensive", "t": 300, "kills": 1630}
+{"hero": "instalater", "mode": "normal", "seed": 10101, "strategy": "balanced", "t": 300}
+{"hero": "instalater", "mode": "normal", "seed": 10102, "strategy": "defensive", "t": 107}
+{"hero": "instalater", "mode": "normal", "seed": 10103, "strategy": "aggressive", "t": 126}
+{"hero": "instalater", "mode": "immortal", "seed": 20101, "strategy": "balanced", "t": 300, "kills": 1967}
+{"hero": "instalater", "mode": "immortal", "seed": 20102, "strategy": "defensive", "t": 300, "kills": 937}
+{"hero": "filda", "mode": "normal", "seed": 10101, "strategy": "balanced", "t": 151}
+{"hero": "filda", "mode": "normal", "seed": 10102, "strategy": "defensive", "t": 191}
+{"hero": "filda", "mode": "normal", "seed": 10103, "strategy": "aggressive", "t": 155}
+{"hero": "filda", "mode": "immortal", "seed": 20101, "strategy": "balanced", "t": 300, "kills": 1201}
+{"hero": "filda", "mode": "immortal", "seed": 20102, "strategy": "defensive", "t": 300, "kills": 791}
+{"hero": "frantisek", "mode": "normal", "seed": 10101, "strategy": "balanced", "t": 140}
+{"hero": "frantisek", "mode": "normal", "seed": 10102, "strategy": "defensive", "t": 223}
+{"hero": "frantisek", "mode": "normal", "seed": 10103, "strategy": "aggressive", "t": 108}
+{"hero": "frantisek", "mode": "immortal", "seed": 20101, "strategy": "balanced", "t": 300, "kills": 1094}
+{"hero": "frantisek", "mode": "immortal", "seed": 20102, "strategy": "defensive", "t": 300, "kills": 1250}

@@ -2,9 +2,21 @@
 
 3D akční roguelike hra do prohlížeče ve stylu Megabonk a Vampire Survivors, s českou memovou tematikou. Běháš po sídlišti, útoky se spouští samy a přežíváš vlny holubů, revizorů, turistů a exekutorů. Vydrž, dokud nepřijde Pan Domácí.
 
+## Verze 0.14 – Legendy sídliště
+
+Knedlíkov nad Labem pořádal Knedlíkovou slavnost, na které se příprava rekordního knedlíku zvrtla. Poslední bezpečné místo je Náměstí U Knedlíku. Hráči se vydávají osvobodit město, jehož ulice ovládl Pan Domácí.
+
+- 22 hrdinů, všichni s životopisem, classou, startovní zbraní, popisem schopnosti a vlastní osobní výzvou. Za splnění výzvy v PvE se odemkne kosmetický skin Legenda sídliště.
+- Král laviček je nový startovní tank; Sekuriťák zůstává hratelný, stráží lobby jako NPC a noví hráči ho odemknou za tři hry. Dosavadní hráči si ho ponechají. Všechna původní ID zůstala zachována.
+- Na náměstí stojí všech 22 obyvatel. Přibliž se k nim a stiskni F nebo tlačítko na dotykové obrazovce pro jejich příběh. Blízcí spoluhráči si občas vymění krátké hlášky během PvE.
+- 28 zbraní a 28 evolucí; přidány Těžká igelitka a Pivní tácek. Staré zbraně Obušek a Pivo zůstávají. Podpůrné schopnosti fungují na sebe i v sólu a v PvP neposilují soupeře.
+- Aktualizovaný síťový protokol používá PeerJS v6 a veřejné lobby v5. Pro společnou hru musí mít všichni verzi 0.14.
+
 ## Audit a herní katalog
 
-- [Aktuální katalog 0.12](audit/0.12/KATALOG.md) a [28 simulací s Jardou](audit/0.12/jarda.jsonl)
+- [Rework a síla hrdinů 0.14](audit/0.14/PATCH.md) · [Katalog dat](audit/0.14/catalog.json) · [Výsledky simulace](audit/0.14/runs.jsonl)
+
+- [Archivní katalog 0.12](audit/0.12/KATALOG.md) a [28 simulací s Jardou](audit/0.12/jarda.jsonl)
 - [Audit a grafy síly hrdinů v0.10.1 (560 simulací)](audit/0.10.1/AUDIT.md)
 - [Kompletní herní katalog v0.10.1](audit/0.10.1/KATALOG.md)
 - [Změny a kontrolní simulace v0.11](audit/0.11/PATCH.md)
@@ -21,9 +33,9 @@
 
 Ve verzi 0.9 používá společné lobby Supabase Realtime (Presence pro přítomnost, Broadcast pro chat a pozvánky). Využívá existující URL projektu a veřejný klíč, nevyžaduje novou SQL tabulku. Supabase musí povolovat veřejné Realtime kanály. Chat obsahuje posledních 70 zpráv přijatých během aktuálního připojení a neukládá se do databáze. Jde o veřejnou komunikaci pod zvolenou přezdívkou, nikoli ověřený účet či moderovaný chat. Pokud Realtime není dostupné, lze dál použít soukromé hry.
 
-Samotné zápasy běží přes WebRTC (PeerJS) mezi prohlížeči. Hostitel simuluje zápas; při jeho odpojení zápas nebo skupina končí a ostatní se vrátí do veřejného lobby, pokud v něm byli. Od verze 0.11 hostitel vypočítává pohyb všech hráčů, klient posílá pouze směr a požadavky na skok/skluz. Pro společné 3D náměstí všichni obnovte hru na verzi 0.13. Používá vlastní místnosti PeerJS v5 a veřejné lobby v4, aby se nemísily verze s odlišným síťovým protokolem. GitHub Pages podporuje síťové spojení, některé náhledy v chatu ho mohou blokovat.
+Samotné zápasy běží přes WebRTC (PeerJS) mezi prohlížeči. Hostitel simuluje zápas; při jeho odpojení zápas nebo skupina končí a ostatní se vrátí do veřejného lobby, pokud v něm byli. Od verze 0.11 hostitel vypočítává pohyb všech hráčů, klient posílá pouze směr a požadavky na skok/skluz. Pro společné 3D náměstí všichni obnovte hru na verzi 0.14. Používá vlastní místnosti PeerJS v6 a veřejné lobby v5, aby se nemísily verze s odlišným síťovým protokolem. GitHub Pages podporuje síťové spojení, některé náhledy v chatu ho mohou blokovat.
 
-Otevři `index.html` v prohlížeči spolu se složkou `assets/`. Herní kód je v HTML, ilustrace hrdinů jsou v `assets/portraits.js` a `assets/jarda.webp` a 3D knihovna Three.js se načítá z internetu.
+Otevři `index.html` v prohlížeči spolu se složkou `assets/`. Herní kód je v HTML, ilustrace hrdinů jsou v `assets/portraits.js` a v samostatných WebP souborech ve složce `assets/` a 3D knihovna Three.js se načítá z internetu.
 
 | Klávesa | Akce |
 |---|---|
@@ -41,37 +53,38 @@ Na začátku jsou odemčení 4 hrdinové, ostatní se odemykají výzvami nebo z
 
 | Hrdina | Zbraň | Odemčení |
 |---|---|---|
-| Sekuriťák | obušek, „SEM NESMÍTE!“ | od začátku |
-| Ředitel ze školy | poznámky do žákovské | od začátku |
-| Babička Knedlíková | knedlíky | od začátku |
-| Uklízečka ze školy | smeták a mop, smrdí | od začátku |
-| Pan Vrchní | pivo | dosáhni úrovně 15 |
-| Děda Libšo | výfuk starého auta | přežij 5 minut |
-| Paní Úřednice | razítko ZAMÍTNUTO | zabij celkem 1 500 nepřátel |
-| Fílda s dobrým účesem | létající klávesnice, RAGE QUIT | získej legendární vylepšení |
-| Míša Kulička | dupák, rázová vlna po skoku | poraz bosse |
-| Kungfu Adam | kungfu kopy | zabij 600 nepřátel v jedné hře |
-| Paní z jídelny | polévka (léčí spoluhráče) | vyhraj libovolnou mapu |
-| Hasič dobrovolník | hasičská hadice | odehraj 5 her |
-| Trenér z florbalu | odrážející se míčky, píšťalka | vyhraj Chatovou osadu |
-| Třídní učitel | zabavený mobil (bumerang), „Nejapuj mi tady!“ | zabij celkem 4 000 nepřátel |
-| Řidič autobusu | autobus MHD, který projede davem | vyhraj Okresní nádraží |
-| Paní z pošty | balík, ze kterého se rozletí dopisy | otevři celkem 30 truhel |
-| Prodavačka z večerky | drobné jako brokovnice | vyhraj Tržnici |
-| Rybář Pepa | udice, přitahuje nepřátele, „Záběr!“ | vyhraj Koupaliště |
-| Instalatér Mirek | hasák jako bumerang, při skluzu teče voda | odehraj 25 her |
-| Paní s jezevčíkama | jezevčíci Flek a Buřtík koušou a metají kosti | vyhraj Školní hřiště |
-| Kutil Jarda | montážní pěna a ochranný štít | vyhraj Sídliště na stupni 2 nebo 3 |
+| Král laviček | Těžká igelitka | Od začátku |
+| Sekuriťák | Obušek | Odehraj 3 hry (starým hráčům zůstává odemčený) |
+| Ředitel ze školy | Poznámka do žákovské | Od začátku |
+| Babička Knedlíková | Knedlík | Od začátku |
+| Pan Vrchní | Pivní tácek | Dosáhni úrovně 15 |
+| Děda z garáže | Výfuk starého auta | Přežij 5 minut |
+| Paní Úřednice | Razítko | Zabij celkem 1 500 nepřátel |
+| Pařan z paneláku | Létající klávesnice | Získej legendární vylepšení |
+| Sídlištní stěhovák | Dupák | Poraz bosse |
+| Mistr ze sokolovny | Kungfu kopy | Zabij 600 nepřátel v jedné hře |
+| Paní z jídelny | Polévka | Vyhraj libovolnou mapu |
+| Dobrovolný hasič | Hasičská hadice | Odehraj 5 her |
+| Trenér z florbalu | Florbalák | Vyhraj Chatovou osadu |
+| Školní uklízečka | Smeták a mop | Od začátku |
+| Třídní učitel | Zabavený mobil | Zabij celkem 4 000 nepřátel |
+| Rybář Pepa | Udice | Vyhraj Koupaliště |
+| Instalatér Mirek | Hasák | Odehraj 25 her |
+| Paní s jezevčíkama | Jezevčíci | Vyhraj Školní hřiště |
+| Řidič MHD | Autobus MHD | Vyhraj Okresní nádraží |
+| Paní z pošty | Balík | Otevři celkem 30 truhel |
+| Prodavačka z večerky | Drobné | Vyhraj Tržnici |
+| Kutil Jarda | Montážní pěna | Vyhraj Sídliště na stupni 2 nebo 3 |
 
 ### Classy hrdinů
 
 Každá karta hrdiny má ikonu hlavní role. Role pomáhá s výběrem a sestavením co-op družstva, ale sama o sobě nemění statistiky.
 
-- 🛡️ **Tank:** Sekuriťák, Babička, Míša
-- ⚔️ **DPS:** Pan Vrchní, Fílda, Kungfu Adam, Řidič autobusu, Paní s jezevčíkama
-- 💚 **Support:** Paní z jídelny, Hasič, Trenér, Kutil Jarda
-- 🌀 **Kontrola:** Děda Libšo, Úřednice, Uklízečka, Třídní učitel, Rybář, Instalatér
-- 💰 **Ekonomika:** Ředitel, Paní z pošty, Prodavačka
+- 🛡️ **Tank:** Král laviček, Sekuriťák, Babička Knedlíková, Sídlištní stěhovák
+- ⚔️ **DPS:** Pan Vrchní, Děda z garáže, Pařan z paneláku, Mistr ze sokolovny, Paní s jezevčíkama, Řidič MHD
+- 💚 **Support:** Paní z jídelny, Dobrovolný hasič, Trenér z florbalu, Kutil Jarda
+- 🌀 **Kontrola:** Paní Úřednice, Školní uklízečka, Třídní učitel, Rybář Pepa, Instalatér Mirek
+- 💰 **Ekonomika:** Ředitel ze školy, Paní z pošty, Prodavačka z večerky
 
 ### Verze 0.13 – Náměstí U Knedlíku
 
