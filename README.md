@@ -62,6 +62,14 @@ Každá karta hrdiny má ikonu hlavní role. Role pomáhá s výběrem a sestave
 - 🌀 **Kontrola:** Děda Libšo, Úřednice, Uklízečka, Třídní učitel, Rybář, Instalatér
 - 💰 **Ekonomika:** Ředitel, Paní z pošty, Prodavačka
 
+### Verze 0.10.1 – opravy pohybu
+
+- Nepřátelé už nezůstávají pod auty, garážemi a dalšími dostupnými plošinami: vyšplhají se k hráči. Síťový snímek přenáší i jejich výšku a zásah zohledňuje výškový rozdíl. Skok lze dál využít k úhybu a vysoké budovy bez přístupné střechy zůstávají pevné.
+- Opraven drobný samovolný pohyb uvnitř mrtvé zóny joysticku. Klávesy, joystick i skluz se resetují při ztrátě fokusu, skrytí karty, pauze, výběru vylepšení a změně obrazovky. Zachycení dotyku se bezpečně uvolní i při zrušení nebo ztrátě pointer capture.
+- Síťový formát má volitelnou výšku nepřítele; pro správné online zobrazení a opravenou AI doporučujeme všem hráčům a zejména hostiteli obnovit stránku.
+- Hrdinové, classy, schopnosti, grafika, hudba a uložený postup se nemění.
+- Regresní testy (Node.js): `node tests/roof-movement.cjs` a `node tests/input-events.cjs`.
+
 ### Verze 0.10 – rock a výtvarný update
 
 - Dvacet nových originálních ilustrovaných portrétů v jednotném stylu, optimalizovaných jako WebP. Používají se ve výběru hrdinů a společném lobby. Pokud se soubor nenačte, hra vytvoří náhradní portréty z 3D modelů.
