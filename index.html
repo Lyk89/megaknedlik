@@ -337,14 +337,78 @@ const MUSIC={
   sidliste:{root:40,bpm:146,riff:[0,0,3,0,5,0,7,5],prog:[0,3,5,7]},
   chaty:{root:43,bpm:136,riff:[0,0,5,0,3,0,7,5],prog:[0,5,3,7]},
   nadrazi:{root:38,bpm:154,riff:[0,0,1,0,3,0,6,5],prog:[0,1,3,5]},
-  vanoce:{root:43,bpm:142,riff:[0,7,12,7,5,3,5,7],prog:[0,5,3,7]},
+  vanoce:{carols:true},
   trznice:{root:45,bpm:148,riff:[0,0,7,0,5,3,5,3],prog:[0,5,3,7]},
   skola:{root:40,bpm:152,riff:[0,3,0,5,0,7,5,3],prog:[0,3,5,7]},
   koupaliste:{root:45,bpm:140,riff:[0,0,4,0,7,5,4,2],prog:[0,5,7,5]},
   pvp:{root:38,bpm:158,riff:[0,0,3,0,6,5,3,0],prog:[0,3,6,5]},
   boss:{root:38,bpm:164,riff:[0,0,1,0,6,0,5,3],prog:[0,1,6,5]}
 };
-let mus={on:false,next:0,step:0,mode:'sidliste'};
+/* Tradiční jednohlasé nápěvy, vlastní rockový doprovod a syntéza.
+   Takt: [basový stupeň v půltónech, tón od toniky, délka v šestnáctinách, ...].
+   null označuje pomlku. Každý takt má přesně beats*4 kroků. */
+function makeCarol(name,bpm,beats,tonic,bars){
+  const grid=[];
+  for(const [chord,...notes] of bars){
+    const steps=beats*4,bar=Array.from({length:steps},(_,b)=>({b,root:tonic-24+chord}));
+    let b=0;
+    for(let i=0;i<notes.length;i+=2){
+      const offset=notes[i],length=notes[i+1];
+      if(!Number.isInteger(length)||length<=0||b+length>steps)throw new Error('Délka noty: '+name);
+      if(offset!==null){bar[b].note=tonic+offset;bar[b].length=length;}
+      b+=length;
+    }
+    if(b!==steps)throw new Error('Délka taktu: '+name);
+    grid.push(...bar);
+  }
+  return {name,bpm,beats,grid};
+}
+const betlemRefrain=[
+  [5,5,2,5,1,9,1,2,4],[0,4,2,4,1,7,1,0,4],
+  [7,2,2,2,2,0,1,-1,1,-3,1,-1,1],[0,0,2,4,2,0,2,4,2],
+  [5,5,2,5,1,9,1,2,4],[0,4,2,4,1,7,1,0,4],
+  [7,2,2,2,2,0,1,-1,1,-3,1,-1,1],[0,0,2,4,2,0,4]
+];
+const novinyA=[
+  [0,7,4,7,2,4,2,9,2,5,2],[0,7,4,7,2,4,2,9,2,5,2],
+  [7,7,4,4,2,7,2,2,2,4,2],[0,0,8,null,4]
+];
+const novinyB=[[0,0,4,4,2,0,2,4,2,7,2],[7,0,4,4,2,0,2,2,2,-5,2]];
+const kristusRefrain=[
+  [0,4,4,2,4,4,4,5,4],[0,7,8,0,8],
+  [5,4,4,2,4,4,4,5,4],[0,7,8,0,8],
+  [5,0,8,9,8],[7,7,4,5,4,4,4,2,4],[0,0,12,null,4]
+];
+const CAROLS=[
+  makeCarol('Půjdem spolu do Betléma',148,2,65,[
+    [0,0,2,0,2,-5,2,-5,2],[0,4,2,4,2,0,2,0,2],
+    [2,6,1,7,1,9,1,7,1,6,1,7,1,9,1,7,1],[7,6,1,7,1,9,1,6,1,7,4],
+    ...betlemRefrain,...betlemRefrain
+  ]),
+  makeCarol('Nesem vám noviny',138,3,62,[
+    ...novinyA,...novinyA,...novinyB,...novinyB,novinyA[2],[0,0,12]
+  ]),
+  makeCarol('Pásli ovce valaši',152,2,60,[
+    [0,12,4,7,4],[5,7,4,5,4],[0,4,4,5,4],[7,7,8],
+    [0,12,4,7,4],[5,7,4,5,4],[7,4,4,2,4],[0,0,8],
+    [0,0,4,4,4],[5,4,4,5,4],[7,4,4,2,4],[0,4,8],
+    [0,0,4,4,4],[5,4,4,5,4],[7,4,4,2,4],[0,0,8]
+  ]),
+  makeCarol('Narodil se Kristus Pán',144,4,60,[
+    [0,0,4,0,2,2,2,4,4,6,4],[7,7,4,7,4,7,8],
+    [2,6,4,7,4,9,8],[7,7,12,null,4],
+    [7,7,4,7,4,5,4,5,4],[0,4,4,4,4,2,8],
+    [7,4,4,5,4,4,4,2,4],[0,0,12,null,4],
+    ...kristusRefrain,...kristusRefrain
+  ]),
+  makeCarol('Štědrej večer nastal',146,2,62,[
+    [0,0,4,4,4],[7,5,2,4,2,2,4],[0,0,4,null,4],
+    [0,4,4,7,4],[5,7,2,5,2,5,2,9,2],
+    [7,2,4,5,4],[7,5,2,4,2,4,2,7,2],
+    [0,0,4,4,4],[7,5,2,4,2,2,4],[0,0,4,null,4]
+  ])
+];
+let mus={on:false,next:0,step:0,song:0,mode:'sidliste',intense:false};
 function audioCleanup(source,nodes){source.onended=()=>{source.disconnect();for(const n of nodes)n.disconnect();};}
 function mtone(f,t,dur,type,vol,dest){const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g);g.connect(dest);o.start(t);o.stop(t+dur+.02);audioCleanup(o,[g]);}
 let noiseBuf=null,rockCurve=null;
@@ -369,10 +433,46 @@ function guitar(midi,t,dur,vol,lead=false){
   for(const n of tones){const o=AC.createOscillator();o.type='sawtooth';o.frequency.value=NOTE(midi+n);o.detune.value=n===7?4:n===12?-5:0;o.connect(mixer);o.start(t);o.stop(t+dur+.01);oscs.push(o);}
   let remaining=oscs.length;for(const o of oscs)o.onended=()=>{o.disconnect();if(--remaining===0)for(const n of [mixer,drive,hp,cab,env])n.disconnect();};
 }
+/* Zvonkohra nese melodii společně se sólovou kytarou. Krátké kovové alikvóty
+   a rolničky v rytmu hrají i na pomalejších zařízeních bez dalších souborů. */
+function carolBell(note,t,dur,vol){
+  const f=NOTE(note);
+  mtone(f,t,dur,'triangle',vol,musBus);
+  mtone(f*2,t,Math.min(.22,dur),'sine',vol*.32,musBus);
+  mtone(f*2.76,t,Math.min(.13,dur),'sine',vol*.13,musBus);
+}
+function carolTick(){
+  while(mus.next<AC.currentTime+.19){
+    const song=CAROLS[mus.song],sp=60/song.bpm/4,{b,root,note,length}=song.grid[mus.step],t=mus.next;
+    const intense=mus.intense,bar=Math.floor(mus.step/(song.beats*4)),last=song.beats*4-1;
+    const bass=root<36?root+12:root;
+    if(b===0||(song.beats===4&&b===8)||(intense&&b%4===2))kick(t,intense?.43:.32);
+    if(b===4||(song.beats>2&&b===last-3))snare(t,intense?.24:.15);
+    else if(intense&&bar%4===3&&b===last)snare(t,.12);
+    if(b%2===0)mnoise(t,b===last-1?.085:.035,b%4===0?.06:.036,7000);
+    if(b%4===2){mnoise(t,.045,.045,9500,'bandpass',1.3);mtone(NOTE(94),t,.055,'sine',.018,musBus);}
+    if(b%2===0){
+      const accent=b%4===0,n=b===last-1&&!accent?bass+7:bass;
+      guitar(n,t,sp*(accent?1.85:1.04),accent?(intense?.17:.12):(intense?.12:.085));
+      mtone(NOTE(n-12),t,sp*1.76,'triangle',accent?.19:.14,musBus);
+    }
+    if(note!==undefined){
+      const dur=sp*length*.92;
+      guitar(note,t,dur,intense?.14:.115,true);
+      carolBell(note,t,dur,intense?.10:.13);
+    }
+    mus.next+=sp;
+    if(++mus.step===song.grid.length){mus.step=0;mus.song=(mus.song+1)%CAROLS.length;}
+  }
+}
+// Na vánoční mapě i při bossovi/PvP zachováme koledy a plynulý rytmus.
+function musicMode(mapId,boss,pvp){return mapId==='vanoce'?'vanoce':boss?'boss':pvp?'pvp':mapId||'sidliste';}
 function musicTick(){
   if(!AC||!musBus||AC.state!=='running'||!mus.on||muted||SET.music<=.001)return;
-  const P=MUSIC[mus.mode]||MUSIC.sidliste,sp=60/P.bpm/4,intense=mus.mode==='boss'||mus.mode==='pvp';
+  const P=MUSIC[mus.mode]||MUSIC.sidliste;
   if(mus.next<AC.currentTime)mus.next=AC.currentTime+.035;
+  if(P.carols){carolTick();return;}
+  const sp=60/P.bpm/4,intense=mus.mode==='boss'||mus.mode==='pvp';
   while(mus.next<AC.currentTime+.19){
     const t=mus.next,st=mus.step,b=st%16,bar=Math.floor(st/16)%8,phrase=bar<4,root=P.root+(phrase?0:P.prog[bar%4]),offset=P.riff[Math.floor(b/2)];
     // Kopák a snare v backbeatu, otevřený hi-hat na konci fráze, krátký fill po čtyřech taktech.
@@ -390,7 +490,7 @@ function musicTick(){
     mus.next+=sp;mus.step++;
   }
 }
-function setMusic(mode,on){if(MUSIC[mode]&&mode!==mus.mode){mus.mode=mode;mus.step=0;mus.next=AC?AC.currentTime+.035:0;}if(on&&!mus.on){mus.step=0;mus.next=0;}mus.on=on;}
+function setMusic(mode,on,intense=false){if(MUSIC[mode]&&mode!==mus.mode){mus.mode=mode;mus.step=0;mus.song=0;mus.next=AC?AC.currentTime+.035:0;}if(on&&!mus.on){mus.step=0;mus.song=0;mus.next=0;}mus.on=on;mus.intense=intense;}
 setInterval(musicTick,65);
 function beep(f1,f2,dur,type,vol){if(!AC||muted)return;const t=AC.currentTime,o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.setValueAtTime(f1,t);o.frequency.exponentialRampToValueAtTime(Math.max(f2,1),t+dur);g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(0.0001,t+dur);o.connect(g);g.connect(sfxBus||AC.destination);o.start(t);o.stop(t+dur+0.02);}
 const sfxT={},THR={hit:55,coin:35,kill:45,bonk:60,boom:80};
@@ -1022,7 +1122,7 @@ const MAPS=[
 ];
 const IS_XMAS=(()=>{const m=new Date().getMonth();return m===11||m===0;})();
 MAPS.push(
-  {id:'vanoce',name:'Vánoční trhy',icon:'🎄',desc:'Sníh, stánky s punčem, čerti a Obří kapr. Vánoční event!',sky:0xcfe3f2,fog:[45,140],ground:'#eef3f7',hp:1.5,dmg:1.25,sc:1.6,event:true,
+  {id:'vanoce',name:'Vánoční trhy',icon:'🎄',desc:'Sníh, stánky s punčem, čerti, Obří kapr a rockové české koledy. Vánoční event!',sky:0xcfe3f2,fog:[45,140],ground:'#eef3f7',hp:1.5,dmg:1.25,sc:1.6,event:true,
    bosses:[{t:120,type:'obriSnehulak'},{t:300,type:'certBoss'},{t:480,type:'obriKapr'}],horde:'cert',
    pool:[[40,{cert:60,kaprik:40}],[120,{cert:40,kaprik:25,snehulak:20,holub:15}],[240,{cert:30,snehulak:22,kaprik:18,turista:15,babka:15}],[1e9,{cert:26,snehulak:22,kaprik:16,babka:18,exekutor:18}]]},
   {id:'trznice',name:'Tržnice',icon:'🧺',desc:'Stánky, holubi a babky s taškami. Střední obtížnost.',sky:0xf3dcae,fog:[55,160],ground:'#b4a58a',hp:1.3,dmg:1.15,sc:1.4,unlock:'sidliste',
@@ -2617,7 +2717,7 @@ function hud(S){
   const stt=[];if(me[29]>0)stt.push('🛡️ Štít '+me[29]+' HP · '+me[30]+' s');if(me[28]>0)stt.push('🩸 Vysávání '+Number(me[28].toFixed(2)).toLocaleString('cs-CZ')+' %'+(S.pv?' (mimo PvP)':''));if(S.pv)stt.push('⚔ PvP · zbývá '+S.P.filter(q=>!(q[11]&8)).length+' hráčů');if(S.tr>1)stt.push(TIERS[S.tr-1].name);if(S.df>1.001)stt.push('😈 Obtížnost +'+Math.round((S.df-1)*100)+' %');if(S.wn)stt.push(S.rp>0?'🏆 Vyhráno · Smrtka za '+S.rp+' s':'☠ Nekonečný režim');if(S.cu)stt.push('☠ Prokletí '+S.cu+' s');if(S.W){const k=EVKEYS[S.W[0]];stt.push({tma:'🌑 Výpadek proudu',lijak:'🌧️ Liják',koruny:'🪙 Dvojité koruny'}[k]+' '+Math.ceil(S.W[1])+' s');}
   $('status').textContent=stt.join(' · ');
   $('bossbar').classList.toggle('hidden',!S.B);
-  setMusic(S.B?'boss':S.pv?'pvp':(curMap?curMap.id:'sidliste'),true);
+  setMusic(musicMode(curMap?curMap.id:'sidliste',!!S.B,!!S.pv),true,!!(S.B||S.pv));
   if(S.B){$('bossname').textContent=S.B[0];$('bossfill').style.width=Math.max(0,S.B[1]*100)+'%';}
 }
 

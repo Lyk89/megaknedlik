@@ -71,6 +71,12 @@ Každá karta hrdiny má ikonu hlavní role. Role pomáhá s výběrem a sestave
 - 🌀 **Kontrola:** Děda Libšo, Úřednice, Uklízečka, Třídní učitel, Rybář, Instalatér
 - 💰 **Ekonomika:** Ředitel, Paní z pošty, Prodavačka
 
+### Verze 0.12.1 – Vánoční koledy
+
+Na Vánočních trzích hraje pět českých tradičních koled v novém instrumentálním rockovém doprovodu: **Půjdem spolu do Betléma**, **Nesem vám noviny**, **Pásli ovce valaši**, **Narodil se Kristus Pán** a **Štědrej večer nastal**. Zazní celé nápěvy ve smyčce, s elektrickou kytarou, baskytarou, bicími, zvonky a rolničkami. Při útoku bosse nebo vánočním PvP se doprovod zesílí plynule bez restartu koledy. Hlasitost a vypnutí fungují z původního nastavení. Na ostatních mapách je hudba beze změny. Zvuk vzniká v prohlížeči pomocí Web Audio API, hra nestahuje hudební nahrávky.
+
+Zdrojem tradičních jednohlasých nápěvů byly [notové přepisy Notičky](https://github.com/mojzis/noticky/tree/main/lilysource); doprovod, nástrojová syntéza a rytmus jsou vlastní pro tuto hru. Ověření playlistu a zvuku: `node tests/christmas-music.cjs`. Online protokol ani uložený postup se nemění.
+
 ### Verze 0.12 – Kutil Jarda a pět předmětů z truhel
 
 ![Kutil Jarda v zelených montérkách se sprejem montážní pěny](assets/jarda.webp)
