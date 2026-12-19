@@ -12,7 +12,7 @@ const MAPS=[{id:'sidliste',name:'Sídliště',icon:'🏢',desc:'ok'},{id:'chaty'
 const MAP_BY_ID=Object.fromEntries(MAPS.map(m=>[m.id,m])),TIERS=[{name:'I'},{name:'II'},{name:'III'}],unlocked=new Set(['sidliste','chaty']);
 const mapUnlocked=id=>unlocked.has(id),tierUnlocked=(id,t)=>t===1||id==='chaty'&&t===2;
 const esc=String,hasParty=()=>!!roomCode,partyCanStart=()=>false,renderSocial=()=>{},hubPanel=()=>{},toast=()=>{},resetInput=()=>{for(const k in keys)keys[k]=false;},controlsBlocked=()=>hub.open;
-const HEROES=[{id:'kotlar',name:'Sekuriťák'}],HERO_BY_ID={kotlar:HEROES[0]},PORT={},heroClassHtml=()=>'',selHero='kotlar',myName=()=> 'Test',mySkin=()=> 'normal';
+const HEROES=[{id:'kotlar',name:'Král laviček'}],HERO_BY_ID={kotlar:HEROES[0]},PORT={},heroClassHtml=()=>'',selHero='kotlar',myName=()=> 'Test',mySkin=()=> 'normal';
 function changePartySettings(fn){fn();renderLobby();}
 `+take('const HUB_LIMIT=','function buildHub()')+take('const hub={','function hubPose(')+take('function collide(o,r,ay)','const insideAny=')+
 `const WORLD=145;`+take('function openHub(mode)','function closeHubPanel()')+take('function hubInteract()','function updateHubAvatars(')+take('function renderLobby(){','let choiceRR=')+`

@@ -26,7 +26,7 @@ function page(name,hero='kotlar'){
  const $=id=>{if(!els.has(id)){const c=new Set();els.set(id,{id,innerHTML:'',textContent:'',disabled:false,children:[],scrollHeight:0,scrollTop:0,clientHeight:100,classList:{toggle:(n,v)=>v?c.add(n):c.delete(n),add:n=>c.add(n),remove:n=>c.delete(n),contains:n=>c.has(n)}});}return els.get(id);};
  const prefix=`
  let MODE='solo',state='menu',myId='p0',G=null,LP=null,selHero=HERO,selMap='sidliste',selTier=1,uiChoice=false;
- const SCORE_API={url:'https://mock',key:'mock'},HERO_BY_ID={kotlar:{id:'kotlar',name:'Sekuriťák'},adam:{id:'adam',name:'Adam'}},HEROES=Object.values(HERO_BY_ID),SKINS={normal:1},PORT={kotlar:'p',adam:'a'},MAPS=[{id:'sidliste',name:'Sídliště',icon:'🏢',desc:'test'},{id:'chaty',name:'Chaty',icon:'🏕️',desc:'test'}],MAP_BY_ID=Object.fromEntries(MAPS.map(m=>[m.id,m])),TIERS=[{name:'1'},{name:'2'},{name:'3'}],WORLD=145;
+ const SCORE_API={url:'https://mock',key:'mock'},HERO_BY_ID={kotlar:{id:'kotlar',name:'Král laviček'},adam:{id:'adam',name:'Adam'}},HEROES=Object.values(HERO_BY_ID),SKINS={normal:1},PORT={kotlar:'p',adam:'a'},MAPS=[{id:'sidliste',name:'Sídliště',icon:'🏢',desc:'test'},{id:'chaty',name:'Chaty',icon:'🏕️',desc:'test'}],MAP_BY_ID=Object.fromEntries(MAPS.map(m=>[m.id,m])),TIERS=[{name:'1'},{name:'2'},{name:'3'}],WORLD=145;
  const HUB_LIMIT=24,r2=v=>Math.round(v*100)/100;
  const clamp=(n,a,b)=>Math.max(a,Math.min(b,n)),cleanName=x=>String(x||'Hráč').slice(0,16),esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const myName=()=>NAME,myMeta=()=>({}),mySkin=()=> 'normal',mapUnlocked=()=>true,tierUnlocked=()=>true,heroClassHtml=()=>'<span>Tank</span>';

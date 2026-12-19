@@ -1,0 +1,4006 @@
+{
+  "heroes": [
+    {
+      "id": "kotlar",
+      "name": "Král laviček",
+      "role": "Sídliště",
+      "weapon": "tezka_taska",
+      "desc": "Tři vrstvy oblečení: +3 brnění, +15 % životů. Každých 10 s vyšle vozík k nejbližšímu nepříteli.",
+      "quotes": [
+        "To se ještě bude hodit!",
+        "Tahle lavička je moje!",
+        "Nemáš pár drobnejch?",
+        "Vozík je můj, mám v něm desetikorunu!"
+      ],
+      "story": "Zná každou lavičku, sklep i zkratku mezi paneláky. Když město zachvátil chaos, věděl, kde sehnat zásoby a kudy projít.",
+      "special": "Tři vrstvy oblečení · Ujetý vozík",
+      "feat": "Přežij na Sídlišti 5 minut",
+      "classId": "tank",
+      "className": "Tank",
+      "weaponName": "Těžká igelitka",
+      "unlock": "Od začátku",
+      "stats": {
+        "maxHp": 114.99999999999999,
+        "hp": 114.99999999999999,
+        "speed": 8,
+        "armor": 3,
+        "regen": 0,
+        "magnet": 3.5,
+        "dmgMult": 1,
+        "cdMult": 1,
+        "area": 1,
+        "proj": 0,
+        "crit": 0.05,
+        "luck": 0,
+        "xpMult": 1,
+        "slowAura": 0,
+        "goldMult": 1,
+        "rad": 0.45,
+        "back": 0.9,
+        "spdCap": 12.8,
+        "specT": 10,
+        "rerolls": 2,
+        "bans": 1,
+        "wSlots": 3,
+        "pSlots": 3,
+        "extraLives": 0,
+        "chestDisc": 0,
+        "energy": 0,
+        "thorns": 0,
+        "allowance": 0,
+        "lvlHeal": 0,
+        "dodge": 0,
+        "boom": 0,
+        "projRes": 0,
+        "foodMult": 1
+      }
+    },
+    {
+      "id": "frantisek",
+      "name": "Ředitel ze školy",
+      "role": "Ředitel",
+      "weapon": "poznamka",
+      "desc": "+25 % zkušeností a +5 % kritických zásahů. Každých 18 s Vysvědčení: +15 % zkušeností na 6 s pro blízkou partu.",
+      "quotes": [
+        "Do ředitelny!",
+        "Poznámka do žákovské!",
+        "Zavolám rodičům!",
+        "Tohle bude mít dohru.",
+        "Snížená známka z chování!"
+      ],
+      "story": "Zná každého, kdo prošel místní školou. Po katastrofě shání třídní knihy a snaží se ve městě obnovit pořádek.",
+      "special": "Vysvědčení",
+      "feat": "Dosáhni úrovně 18",
+      "classId": "economy",
+      "className": "Ekonomika",
+      "weaponName": "Poznámka do žákovské",
+      "unlock": "Od začátku",
+      "stats": {
+        "maxHp": 100,
+        "hp": 100,
+        "speed": 8,
+        "armor": 0,
+        "regen": 0,
+        "magnet": 3.5,
+        "dmgMult": 1,
+        "cdMult": 1,
+        "area": 1,
+        "proj": 0,
+        "crit": 0.1,
+        "luck": 0,
+        "xpMult": 1.25,
+        "slowAura": 0,
+        "goldMult": 1,
+        "rad": 0.45,
+        "back": 0.9,
+        "spdCap": 12.8,
+        "specT": 18,
+        "rerolls": 2,
+        "bans": 1,
+        "wSlots": 3,
+        "pSlots": 3,
+        "extraLives": 0,
+        "chestDisc": 0,
+        "energy": 0,
+        "thorns": 0,
+        "allowance": 0,
+        "lvlHeal": 0,
+        "dodge": 0,
+        "boom": 0,
+        "projRes": 0,
+        "foodMult": 1
+      }
+    },
+    {
+      "id": "babicka",
+      "name": "Babička Knedlíková",
+      "role": "Babička",
+      "weapon": "knedlik",
+      "desc": "+40 % životů, regenerace 1 HP/s. Každých 20 s nedělní oběd obnoví sobě i okolní partě 12 % maximálních životů.",
+      "quotes": [
+        "Ještě si přidej!",
+        "Vždyť jsi celej hubenej!",
+        "Vem si knedlík!",
+        "Za mých mladých let…",
+        "Ty se ani neozveš!"
+      ],
+      "story": "Čtyřicet let vaří podle tajného receptu. Je přesvědčená, že za katastrofu může špatně zadělané těsto.",
+      "special": "Nedělní oběd",
+      "feat": "Vyhraj Sídliště",
+      "classId": "tank",
+      "className": "Tank",
+      "weaponName": "Knedlík",
+      "unlock": "Od začátku",
+      "stats": {
+        "maxHp": 140,
+        "hp": 140,
+        "speed": 8,
+        "armor": 0,
+        "regen": 1,
+        "magnet": 3.5,
+        "dmgMult": 1,
+        "cdMult": 1,
+        "area": 1,
+        "proj": 0,
+        "crit": 0.05,
+        "luck": 0,
+        "xpMult": 1,
+        "slowAura": 0,
+        "goldMult": 1,
+        "rad": 0.45,
+        "back": 0.9,
+        "spdCap": 12.8,
+        "specT": 20,
+        "rerolls": 2,
+        "bans": 1,
+        "wSlots": 3,
+        "pSlots": 3,
+        "extraLives": 0,
+        "chestDisc": 0,
+        "energy": 0,
+        "thorns": 0,
+        "allowance": 0,
+        "lvlHeal": 0,
+        "dodge": 0,
+        "boom": 0,
+        "projRes": 0,
+        "foodMult": 1
+      }
+    },
+    {
+      "id": "vrchni",
+      "name": "Pan Vrchní",
+      "role": "Hospoda",
+      "weapon": "tacek",
+      "desc": "+15 % životů, +1 brnění, o 20 % kratší prodlevy. Úspěšné zásahy zrychlují útoky až o dalších 15 %. Každých 12 s salva půllitrů.",
+      "quotes": [
+        "Platit!",
+        "Ještě jedno?",
+        "Kuchyně už nevaří!",
+        "Dobrou chuť!",
+        "Na stojáka, nebo ke stolu?"
+      ],
+      "story": "Třicet let obsluhuje v hospodě U Knedlíku. Nikdo mu nikdy neodešel bez placení; ani teď nehodlá zavřít.",
+      "special": "Létající půllitry",
+      "feat": "Poraz 600 nepřátel v jedné hře",
+      "classId": "dps",
+      "className": "DPS",
+      "weaponName": "Pivní tácek",
+      "unlock": "Dosáhni úrovně 15",
+      "stats": {
+        "maxHp": 114.99999999999999,
+        "hp": 114.99999999999999,
+        "speed": 8,
+        "armor": 1,
+        "regen": 0,
+        "magnet": 3.5,
+        "dmgMult": 1,
+        "cdMult": 0.8,
+        "area": 1,
+        "proj": 0,
+        "crit": 0.05,
+        "luck": 0,
+        "xpMult": 1,
+        "slowAura": 0,
+        "goldMult": 1,
+        "rad": 0.45,
+        "back": 0.9,
+        "spdCap": 12.8,
+        "specT": 12,
+        "rerolls": 2,
+        "bans": 1,
+        "wSlots": 3,
+        "pSlots": 3,
+        "extraLives": 0,
+        "chestDisc": 0,
+        "energy": 0,
+        "thorns": 0,
+        "allowance": 0,
+        "lvlHeal": 0,
+        "dodge": 0,
+        "boom": 0,
+        "projRes": 0,
+        "foodMult": 1
+      }
+    },
+    {
+      "id": "libso",
+      "name": "Děda z garáže",
+      "role": "Auto",
+      "weapon": "vyfuk",
+      "desc": "+30 % rychlost, +20 % životů. Při jízdě je výfuk o 20 % silnější. Každých 14 s turbo na 3 s a rázová vlna.",
+      "quotes": [
+        "Uhni, jedu!",
+        "Na STK to projde!",
+        "Benzín je drahej!",
+        "Tohle auto přežije i tebe!",
+        "Dvě stě tisíc najeto a jede!"
+      ],
+      "story": "Své staré auto v řadové garáži opravuje déle, než stojí místní supermarket. Klíče nikdy nepůjčuje.",
+      "special": "Turbo bez STK",
+      "feat": "Vyhraj Okresní nádraží",
+      "classId": "dps",
+      "className": "DPS",
+      "weaponName": "Výfuk starého auta",
+      "unlock": "Přežij 5 minut",
+      "stats": {
+        "maxHp": 120,
+        "hp": 120,
+        "speed": 10.4,
+        "armor": 0,
+        "regen": 0,
+        "magnet": 3.5,
+        "dmgMult": 1,
+        "cdMult": 1,
+        "area": 1,
+        "proj": 0,
+        "crit": 0.05,
+        "luck": 0,
+        "xpMult": 1,
+        "slowAura": 0,
+        "goldMult": 1,
+        "rad": 0.65,
+        "back": 2.1,
+        "spdCap": 16.64,
+        "specT": 14,
+        "rerolls": 2,
+        "bans": 1,
+        "wSlots": 3,
+        "pSlots": 3,
+        "extraLives": 0,
+        "chestDisc": 0,
+        "energy": 0,
+        "thorns": 0,
+        "allowance": 0,
+        "lvlHeal": 0,
+        "dodge": 0,
+        "boom": 0,
+        "projRes": 0,
+        "foodMult": 1
+      }
+    },
+    {
+      "id": "urednice",
+      "name": "Paní Úřednice",
+      "role": "Úřad",
+      "weapon": "razitko",
+      "desc": "Nepřátelé poblíž jsou o 35 % pomalejší. Každých 14 s Zamítnuto: zastaví okolní běžné nepřátele na 1,8 s a bosse na 0,4 s.",
+      "quotes": [
+        "Přijďte zítra.",
+        "Chybí vám razítko.",
+        "Máme polední pauzu.",
+        "To je jiné okýnko.",
+        "Kolek máte?"
+      ],
+      "story": "I poté, co úřad obklíčili nepřátelé, dál vyřizuje žádosti. Dokud někdo nedodá správný formulář, neodejde.",
+      "special": "Zamítnuto",
+      "feat": "Poraz 5 elit v jedné hře",
+      "classId": "control",
+      "className": "Kontrola",
+      "weaponName": "Razítko",
+      "unlock": "Zabij celkem 1 500 nepřátel",
+      "stats": {
+        "maxHp": 100,
+        "hp": 100,
+        "speed": 8,
+        "armor": 0,
+        "regen": 0,
+        "magnet": 3.5,
+        "dmgMult": 1,
+        "cdMult": 1,
+        "area": 1,
+        "proj": 0,
+        "crit": 0.05,
+        "luck": 0,
+        "xpMult": 1,
+        "slowAura": 0.35,
+        "goldMult": 1,
+        "rad": 0.45,
+        "back": 0.9,
+        "spdCap": 12.8,
+        "specT": 14,
+        "rerolls": 2,
+        "bans": 1,
+        "wSlots": 3,
+        "pSlots": 3,
+        "extraLives": 0,
+        "chestDisc": 0,
+        "energy": 0,
+        "thorns": 0,
+        "allowance": 0,
+        "lvlHeal": 0,
+        "dodge": 0,
+        "boom": 0,
+        "projRes": 0,
+        "foodMult": 1
+      }
+    },
+    {
+      "id": "filda",
+      "name": "Pařan z paneláku",
+      "role": "Školák",
+      "weapon": "klavesnice",
+      "desc": "+10 % rychlost. Čtyři kritické zásahy po obnově 8 s spustí RAGE QUIT na 3 s; útoky jsou dvakrát rychlejší. Bez kritů nejpozději po 18 s.",
+      "quotes": [
+        "GG EZ!",
+        "Lag! To byl lag!",
+        "Ještě jednu hru, mami!",
+        "Kdo mi sahá na vlasy?!",
+        "Report!"
+      ],
+      "story": "Roky trénoval postřeh u počítače. Když vypadl internet, rozhodl se pokračovat venku.",
+      "special": "RAGE QUIT",
+      "feat": "Dosáhni úrovně 20",
+      "classId": "dps",
+      "className": "DPS",
+      "weaponName": "Létající klávesnice",
+      "unlock": "Získej legendární vylepšení",
+      "stats": {
+        "maxHp": 100,
+        "hp": 100,
+        "speed": 8.8,
+        "armor": 0,
+        "regen": 0,
+        "magnet": 3.5,
+        "dmgMult": 1,
+        "cdMult": 1,
+        "area": 1,
+        "proj": 0,
+        "crit": 0.05,
+        "luck": 0,
+        "xpMult": 1,
+        "slowAura": 0,
+        "goldMult": 1,
+        "rad": 0.45,
+        "back": 0.9,
+        "spdCap": 14.080000000000002,
+        "specT": 18,
+        "rerolls": 2,
+        "bans": 1,
+        "wSlots": 3,
+        "pSlots": 3,
+        "extraLives": 0,
+        "chestDisc": 0,
+        "energy": 0,
+        "thorns": 0,
+        "allowance": 0,
+        "lvlHeal": 0,
+        "dodge": 0,
+        "boom": 0,
+        "projRes": 0,
+        "foodMult": 1
+      }
+    },
+    {
+      "id": "misa",
+      "name": "Sídlištní stěhovák",
+      "role": "Obr",
+      "weapon": "dupak",
+      "desc": "+70 % životů, +3 brnění, −3 % rychlost. Rázová vlna po dopadu ze skoku; každých 15 s shodí skříň na skupinu nepřátel.",
+      "quotes": [
+        "Vejde se to tam, věř mi!",
+        "Ber to z druhý strany!",
+        "Uhni, nesu skříň!",
+        "Do osmýho bez výtahu.",
+        "Teď to bouchne!"
+      ],
+      "story": "Celý život tahá ledničky a gauče do osmého patra bez výtahu. Zná každé schodiště a žádný nábytek ho nezastaví.",
+      "special": "Stěhování skříně",
+      "feat": "Poraz 2 bossy v jedné hře",
+      "classId": "tank",
+      "className": "Tank",
+      "weaponName": "Dupák",
+      "unlock": "Poraz bosse",
+      "stats": {
+        "maxHp": 170,
+        "hp": 170,
+        "speed": 7.76,
+        "armor": 3,
+        "regen": 0,
+        "magnet": 3.5,
+        "dmgMult": 1,
+        "cdMult": 1,
+        "area": 1,
+        "proj": 0,
+        "crit": 0.05,
+        "luck": 0,
+        "xpMult": 1,
+        "slowAura": 0,
+        "goldMult": 1,
+        "rad": 0.65,
+        "back": 0.9,
+        "spdCap": 12.416,
+        "specT": 15,
+        "rerolls": 2,
+        "bans": 1,
+        "wSlots": 3,
+        "pSlots": 3,
+        "extraLives": 0,
+        "chestDisc": 0,
+        "energy": 0,
+        "thorns": 0,
+        "allowance": 0,
+        "lvlHeal": 0,
+        "dodge": 0,
+        "boom": 0,
+        "projRes": 0,
+        "foodMult": 1
+      }
+    },
+    {
+      "id": "adam",
+      "name": "Mistr ze sokolovny",
+      "role": "Mistr",
+      "weapon": "kopy",
+      "desc": "+15 % rychlost, +8 % kritických zásahů. Každý třetí úspěšný výpad kopů zakončí plošným kopem.",
+      "quotes": [
+        "HIIIJA!",
+        "Wataaa!",
+        "Cítím tvou slabost!",
+        "Černý pás nelže!",
+        "Mistr nikdy neutíká!"
+      ],
+      "story": "Vede kroužek bojových umění v místní sokolovně. Své žáky učí, že skutečný mistr chrání slabší.",
+      "special": "Sériové kombo",
+      "feat": "Vyhraj Školní hřiště",
+      "classId": "dps",
+      "className": "DPS",
+      "weaponName": "Kungfu kopy",
+      "unlock": "Zabij 600 nepřátel v jedné hře",
+      "stats": {
+        "maxHp": 100,
+        "hp": 100,
+        "speed": 9.2,
+        "armor": 0,
+        "regen": 0,
+        "magnet": 3.5,
+        "dmgMult": 1,
+        "cdMult": 1,
+        "area": 1,
+        "proj": 0,
+        "crit": 0.13,
+        "luck": 0,
+        "xpMult": 1,
+        "slowAura": 0,
+        "goldMult": 1,
+        "rad": 0.45,
+        "back": 0.9,
+        "spdCap": 14.719999999999999,
+        "specT": 6,
+        "rerolls": 2,
+        "bans": 1,
+        "wSlots": 3,
+        "pSlots": 3,
+        "extraLives": 0,
+        "chestDisc": 0,
+        "energy": 0,
+        "thorns": 0,
+        "allowance": 0,
+        "lvlHeal": 0,
+        "dodge": 0,
+        "boom": 0,
+        "projRes": 0,
+        "foodMult": 1
+      }
+    },
+    {
+      "id": "jidelna",
+      "name": "Paní z jídelny",
+      "role": "Jídelna",
+      "weapon": "polevka",
+      "desc": "+20 % životů a regenerace 0,5 HP/s. Polévka pálí protivníky a léčí spojence; každých 18 s Přídavek léčí 25 % životů.",
+      "quotes": [
+        "Přídavek!",
+        "Sníst všechno!",
+        "Polívka je zdravá!",
+        "Kdo nesní, nejde ven!",
+        "Dneska je koprovka!"
+      ],
+      "story": "Pomáhala připravit největší knedlík na slavnost. Jako jedna z mála ví, co se stalo v kuchyni.",
+      "special": "Přídavek",
+      "feat": "Vyhraj mapu s partou",
+      "classId": "support",
+      "className": "Support",
+      "weaponName": "Polévka",
+      "unlock": "Vyhraj libovolnou mapu",
+      "stats": {
+        "maxHp": 120,
+        "hp": 120,
+        "speed": 8,
+        "armor": 0,
+        "regen": 0.5,
+        "magnet": 3.5,
+        "dmgMult": 1,
+        "cdMult": 1,
+        "area": 1,
+        "proj": 0,
+        "crit": 0.05,
+        "luck": 0,
+        "xpMult": 1,
+        "slowAura": 0,
+        "goldMult": 1,
+        "rad": 0.45,
+        "back": 0.9,
+        "spdCap": 12.8,
+        "specT": 18,
+        "rerolls": 2,
+        "bans": 1,
+        "wSlots": 3,
+        "pSlots": 3,
+        "extraLives": 0,
+        "chestDisc": 0,
+        "energy": 0,
+        "thorns": 0,
+        "allowance": 0,
+        "lvlHeal": 0,
+        "dodge": 0,
+        "boom": 0,
+        "projRes": 0,
+        "foodMult": 1
+      }
+    },
+    {
+      "id": "hasic",
+      "name": "Dobrovolný hasič",
+      "role": "SDH",
+      "weapon": "hadice",
+      "desc": "+2 brnění. Každých 14 s vodní kruh odhodí okolí a na 5 s sníží poškození střel blízké partě o 25 %.",
+      "quotes": [
+        "Hasiči jedou!",
+        "Voda, hadice, jedem!",
+        "Hoří?!",
+        "Pivo po zásahu!",
+        "Stříkačka připravena!"
+      ],
+      "story": "Jednotka SDH vyjela jako první, ale auto uvízlo na sídlišti. Hasič se vrací pro ostatní obyvatele.",
+      "special": "Vodní clona",
+      "feat": "Přežij 7 minut",
+      "classId": "support",
+      "className": "Support",
+      "weaponName": "Hasičská hadice",
+      "unlock": "Odehraj 5 her",
+      "stats": {
+        "maxHp": 100,
+        "hp": 100,
+        "speed": 8,
+        "armor": 2,
+        "regen": 0,
+        "magnet": 3.5,
+        "dmgMult": 1,
+        "cdMult": 1,
+        "area": 1,
+        "proj": 0,
+        "crit": 0.05,
+        "luck": 0,
+        "xpMult": 1,
+        "slowAura": 0,
+        "goldMult": 1,
+        "rad": 0.45,
+        "back": 0.9,
+        "spdCap": 12.8,
+        "specT": 14,
+        "rerolls": 2,
+        "bans": 1,
+        "wSlots": 3,
+        "pSlots": 3,
+        "extraLives": 0,
+        "chestDisc": 0,
+        "energy": 0,
+        "thorns": 0,
+        "allowance": 0,
+        "lvlHeal": 0,
+        "dodge": 0,
+        "boom": 0,
+        "projRes": 0,
+        "foodMult": 1
+      }
+    },
+    {
+      "id": "trener",
+      "name": "Trenér z florbalu",
+      "role": "Florbal",
+      "weapon": "florbal",
+      "desc": "+10 % rychlost, +5 % kritických zásahů. Každých 10 s píšťalka omráčí okolí a na 4 s zrychlí útoky blízké party o 15 %.",
+      "quotes": [
+        "Střídání!",
+        "Hlavu nahoru!",
+        "Kdo neběhá, nehraje!",
+        "Faul! Dvě minuty!",
+        "Do toho, kluci!"
+      ],
+      "story": "Odmítá zrušit trénink i během katastrofy. Z prázdné tělocvičny udělal shromaždiště pro místní.",
+      "special": "Týmová porada",
+      "feat": "Vyhraj Chatovou osadu",
+      "classId": "support",
+      "className": "Support",
+      "weaponName": "Florbalák",
+      "unlock": "Vyhraj Chatovou osadu",
+      "stats": {
+        "maxHp": 100,
+        "hp": 100,
+        "speed": 8.8,
+        "armor": 0,
+        "regen": 0,
+        "magnet": 3.5,
+        "dmgMult": 1,
+        "cdMult": 1,
+        "area": 1,
+        "proj": 0,
+        "crit": 0.1,
+        "luck": 0,
+        "xpMult": 1,
+        "slowAura": 0,
+        "goldMult": 1,
+        "rad": 0.45,
+        "back": 0.9,
+        "spdCap": 14.080000000000002,
+        "specT": 10,
+        "rerolls": 2,
+        "bans": 1,
+        "wSlots": 3,
+        "pSlots": 3,
+        "extraLives": 0,
+        "chestDisc": 0,
+        "energy": 0,
+        "thorns": 0,
+        "allowance": 0,
+        "lvlHeal": 0,
+        "dodge": 0,
+        "boom": 0,
+        "projRes": 0,
+        "foodMult": 1
+      }
+    },
+    {
+      "id": "uklizecka",
+      "name": "Školní uklízečka",
+      "role": "Škola",
+      "weapon": "mop",
+      "desc": "+15 % životů. Mop nechává kluzké zóny. Každých 12 s navoskuje velkou plochu, která zpomalí nepřátele.",
+      "quotes": [
+        "Pozor, mokrá podlaha!",
+        "Přezůvky!",
+        "Kdo to tu zase zasvinil?!",
+        "Já jsem tu vytírala!",
+        "Ven z chodby!"
+      ],
+      "story": "Škola je její druhý domov a nikdo jí nesmí šlapat po čerstvě vytřené podlaze.",
+      "special": "Pozor, mokrá podlaha!",
+      "feat": "Přežij na Školním hřišti 5 minut",
+      "classId": "control",
+      "className": "Kontrola",
+      "weaponName": "Smeták a mop",
+      "unlock": "Od začátku",
+      "stats": {
+        "maxHp": 114.99999999999999,
+        "hp": 114.99999999999999,
+        "speed": 8,
+        "armor": 0,
+        "regen": 0,
+        "magnet": 3.5,
+        "dmgMult": 1,
+        "cdMult": 1,
+        "area": 1,
+        "proj": 0,
+        "crit": 0.05,
+        "luck": 0,
+        "xpMult": 1,
+        "slowAura": 0,
+        "goldMult": 1,
+        "rad": 0.45,
+        "back": 0.9,
+        "spdCap": 12.8,
+        "specT": 12,
+        "rerolls": 2,
+        "bans": 1,
+        "wSlots": 3,
+        "pSlots": 3,
+        "extraLives": 0,
+        "chestDisc": 0,
+        "energy": 0,
+        "thorns": 0,
+        "allowance": 0,
+        "lvlHeal": 0,
+        "dodge": 0,
+        "boom": 0,
+        "projRes": 0,
+        "foodMult": 1
+      }
+    },
+    {
+      "id": "ucitel",
+      "name": "Třídní učitel",
+      "role": "Třídní",
+      "weapon": "mobil",
+      "desc": "+20 % životů, +10 % velikost útoků. Každých 12 s označí okolní nepřátele na 5 s: dostávají o 15 % více poškození.",
+      "quotes": [
+        "Nejapuj mi tady!",
+        "Nestůjte tady jak NPCčka!",
+        "Mobil dej sem!",
+        "To bude do žákovské!",
+        "Sedni si!"
+      ],
+      "story": "Snaží se sehnat všechny žáky z výletu. Má plnou kapsu zabavených mobilů a zásobu třídních důtek.",
+      "special": "Třídní důtka",
+      "feat": "Získej evoluci zabaveného mobilu",
+      "classId": "control",
+      "className": "Kontrola",
+      "weaponName": "Zabavený mobil",
+      "unlock": "Zabij celkem 4 000 nepřátel",
+      "stats": {
+        "maxHp": 120,
+        "hp": 120,
+        "speed": 8,
+        "armor": 0,
+        "regen": 0,
+        "magnet": 3.5,
+        "dmgMult": 1,
+        "cdMult": 1,
+        "area": 1.1,
+        "proj": 0,
+        "crit": 0.05,
+        "luck": 0,
+        "xpMult": 1,
+        "slowAura": 0,
+        "goldMult": 1,
+        "rad": 0.45,
+        "back": 0.9,
+        "spdCap": 12.8,
+        "specT": 12,
+        "rerolls": 2,
+        "bans": 1,
+        "wSlots": 3,
+        "pSlots": 3,
+        "extraLives": 0,
+        "chestDisc": 0,
+        "energy": 0,
+        "thorns": 0,
+        "allowance": 0,
+        "lvlHeal": 0,
+        "dodge": 0,
+        "boom": 0,
+        "projRes": 0,
+        "foodMult": 1
+      }
+    },
+    {
+      "id": "rybar",
+      "name": "Rybář Pepa",
+      "role": "Rybář",
+      "weapon": "udice",
+      "desc": "+10 % životů, +30 % dosah sběru. Udice a Záběr každých 10 s seskupují nepřátele nejblíž na 2,4 m.",
+      "quotes": [
+        "Záběr!",
+        "Ten byl takhle velkej!",
+        "Ticho, ryby se plaší!",
+        "Kapr jak prase!",
+        "Dneska to nebere."
+      ],
+      "story": "Celý život rybaří u místního rybníka. Od chvíle, kdy mu obří kapr ukradl prut, loví úplně všechno.",
+      "special": "Velký záběr",
+      "feat": "Vyhraj Koupaliště",
+      "classId": "control",
+      "className": "Kontrola",
+      "weaponName": "Udice",
+      "unlock": "Vyhraj Koupaliště",
+      "stats": {
+        "maxHp": 110.00000000000001,
+        "hp": 110.00000000000001,
+        "speed": 8,
+        "armor": 0,
+        "regen": 0,
+        "magnet": 4.55,
+        "dmgMult": 1,
+        "cdMult": 1,
+        "area": 1,
+        "proj": 0,
+        "crit": 0.05,
+        "luck": 0,
+        "xpMult": 1,
+        "slowAura": 0,
+        "goldMult": 1,
+        "rad": 0.45,
+        "back": 0.9,
+        "spdCap": 12.8,
+        "specT": 10,
+        "rerolls": 2,
+        "bans": 1,
+        "wSlots": 3,
+        "pSlots": 3,
+        "extraLives": 0,
+        "chestDisc": 0,
+        "energy": 0,
+        "thorns": 0,
+        "allowance": 0,
+        "lvlHeal": 0,
+        "dodge": 0,
+        "boom": 0,
+        "projRes": 0,
+        "foodMult": 1
+      }
+    },
+    {
+      "id": "instalater",
+      "name": "Instalatér Mirek",
+      "role": "Instalatér",
+      "weapon": "hasak",
+      "desc": "+1 brnění a +10 % velikost útoků. Hasák se vrací a skluz i Prasklá stoupačka každých 8 s zanechávají kluzkou vodu.",
+      "quotes": [
+        "To vám teče už dlouho.",
+        "Tady to chce vyměnit celé.",
+        "Bez faktury je to levnější.",
+        "Kdo tam lil olej?",
+        "Prasklo to!"
+      ],
+      "story": "Zná každou stoupačku na sídlišti a má ještě klíč od všech technických místností.",
+      "special": "Prasklá stoupačka",
+      "feat": "Přežij 5 minut na Sídlišti bez zvoleného prokletí chamtivosti",
+      "classId": "control",
+      "className": "Kontrola",
+      "weaponName": "Hasák",
+      "unlock": "Odehraj 25 her",
+      "stats": {
+        "maxHp": 100,
+        "hp": 100,
+        "speed": 8,
+        "armor": 1,
+        "regen": 0,
+        "magnet": 3.5,
+        "dmgMult": 1,
+        "cdMult": 1,
+        "area": 1.1,
+        "proj": 0,
+        "crit": 0.05,
+        "luck": 0,
+        "xpMult": 1,
+        "slowAura": 0,
+        "goldMult": 1,
+        "rad": 0.45,
+        "back": 0.9,
+        "spdCap": 12.8,
+        "specT": 8,
+        "rerolls": 2,
+        "bans": 1,
+        "wSlots": 3,
+        "pSlots": 3,
+        "extraLives": 0,
+        "chestDisc": 0,
+        "energy": 0,
+        "thorns": 0,
+        "allowance": 0,
+        "lvlHeal": 0,
+        "dodge": 0,
+        "boom": 0,
+        "projRes": 0,
+        "foodMult": 1
+      }
+    },
+    {
+      "id": "jezkova",
+      "name": "Paní s jezevčíkama",
+      "role": "Důchodkyně",
+      "weapon": "jezci",
+      "desc": "+15 % životů, regenerace 0,3 HP/s. Jezevčíci obíhají a míří kostmi na cíle. Každých 12 s vyšlou společnou salvu.",
+      "quotes": [
+        "Jezevčíci, na ně!",
+        "Flek a Buřtík, ke mně!",
+        "Nebojte, oni nekoušou!",
+        "Kdo chce kostičku?",
+        "Fuj, zlobit!"
+      ],
+      "story": "Každé ráno obchází sídliště s Buřtíkem a Flekem. Zná všechny sousedy i jejich čtyřnohé kamarády.",
+      "special": "Vypuštění smečky",
+      "feat": "Poraz 500 nepřátel v jedné hře",
+      "classId": "dps",
+      "className": "DPS",
+      "weaponName": "Jezevčíci",
+      "unlock": "Vyhraj Školní hřiště",
+      "stats": {
+        "maxHp": 114.99999999999999,
+        "hp": 114.99999999999999,
+        "speed": 8,
+        "armor": 0,
+        "regen": 0.3,
+        "magnet": 3.5,
+        "dmgMult": 1,
+        "cdMult": 1,
+        "area": 1,
+        "proj": 0,
+        "crit": 0.05,
+        "luck": 0,
+        "xpMult": 1,
+        "slowAura": 0,
+        "goldMult": 1,
+        "rad": 0.45,
+        "back": 0.9,
+        "spdCap": 12.8,
+        "specT": 12,
+        "rerolls": 2,
+        "bans": 1,
+        "wSlots": 3,
+        "pSlots": 3,
+        "extraLives": 0,
+        "chestDisc": 0,
+        "energy": 0,
+        "thorns": 0,
+        "allowance": 0,
+        "lvlHeal": 0,
+        "dodge": 0,
+        "boom": 0,
+        "projRes": 0,
+        "foodMult": 1
+      }
+    },
+    {
+      "id": "ridic",
+      "name": "Řidič MHD",
+      "role": "MHD",
+      "weapon": "autobus",
+      "desc": "+1 brnění a +10 % životů. Každých 18 s vypraví dva mimořádné spoje.",
+      "quotes": [
+        "Nastupovat!",
+        "Přední dveře, prosím!",
+        "Jízdenku máte?",
+        "Ukončete výstup a nástup!",
+        "Konečná, vystupovat!"
+      ],
+      "story": "Třicet let jezdí linku číslo 7. Ani při katastrofě nehodlá porušit jízdní řád.",
+      "special": "Mimořádný spoj",
+      "feat": "Poraz 2 bossy na Nádraží",
+      "classId": "dps",
+      "className": "DPS",
+      "weaponName": "Autobus MHD",
+      "unlock": "Vyhraj Okresní nádraží",
+      "stats": {
+        "maxHp": 110.00000000000001,
+        "hp": 110.00000000000001,
+        "speed": 8,
+        "armor": 1,
+        "regen": 0,
+        "magnet": 3.5,
+        "dmgMult": 1,
+        "cdMult": 1,
+        "area": 1,
+        "proj": 0,
+        "crit": 0.05,
+        "luck": 0,
+        "xpMult": 1,
+        "slowAura": 0,
+        "goldMult": 1,
+        "rad": 0.45,
+        "back": 0.9,
+        "spdCap": 12.8,
+        "specT": 18,
+        "rerolls": 2,
+        "bans": 1,
+        "wSlots": 3,
+        "pSlots": 3,
+        "extraLives": 0,
+        "chestDisc": 0,
+        "energy": 0,
+        "thorns": 0,
+        "allowance": 0,
+        "lvlHeal": 0,
+        "dodge": 0,
+        "boom": 0,
+        "projRes": 0,
+        "foodMult": 1
+      }
+    },
+    {
+      "id": "postarka",
+      "name": "Paní z pošty",
+      "role": "Pošta",
+      "weapon": "balik",
+      "desc": "+20 % štěstí a +10 % velikost útoků. Každých 18 s Expresní zásilka: dočasně štít, rychlost nebo obnova útoků.",
+      "quotes": [
+        "Máte tu balík!",
+        "Podpis tady a tady.",
+        "Přijďte si pro něj na poštu.",
+        "Okénko číslo 3!",
+        "Doporučeně!"
+      ],
+      "story": "Musí doručit poslední zásilku, i když půl města není doma. V brašně ukrývá balíčky a důležitá oznámení.",
+      "special": "Expresní zásilka",
+      "feat": "Otevři 5 truhel v jedné hře",
+      "classId": "economy",
+      "className": "Ekonomika",
+      "weaponName": "Balík",
+      "unlock": "Otevři celkem 30 truhel",
+      "stats": {
+        "maxHp": 100,
+        "hp": 100,
+        "speed": 8,
+        "armor": 0,
+        "regen": 0,
+        "magnet": 3.5,
+        "dmgMult": 1,
+        "cdMult": 1,
+        "area": 1.1,
+        "proj": 0,
+        "crit": 0.05,
+        "luck": 0.2,
+        "xpMult": 1,
+        "slowAura": 0,
+        "goldMult": 1,
+        "rad": 0.45,
+        "back": 0.9,
+        "spdCap": 12.8,
+        "specT": 18,
+        "rerolls": 2,
+        "bans": 1,
+        "wSlots": 3,
+        "pSlots": 3,
+        "extraLives": 0,
+        "chestDisc": 0,
+        "energy": 0,
+        "thorns": 0,
+        "allowance": 0,
+        "lvlHeal": 0,
+        "dodge": 0,
+        "boom": 0,
+        "projRes": 0,
+        "foodMult": 1
+      }
+    },
+    {
+      "id": "prodavacka",
+      "name": "Prodavačka z večerky",
+      "role": "Večerka",
+      "weapon": "drobne",
+      "desc": "+30 % bankovek, +5 % kritických zásahů a 10% sleva na truhly. Každých 16 s výprodej: dalších 25 % slevy na 6 s a salva mincí.",
+      "quotes": [
+        "Máte drobné?",
+        "Ještě něco k tomu?",
+        "Tašku chcete?",
+        "Kartou, nebo hotově?",
+        "Zavíráme!"
+      ],
+      "story": "Její obchod jako jediný zůstal otevřený. Má přehled o tom, co komu schází i kdo dluží za rohlíky.",
+      "special": "Totální výprodej",
+      "feat": "Vyhraj Tržnici",
+      "classId": "economy",
+      "className": "Ekonomika",
+      "weaponName": "Drobné",
+      "unlock": "Vyhraj Tržnici",
+      "stats": {
+        "maxHp": 100,
+        "hp": 100,
+        "speed": 8,
+        "armor": 0,
+        "regen": 0,
+        "magnet": 3.5,
+        "dmgMult": 1,
+        "cdMult": 1,
+        "area": 1,
+        "proj": 0,
+        "crit": 0.1,
+        "luck": 0,
+        "xpMult": 1,
+        "slowAura": 0,
+        "goldMult": 1.3,
+        "rad": 0.45,
+        "back": 0.9,
+        "spdCap": 12.8,
+        "specT": 16,
+        "rerolls": 2,
+        "bans": 1,
+        "wSlots": 3,
+        "pSlots": 3,
+        "extraLives": 0,
+        "chestDisc": 0.1,
+        "energy": 0,
+        "thorns": 0,
+        "allowance": 0,
+        "lvlHeal": 0,
+        "dodge": 0,
+        "boom": 0,
+        "projRes": 0,
+        "foodMult": 1
+      }
+    },
+    {
+      "id": "jarda",
+      "name": "Kutil Jarda",
+      "role": "Kutil",
+      "weapon": "pena",
+      "desc": "+1 brnění a +10 % velikost útoků. Lepivá pěna zpomaluje; každých 16 s ochrana spojenců štítem 12 HP na 5 s (v PvP 6 HP jen sobě).",
+      "quotes": [
+        "To se spraví!",
+        "Tady stačí kousek pěny.",
+        "Zbytek dodělám o víkendu!",
+        "Metr sem, metr tam."
+      ],
+      "story": "Sklep má plný nářadí, náhradních dílů a rozdělaných projektů. Na náměstí se stará o provizorní opravy.",
+      "special": "Provizorní opevnění",
+      "feat": "Získej evoluci montážní pěny",
+      "classId": "support",
+      "className": "Support",
+      "weaponName": "Montážní pěna",
+      "unlock": "Vyhraj Sídliště na stupni 2 nebo 3",
+      "stats": {
+        "maxHp": 100,
+        "hp": 100,
+        "speed": 8,
+        "armor": 1,
+        "regen": 0,
+        "magnet": 3.5,
+        "dmgMult": 1,
+        "cdMult": 1,
+        "area": 1.1,
+        "proj": 0,
+        "crit": 0.05,
+        "luck": 0,
+        "xpMult": 1,
+        "slowAura": 0,
+        "goldMult": 1,
+        "rad": 0.45,
+        "back": 0.9,
+        "spdCap": 12.8,
+        "specT": 16,
+        "rerolls": 2,
+        "bans": 1,
+        "wSlots": 3,
+        "pSlots": 3,
+        "extraLives": 0,
+        "chestDisc": 0,
+        "energy": 0,
+        "thorns": 0,
+        "allowance": 0,
+        "lvlHeal": 0,
+        "dodge": 0,
+        "boom": 0,
+        "projRes": 0,
+        "foodMult": 1
+      }
+    }
+  ],
+  "weapons": {
+    "tezka_taska": {
+      "name": "Těžká igelitka",
+      "icon": "🛍️",
+      "max": 6,
+      "desc": "Rozmach plnou taškou: silně odhazuje nepřátele v širokém oblouku."
+    },
+    "tacek": {
+      "name": "Pivní tácek",
+      "icon": "🍺",
+      "max": 6,
+      "desc": "Hází tácky, které prorážejí několik nepřátel."
+    },
+    "obusek": {
+      "name": "Obušek",
+      "icon": "🏏",
+      "max": 6,
+      "desc": "Mlátí všechno v oblouku před tebou a odhazuje to."
+    },
+    "poznamka": {
+      "name": "Poznámka do žákovské",
+      "icon": "📝",
+      "max": 6,
+      "desc": "Samonaváděcí papírky. Víc papírků na vyšší úrovni."
+    },
+    "knedlik": {
+      "name": "Knedlík",
+      "icon": "🥟",
+      "max": 6,
+      "desc": "Babiččin knedlík vybuchne při dopadu."
+    },
+    "pivo": {
+      "name": "Pivo",
+      "icon": "🍺",
+      "max": 6,
+      "desc": "Rozlitá pěna zpomaluje a leptá nepřátele."
+    },
+    "vyfuk": {
+      "name": "Výfuk starého auta",
+      "icon": "💨",
+      "max": 6,
+      "desc": "Za tebou zůstává jedovatý černý kouř."
+    },
+    "klavesnice": {
+      "name": "Létající klávesnice",
+      "icon": "⌨️",
+      "max": 6,
+      "desc": "Herní klávesnice letí vějířem a prorazí víc nepřátel."
+    },
+    "dupak": {
+      "name": "Dupák",
+      "icon": "🦶",
+      "max": 6,
+      "desc": "Dupnutí, po kterém se třese celé sídliště."
+    },
+    "kopy": {
+      "name": "Kungfu kopy",
+      "icon": "🥋",
+      "max": 6,
+      "desc": "Bleskové kopy do nejbližších nepřátel."
+    },
+    "polevka": {
+      "name": "Polévka",
+      "icon": "🥣",
+      "max": 6,
+      "desc": "Horká polévka pálí nepřátele a léčí kamarády, kteří v ní stojí."
+    },
+    "hadice": {
+      "name": "Hasičská hadice",
+      "icon": "🚒",
+      "max": 6,
+      "desc": "Proud vody v řadě odhazuje a zpomaluje nepřátele."
+    },
+    "florbal": {
+      "name": "Florbalák",
+      "icon": "🏑",
+      "max": 6,
+      "desc": "Míček se odráží od nepřítele k nepříteli."
+    },
+    "udice": {
+      "name": "Udice",
+      "icon": "🎣",
+      "max": 6,
+      "desc": "Háček chytí nepřítele, zraní ho a přitáhne k tobě."
+    },
+    "hasak": {
+      "name": "Hasák",
+      "icon": "🔧",
+      "max": 6,
+      "desc": "Hasák letí jako bumerang a vrací se zpátky."
+    },
+    "jezci": {
+      "name": "Jezevčíci",
+      "icon": "🐕",
+      "max": 6,
+      "desc": "Jezevčíci běhají kolem tebe, koušou a metají kosti."
+    },
+    "autobus": {
+      "name": "Autobus MHD",
+      "icon": "🚌",
+      "max": 6,
+      "desc": "Autobus projede kolem tebe a převálcuje nepřátele."
+    },
+    "balik": {
+      "name": "Balík",
+      "icon": "📦",
+      "max": 6,
+      "desc": "Balík vybuchne a rozletí se z něj samonaváděcí dopisy."
+    },
+    "drobne": {
+      "name": "Drobné",
+      "icon": "🪙",
+      "max": 6,
+      "desc": "Vějíř mincí jako z brokovnice."
+    },
+    "mop": {
+      "name": "Smeták a mop",
+      "icon": "🧹",
+      "max": 6,
+      "desc": "Smeták mete všechno kolem, po mopu zůstane mokrá podlaha."
+    },
+    "sekacek": {
+      "name": "Sekáček na maso",
+      "icon": "🔪",
+      "max": 6,
+      "desc": "Sekáčky létají do kruhu kolem tebe a prorazí všechno."
+    },
+    "lama": {
+      "name": "Plivající lama",
+      "icon": "🦙",
+      "max": 6,
+      "desc": "Lama plive na nepřátele, sliny zpomalují."
+    },
+    "dechovka": {
+      "name": "Dechovka",
+      "icon": "🎺",
+      "max": 6,
+      "desc": "Vlna muziky odhazuje a zpomaluje všechny kolem."
+    },
+    "mobil": {
+      "name": "Zabavený mobil",
+      "icon": "📱",
+      "max": 6,
+      "desc": "Hozený mobil letí, prorazí vše a vrátí se zpátky."
+    },
+    "razitko": {
+      "name": "Razítko",
+      "icon": "📋",
+      "max": 6,
+      "desc": "Z nebe padá razítko ZAMÍTNUTO."
+    },
+    "rohliky": {
+      "name": "Rotující rohlíky",
+      "icon": "🥖",
+      "max": 6,
+      "desc": "Rohlíky krouží kolem tebe a bijí vše, co se přiblíží."
+    },
+    "pena": {
+      "name": "Montážní pěna",
+      "icon": "🫧",
+      "max": 6,
+      "desc": "Hází lepkavou pěnu, která po dobu 2,5 s zpomaluje nepřátele o 35 % a zraňuje je každou půlsekundu."
+    },
+    "ponozky": {
+      "name": "Ponožky v sandálech",
+      "icon": "🧦",
+      "max": 6,
+      "desc": "Smradlavá aura kolem tebe."
+    }
+  },
+  "evolutions": {
+    "tezka_taska": {
+      "need": "helma",
+      "name": "Nezničitelná igelitka",
+      "icon": "🛍️"
+    },
+    "tacek": {
+      "need": "kafe",
+      "name": "Stoh tácků",
+      "icon": "🍺"
+    },
+    "pena": {
+      "need": "porce",
+      "name": "Pěnová apokalypsa",
+      "icon": "🌊"
+    },
+    "obusek": {
+      "need": "helma",
+      "name": "Teleskopický obušek",
+      "icon": "⚡"
+    },
+    "poznamka": {
+      "need": "kopirka",
+      "name": "Třídní kniha",
+      "icon": "📚"
+    },
+    "klavesnice": {
+      "need": "kafe",
+      "name": "RGB mechanická klávesnice",
+      "icon": "🌈"
+    },
+    "knedlik": {
+      "need": "porce",
+      "name": "Knedlíková bomba",
+      "icon": "💣"
+    },
+    "pivo": {
+      "need": "caj",
+      "name": "Sudové pivo",
+      "icon": "🛢️"
+    },
+    "vyfuk": {
+      "need": "botasky",
+      "name": "Turbo výfuk",
+      "icon": "🔥"
+    },
+    "dupak": {
+      "need": "rizek",
+      "name": "Zemětřesení",
+      "icon": "🌋"
+    },
+    "kopy": {
+      "need": "los",
+      "name": "Smrtící kopy",
+      "icon": "🐉"
+    },
+    "razitko": {
+      "need": "magnet",
+      "name": "Razítko XXL",
+      "icon": "🏛️"
+    },
+    "rohliky": {
+      "need": "becherovka",
+      "name": "Celá pekárna",
+      "icon": "🥐"
+    },
+    "ponozky": {
+      "need": "helma",
+      "name": "Prádlo z celého paneláku",
+      "icon": "☣️"
+    },
+    "polevka": {
+      "need": "caj",
+      "name": "Kotel gulášovky",
+      "icon": "🍲"
+    },
+    "hadice": {
+      "need": "porce",
+      "name": "Vysokotlaká hadice",
+      "icon": "🌊"
+    },
+    "florbal": {
+      "need": "kopirka",
+      "name": "Zlatý florbalák",
+      "icon": "🏆"
+    },
+    "udice": {
+      "need": "magnet",
+      "name": "Vlečná síť",
+      "icon": "🕸️"
+    },
+    "hasak": {
+      "need": "helma",
+      "name": "Zlatý hasák",
+      "icon": "🪛"
+    },
+    "jezci": {
+      "need": "rizek",
+      "name": "Jezevčí smečka",
+      "icon": "🦴"
+    },
+    "autobus": {
+      "need": "botasky",
+      "name": "Kloubový autobus",
+      "icon": "🚍"
+    },
+    "balik": {
+      "need": "magnet",
+      "name": "Expresní zásilka",
+      "icon": "🚚"
+    },
+    "drobne": {
+      "need": "los",
+      "name": "Výplata",
+      "icon": "💰"
+    },
+    "mop": {
+      "need": "becherovka",
+      "name": "Průmyslový čistič",
+      "icon": "🫧"
+    },
+    "sekacek": {
+      "need": "rizek",
+      "name": "Řeznický mlýnek",
+      "icon": "🥩"
+    },
+    "lama": {
+      "need": "caj",
+      "name": "Alpaka s rýmou",
+      "icon": "🤧"
+    },
+    "dechovka": {
+      "need": "porce",
+      "name": "Celá vesnická kapela",
+      "icon": "🎷"
+    },
+    "mobil": {
+      "need": "los",
+      "name": "Mobil s dvěma SIM",
+      "icon": "📲"
+    }
+  },
+  "passives": {
+    "becherovka": {
+      "name": "Becherovka",
+      "icon": "🍾",
+      "max": 5,
+      "rarities": [
+        {
+          "name": "Běžné",
+          "desc": "+20 max. životů",
+          "changes": {
+            "maxHp": 20,
+            "hp": 20
+          }
+        },
+        {
+          "name": "Vzácné",
+          "desc": "+32 max. životů",
+          "changes": {
+            "maxHp": 32,
+            "hp": 32
+          }
+        },
+        {
+          "name": "Epické",
+          "desc": "+48 max. životů",
+          "changes": {
+            "maxHp": 48,
+            "hp": 48
+          }
+        },
+        {
+          "name": "Legendární",
+          "desc": "+70 max. životů",
+          "changes": {
+            "maxHp": 70,
+            "hp": 70
+          }
+        }
+      ]
+    },
+    "rizek": {
+      "name": "Řízek",
+      "icon": "🍖",
+      "max": 5,
+      "rarities": [
+        {
+          "name": "Běžné",
+          "desc": "+15 % poškození",
+          "changes": {
+            "dmgMult": 0.15
+          }
+        },
+        {
+          "name": "Vzácné",
+          "desc": "+24 % poškození",
+          "changes": {
+            "dmgMult": 0.24
+          }
+        },
+        {
+          "name": "Epické",
+          "desc": "+36 % poškození",
+          "changes": {
+            "dmgMult": 0.36
+          }
+        },
+        {
+          "name": "Legendární",
+          "desc": "+53 % poškození",
+          "changes": {
+            "dmgMult": 0.525
+          }
+        }
+      ]
+    },
+    "kafe": {
+      "name": "Turek",
+      "icon": "☕",
+      "max": 5,
+      "rarities": [
+        {
+          "name": "Běžné",
+          "desc": "+10 % rychlost útoků",
+          "changes": {
+            "cdMult": -0.1
+          }
+        },
+        {
+          "name": "Vzácné",
+          "desc": "+16 % rychlost útoků",
+          "changes": {
+            "cdMult": -0.16
+          }
+        },
+        {
+          "name": "Epické",
+          "desc": "+24 % rychlost útoků",
+          "changes": {
+            "cdMult": -0.24
+          }
+        },
+        {
+          "name": "Legendární",
+          "desc": "+35 % rychlost útoků",
+          "changes": {
+            "cdMult": -0.35
+          }
+        }
+      ]
+    },
+    "botasky": {
+      "name": "Botasky",
+      "icon": "👟",
+      "max": 5,
+      "rarities": [
+        {
+          "name": "Běžné",
+          "desc": "+10 % rychlost pohybu",
+          "changes": {
+            "speed": 0.8
+          }
+        },
+        {
+          "name": "Vzácné",
+          "desc": "+16 % rychlost pohybu",
+          "changes": {
+            "speed": 1.28
+          }
+        },
+        {
+          "name": "Epické",
+          "desc": "+24 % rychlost pohybu",
+          "changes": {
+            "speed": 1.92
+          }
+        },
+        {
+          "name": "Legendární",
+          "desc": "+35 % rychlost pohybu",
+          "changes": {
+            "speed": 2.8
+          }
+        }
+      ]
+    },
+    "magnet": {
+      "name": "Magnet z ledničky",
+      "icon": "🧲",
+      "max": 5,
+      "rarities": [
+        {
+          "name": "Běžné",
+          "desc": "+40 % dosah sbírání korun",
+          "changes": {
+            "magnet": 1.4
+          }
+        },
+        {
+          "name": "Vzácné",
+          "desc": "+64 % dosah sbírání korun",
+          "changes": {
+            "magnet": 2.24
+          }
+        },
+        {
+          "name": "Epické",
+          "desc": "+96 % dosah sbírání korun",
+          "changes": {
+            "magnet": 3.36
+          }
+        },
+        {
+          "name": "Legendární",
+          "desc": "+140 % dosah sbírání korun",
+          "changes": {
+            "magnet": 4.9
+          }
+        }
+      ]
+    },
+    "los": {
+      "name": "Stírací los",
+      "icon": "🎟️",
+      "max": 5,
+      "rarities": [
+        {
+          "name": "Běžné",
+          "desc": "+6 % kritické zásahy, +10 % štěstí",
+          "changes": {
+            "crit": 0.06,
+            "luck": 0.1
+          }
+        },
+        {
+          "name": "Vzácné",
+          "desc": "+10 % kritické zásahy, +16 % štěstí",
+          "changes": {
+            "crit": 0.096,
+            "luck": 0.16
+          }
+        },
+        {
+          "name": "Epické",
+          "desc": "+14 % kritické zásahy, +24 % štěstí",
+          "changes": {
+            "crit": 0.144,
+            "luck": 0.24
+          }
+        },
+        {
+          "name": "Legendární",
+          "desc": "+21 % kritické zásahy, +35 % štěstí",
+          "changes": {
+            "crit": 0.21,
+            "luck": 0.35
+          }
+        }
+      ]
+    },
+    "caj": {
+      "name": "Čaj s rumem",
+      "icon": "🍵",
+      "max": 5,
+      "rarities": [
+        {
+          "name": "Běžné",
+          "desc": "+0,6 HP/s regenerace",
+          "changes": {
+            "regen": 0.6
+          }
+        },
+        {
+          "name": "Vzácné",
+          "desc": "+1,0 HP/s regenerace",
+          "changes": {
+            "regen": 0.96
+          }
+        },
+        {
+          "name": "Epické",
+          "desc": "+1,4 HP/s regenerace",
+          "changes": {
+            "regen": 1.44
+          }
+        },
+        {
+          "name": "Legendární",
+          "desc": "+2,1 HP/s regenerace",
+          "changes": {
+            "regen": 2.1
+          }
+        }
+      ]
+    },
+    "helma": {
+      "name": "Pracovní helma",
+      "icon": "⛑️",
+      "max": 5,
+      "rarities": [
+        {
+          "name": "Běžné",
+          "desc": "+1 brnění",
+          "changes": {
+            "armor": 1
+          }
+        },
+        {
+          "name": "Vzácné",
+          "desc": "+2 brnění",
+          "changes": {
+            "armor": 2
+          }
+        },
+        {
+          "name": "Epické",
+          "desc": "+2 brnění",
+          "changes": {
+            "armor": 2
+          }
+        },
+        {
+          "name": "Legendární",
+          "desc": "+4 brnění",
+          "changes": {
+            "armor": 4
+          }
+        }
+      ]
+    },
+    "porce": {
+      "name": "Velká porce",
+      "icon": "🍲",
+      "max": 5,
+      "rarities": [
+        {
+          "name": "Běžné",
+          "desc": "+12 % velikost útoků",
+          "changes": {
+            "area": 0.12
+          }
+        },
+        {
+          "name": "Vzácné",
+          "desc": "+19 % velikost útoků",
+          "changes": {
+            "area": 0.192
+          }
+        },
+        {
+          "name": "Epické",
+          "desc": "+29 % velikost útoků",
+          "changes": {
+            "area": 0.288
+          }
+        },
+        {
+          "name": "Legendární",
+          "desc": "+42 % velikost útoků",
+          "changes": {
+            "area": 0.42
+          }
+        }
+      ]
+    },
+    "kopirka": {
+      "name": "Kopírka",
+      "icon": "🖨️",
+      "max": 2,
+      "rarities": [
+        {
+          "name": "Běžné",
+          "desc": "+1 projektil/cíl u kompatibilních zbraní (+2 Drobné, oběžné zbraně mají strop). Bez bonusu: Těžká igelitka, Obušek, Výfuk, Dupák, Hadice, Mop, Autobus, Dechovka, Ponožky.",
+          "changes": {
+            "proj": 1
+          }
+        },
+        {
+          "name": "Vzácné",
+          "desc": "+1 projektil/cíl u kompatibilních zbraní (+2 Drobné, oběžné zbraně mají strop). Bez bonusu: Těžká igelitka, Obušek, Výfuk, Dupák, Hadice, Mop, Autobus, Dechovka, Ponožky.",
+          "changes": {
+            "proj": 1
+          }
+        },
+        {
+          "name": "Epické",
+          "desc": "+1 projektil/cíl u kompatibilních zbraní (+2 Drobné, oběžné zbraně mají strop). Bez bonusu: Těžká igelitka, Obušek, Výfuk, Dupák, Hadice, Mop, Autobus, Dechovka, Ponožky.",
+          "changes": {
+            "proj": 1
+          }
+        },
+        {
+          "name": "Legendární",
+          "desc": "+1 projektil/cíl u kompatibilních zbraní (+2 Drobné, oběžné zbraně mají strop). Bez bonusu: Těžká igelitka, Obušek, Výfuk, Dupák, Hadice, Mop, Autobus, Dechovka, Ponožky.",
+          "changes": {
+            "proj": 1
+          }
+        }
+      ]
+    },
+    "prokleti": {
+      "name": "Prokletá kniha",
+      "icon": "📕",
+      "max": 3,
+      "rarities": [
+        {
+          "name": "Běžné",
+          "desc": "+20 % zkušeností a bankovek, ALE obtížnost hry +12 procentních bodů za každou kartu bez ohledu na vzácnost",
+          "changes": {
+            "xpMult": 0.2,
+            "goldMult": 0.2
+          }
+        },
+        {
+          "name": "Vzácné",
+          "desc": "+32 % zkušeností a bankovek, ALE obtížnost hry +12 procentních bodů za každou kartu bez ohledu na vzácnost",
+          "changes": {
+            "xpMult": 0.32,
+            "goldMult": 0.32
+          }
+        },
+        {
+          "name": "Epické",
+          "desc": "+48 % zkušeností a bankovek, ALE obtížnost hry +12 procentních bodů za každou kartu bez ohledu na vzácnost",
+          "changes": {
+            "xpMult": 0.48,
+            "goldMult": 0.48
+          }
+        },
+        {
+          "name": "Legendární",
+          "desc": "+70 % zkušeností a bankovek, ALE obtížnost hry +12 procentních bodů za každou kartu bez ohledu na vzácnost",
+          "changes": {
+            "xpMult": 0.7,
+            "goldMult": 0.7
+          }
+        }
+      ]
+    }
+  },
+  "items": {
+    "igelitka": {
+      "name": "Igelitka plná igelitek",
+      "icon": "🛍️",
+      "r": 0,
+      "desc": "+15 % dosah sbírání za každou tašku. Každých 20 s přitáhne korunky do 10 m.",
+      "rarity": "Běžné",
+      "changes": {
+        "magnet": 0.525
+      }
+    },
+    "oplatka": {
+      "name": "Nouzová horská oplatka",
+      "icon": "🍫",
+      "r": 0,
+      "desc": "Po zásahu pod 25 % životů vyléčí 12 HP, další kus +4 HP (max. 24 HP). Obnova 30 s.",
+      "rarity": "Běžné",
+      "changes": {}
+    },
+    "reklamace": {
+      "name": "Reklamace bez účtenky",
+      "icon": "🧾",
+      "r": 1,
+      "desc": "Okamžitě získáš 1 přehození a 1 zákaz karty.",
+      "rarity": "Vzácné",
+      "changes": {
+        "rerolls": 1,
+        "bans": 1
+      }
+    },
+    "hlinik": {
+      "name": "Humpolecký hliník",
+      "icon": "🔩",
+      "r": 1,
+      "desc": "+1 brnění a +5 % rychlost pohybu až do stropu.",
+      "rarity": "Vzácné",
+      "changes": {
+        "speed": 0.4,
+        "armor": 1
+      }
+    },
+    "sklenicka": {
+      "name": "Nerozbitná sklenička z NDR",
+      "icon": "🥛",
+      "r": 2,
+      "desc": "První zásah sníží o 50 % (PvP 25 %). Obnova 20 s, další kus −2 s až na 12 s.",
+      "rarity": "Epické",
+      "changes": {}
+    },
+    "kreditka": {
+      "name": "Kreditka",
+      "icon": "💳",
+      "r": 0,
+      "desc": "+15 % štěstí, truhly o 10 % levnější",
+      "rarity": "Běžné",
+      "changes": {
+        "luck": 0.15,
+        "chestDisc": 0.1
+      }
+    },
+    "energy": {
+      "name": "Energy drink",
+      "icon": "🥤",
+      "r": 0,
+      "desc": "Po zabití 5% šance na +40 % rychlost na 3 s",
+      "rarity": "Běžné",
+      "changes": {
+        "energy": 0.05
+      }
+    },
+    "kaktus": {
+      "name": "Kaktus z okna",
+      "icon": "🌵",
+      "r": 0,
+      "desc": "Kdo tě zasáhne, dostane 20 poškození",
+      "rarity": "Běžné",
+      "changes": {
+        "thorns": 20
+      }
+    },
+    "kapesne": {
+      "name": "Kapesné",
+      "icon": "👛",
+      "r": 0,
+      "desc": "+1 💵 každých 10 s",
+      "rarity": "Běžné",
+      "changes": {
+        "allowance": 1
+      }
+    },
+    "prasatko": {
+      "name": "Prasátko",
+      "icon": "🐖",
+      "r": 1,
+      "desc": "+30 % bankovek",
+      "rarity": "Vzácné",
+      "changes": {
+        "goldMult": 0.3
+      }
+    },
+    "klice": {
+      "name": "Klíče od sklepa",
+      "icon": "🗝️",
+      "r": 1,
+      "desc": "Truhly o 25 % levnější",
+      "rarity": "Vzácné",
+      "changes": {
+        "chestDisc": 0.25
+      }
+    },
+    "lekarnicka": {
+      "name": "Lékárnička",
+      "icon": "🩹",
+      "r": 1,
+      "desc": "Každý level-up vyléčí 15 % životů",
+      "rarity": "Vzácné",
+      "changes": {
+        "lvlHeal": 0.15
+      }
+    },
+    "hodinky": {
+      "name": "Hodinky Prim",
+      "icon": "⌚",
+      "r": 1,
+      "desc": "+8 % rychlost útoků",
+      "rarity": "Vzácné",
+      "changes": {
+        "cdMult": -0.08
+      }
+    },
+    "panev": {
+      "name": "Teflonová pánev",
+      "icon": "🍳",
+      "r": 2,
+      "desc": "12% šance vyhnout se zásahu",
+      "rarity": "Epické",
+      "changes": {
+        "dodge": 0.12
+      }
+    },
+    "retez": {
+      "name": "Zlatý řetěz",
+      "icon": "📿",
+      "r": 2,
+      "desc": "+30 % zkušeností",
+      "rarity": "Epické",
+      "changes": {
+        "xpMult": 0.3
+      }
+    },
+    "kanystr": {
+      "name": "Kanystr",
+      "icon": "⛽",
+      "r": 2,
+      "desc": "Zabití má 8% šanci na výbuch kolem nepřítele",
+      "rarity": "Epické",
+      "changes": {
+        "boom": 0.08
+      }
+    },
+    "obrazek": {
+      "name": "Svatý obrázek",
+      "icon": "🖼️",
+      "r": 3,
+      "desc": "Jednou tě oživí s polovinou životů",
+      "rarity": "Legendární",
+      "changes": {
+        "extraLives": 1
+      }
+    },
+    "vitaminy": {
+      "name": "Vitamíny",
+      "icon": "💊",
+      "r": 0,
+      "desc": "+1 HP/s regenerace",
+      "rarity": "Běžné",
+      "changes": {
+        "regen": 1
+      }
+    },
+    "destnik": {
+      "name": "Deštník",
+      "icon": "☂️",
+      "r": 1,
+      "desc": "O 35 % menší poškození od střel a výbuchů",
+      "rarity": "Vzácné",
+      "changes": {
+        "projRes": 0.35
+      }
+    },
+    "recept": {
+      "name": "Babiččin recept",
+      "icon": "📜",
+      "r": 1,
+      "desc": "Párek v rohlíku léčí dvojnásob, +10 % max. životů",
+      "rarity": "Vzácné",
+      "changes": {
+        "maxHp": 11.5,
+        "foodMult": 1
+      }
+    },
+    "permanentka": {
+      "name": "Permanentka do fitka",
+      "icon": "🏋️",
+      "r": 2,
+      "desc": "+10 % poškození a vyšší strop rychlosti",
+      "rarity": "Epické",
+      "changes": {
+        "dmgMult": 0.1,
+        "spdCap": 1.28
+      }
+    },
+    "zlatyKnedlik": {
+      "name": "Zlatý knedlík",
+      "icon": "🥟",
+      "r": 3,
+      "desc": "+25 % poškození a +25 % velikost útoků",
+      "rarity": "Legendární",
+      "changes": {
+        "dmgMult": 0.25,
+        "area": 0.25
+      }
+    },
+    "trenky": {
+      "name": "Trenky pro štěstí",
+      "icon": "🩲",
+      "r": 3,
+      "desc": "+50 % štěstí, +10 % kritické zásahy",
+      "rarity": "Legendární",
+      "changes": {
+        "crit": 0.1,
+        "luck": 0.5
+      }
+    }
+  },
+  "stats": {
+    "vysavani": {
+      "icon": "🩸",
+      "rarities": [
+        {
+          "name": "Běžné",
+          "desc": "+1 % vysávání života (PvE, max. 10 %; průběžný limit léčby 4 % max. HP/s)",
+          "changes": {}
+        },
+        {
+          "name": "Vzácné",
+          "desc": "+1,6 % vysávání života (PvE, max. 10 %; průběžný limit léčby 4 % max. HP/s)",
+          "changes": {}
+        },
+        {
+          "name": "Epické",
+          "desc": "+2,4 % vysávání života (PvE, max. 10 %; průběžný limit léčby 4 % max. HP/s)",
+          "changes": {}
+        },
+        {
+          "name": "Legendární",
+          "desc": "+3,5 % vysávání života (PvE, max. 10 %; průběžný limit léčby 4 % max. HP/s)",
+          "changes": {}
+        }
+      ]
+    },
+    "utok": {
+      "icon": "⚔️",
+      "rarities": [
+        {
+          "name": "Běžné",
+          "desc": "+6 % poškození",
+          "changes": {
+            "dmgMult": 0.06
+          }
+        },
+        {
+          "name": "Vzácné",
+          "desc": "+10 % poškození",
+          "changes": {
+            "dmgMult": 0.096
+          }
+        },
+        {
+          "name": "Epické",
+          "desc": "+14 % poškození",
+          "changes": {
+            "dmgMult": 0.144
+          }
+        },
+        {
+          "name": "Legendární",
+          "desc": "+21 % poškození",
+          "changes": {
+            "dmgMult": 0.21
+          }
+        }
+      ]
+    },
+    "rychlost": {
+      "icon": "⚡",
+      "rarities": [
+        {
+          "name": "Běžné",
+          "desc": "+5 % rychlost útoků",
+          "changes": {
+            "cdMult": -0.05
+          }
+        },
+        {
+          "name": "Vzácné",
+          "desc": "+8 % rychlost útoků",
+          "changes": {
+            "cdMult": -0.08
+          }
+        },
+        {
+          "name": "Epické",
+          "desc": "+12 % rychlost útoků",
+          "changes": {
+            "cdMult": -0.12
+          }
+        },
+        {
+          "name": "Legendární",
+          "desc": "+18 % rychlost útoků",
+          "changes": {
+            "cdMult": -0.175
+          }
+        }
+      ]
+    },
+    "zivoty": {
+      "icon": "❤️",
+      "rarities": [
+        {
+          "name": "Běžné",
+          "desc": "+12 max. životů",
+          "changes": {
+            "maxHp": 12,
+            "hp": 12
+          }
+        },
+        {
+          "name": "Vzácné",
+          "desc": "+19 max. životů",
+          "changes": {
+            "maxHp": 19.2,
+            "hp": 19.2
+          }
+        },
+        {
+          "name": "Epické",
+          "desc": "+29 max. životů",
+          "changes": {
+            "maxHp": 28.8,
+            "hp": 28.8
+          }
+        },
+        {
+          "name": "Legendární",
+          "desc": "+42 max. životů",
+          "changes": {
+            "maxHp": 42,
+            "hp": 42
+          }
+        }
+      ]
+    },
+    "pohyb": {
+      "icon": "👟",
+      "rarities": [
+        {
+          "name": "Běžné",
+          "desc": "+4 % rychlost pohybu",
+          "changes": {
+            "speed": 0.32
+          }
+        },
+        {
+          "name": "Vzácné",
+          "desc": "+6 % rychlost pohybu",
+          "changes": {
+            "speed": 0.512
+          }
+        },
+        {
+          "name": "Epické",
+          "desc": "+10 % rychlost pohybu",
+          "changes": {
+            "speed": 0.768
+          }
+        },
+        {
+          "name": "Legendární",
+          "desc": "+14 % rychlost pohybu",
+          "changes": {
+            "speed": 1.12
+          }
+        }
+      ]
+    },
+    "oblast": {
+      "icon": "💥",
+      "rarities": [
+        {
+          "name": "Běžné",
+          "desc": "+5 % velikost útoků",
+          "changes": {
+            "area": 0.05
+          }
+        },
+        {
+          "name": "Vzácné",
+          "desc": "+8 % velikost útoků",
+          "changes": {
+            "area": 0.08
+          }
+        },
+        {
+          "name": "Epické",
+          "desc": "+12 % velikost útoků",
+          "changes": {
+            "area": 0.12
+          }
+        },
+        {
+          "name": "Legendární",
+          "desc": "+18 % velikost útoků",
+          "changes": {
+            "area": 0.175
+          }
+        }
+      ]
+    },
+    "krit": {
+      "icon": "🎯",
+      "rarities": [
+        {
+          "name": "Běžné",
+          "desc": "+3 % kritické zásahy",
+          "changes": {
+            "crit": 0.03
+          }
+        },
+        {
+          "name": "Vzácné",
+          "desc": "+5 % kritické zásahy",
+          "changes": {
+            "crit": 0.048
+          }
+        },
+        {
+          "name": "Epické",
+          "desc": "+7 % kritické zásahy",
+          "changes": {
+            "crit": 0.072
+          }
+        },
+        {
+          "name": "Legendární",
+          "desc": "+11 % kritické zásahy",
+          "changes": {
+            "crit": 0.105
+          }
+        }
+      ]
+    },
+    "regen": {
+      "icon": "💚",
+      "rarities": [
+        {
+          "name": "Běžné",
+          "desc": "+0,3 HP/s regenerace",
+          "changes": {
+            "regen": 0.3
+          }
+        },
+        {
+          "name": "Vzácné",
+          "desc": "+0,5 HP/s regenerace",
+          "changes": {
+            "regen": 0.48
+          }
+        },
+        {
+          "name": "Epické",
+          "desc": "+0,7 HP/s regenerace",
+          "changes": {
+            "regen": 0.72
+          }
+        },
+        {
+          "name": "Legendární",
+          "desc": "+1,1 HP/s regenerace",
+          "changes": {
+            "regen": 1.05
+          }
+        }
+      ]
+    },
+    "magnet": {
+      "icon": "🧲",
+      "rarities": [
+        {
+          "name": "Běžné",
+          "desc": "+20 % dosah sbírání",
+          "changes": {
+            "magnet": 0.7
+          }
+        },
+        {
+          "name": "Vzácné",
+          "desc": "+32 % dosah sbírání",
+          "changes": {
+            "magnet": 1.12
+          }
+        },
+        {
+          "name": "Epické",
+          "desc": "+48 % dosah sbírání",
+          "changes": {
+            "magnet": 1.68
+          }
+        },
+        {
+          "name": "Legendární",
+          "desc": "+70 % dosah sbírání",
+          "changes": {
+            "magnet": 2.45
+          }
+        }
+      ]
+    },
+    "brneni": {
+      "icon": "🛡️",
+      "rarities": [
+        {
+          "name": "Běžné",
+          "desc": "+1 brnění",
+          "changes": {
+            "armor": 1
+          }
+        },
+        {
+          "name": "Vzácné",
+          "desc": "+1 brnění",
+          "changes": {
+            "armor": 1
+          }
+        },
+        {
+          "name": "Epické",
+          "desc": "+2 brnění",
+          "changes": {
+            "armor": 2
+          }
+        },
+        {
+          "name": "Legendární",
+          "desc": "+2 brnění",
+          "changes": {
+            "armor": 2
+          }
+        }
+      ]
+    },
+    "stesti": {
+      "icon": "🍀",
+      "rarities": [
+        {
+          "name": "Běžné",
+          "desc": "+5 % štěstí (lepší loot)",
+          "changes": {
+            "luck": 0.05
+          }
+        },
+        {
+          "name": "Vzácné",
+          "desc": "+8 % štěstí (lepší loot)",
+          "changes": {
+            "luck": 0.08
+          }
+        },
+        {
+          "name": "Epické",
+          "desc": "+12 % štěstí (lepší loot)",
+          "changes": {
+            "luck": 0.12
+          }
+        },
+        {
+          "name": "Legendární",
+          "desc": "+18 % štěstí (lepší loot)",
+          "changes": {
+            "luck": 0.175
+          }
+        }
+      ]
+    }
+  },
+  "shop": {
+    "sila": {
+      "name": "Síla",
+      "icon": "💪",
+      "max": 10,
+      "desc": "+5 % poškození za úroveň",
+      "costs": [
+        20,
+        35,
+        50,
+        65,
+        80,
+        95,
+        110,
+        125,
+        140,
+        155
+      ],
+      "total": 875,
+      "changes": {
+        "dmgMult": 0.5
+      }
+    },
+    "zdravi": {
+      "name": "Zdraví",
+      "icon": "❤️",
+      "max": 10,
+      "desc": "+10 max. životů za úroveň",
+      "costs": [
+        15,
+        27,
+        39,
+        51,
+        63,
+        75,
+        87,
+        99,
+        111,
+        123
+      ],
+      "total": 690,
+      "changes": {
+        "maxHp": 100,
+        "hp": 100
+      }
+    },
+    "tempo": {
+      "name": "Tempo",
+      "icon": "⚡",
+      "max": 5,
+      "desc": "+3 % rychlost útoků za úroveň",
+      "costs": [
+        30,
+        55,
+        80,
+        105,
+        130
+      ],
+      "total": 400,
+      "changes": {
+        "cdMult": -0.15
+      }
+    },
+    "nohy": {
+      "name": "Rychlé nohy",
+      "icon": "👟",
+      "max": 5,
+      "desc": "+3 % rychlost pohybu za úroveň",
+      "costs": [
+        20,
+        40,
+        60,
+        80,
+        100
+      ],
+      "total": 300,
+      "changes": {
+        "speed": 1.2
+      }
+    },
+    "brneni": {
+      "name": "Brnění",
+      "icon": "🛡️",
+      "max": 3,
+      "desc": "+1 brnění za úroveň",
+      "costs": [
+        50,
+        100,
+        150
+      ],
+      "total": 300,
+      "changes": {
+        "armor": 3
+      }
+    },
+    "stesti": {
+      "name": "Štěstí",
+      "icon": "🍀",
+      "max": 5,
+      "desc": "+8 % štěstí (lepší vzácnost)",
+      "costs": [
+        30,
+        55,
+        80,
+        105,
+        130
+      ],
+      "total": 400,
+      "changes": {
+        "luck": 0.4
+      }
+    },
+    "magnet": {
+      "name": "Magnet",
+      "icon": "🧲",
+      "max": 5,
+      "desc": "+10 % dosah sbírání za úroveň",
+      "costs": [
+        15,
+        30,
+        45,
+        60,
+        75
+      ],
+      "total": 225,
+      "changes": {
+        "magnet": 1.75
+      }
+    },
+    "prehozeni": {
+      "name": "Přehození",
+      "icon": "🔄",
+      "max": 5,
+      "desc": "+1 přehození karet za hru",
+      "costs": [
+        25,
+        50,
+        75,
+        100,
+        125
+      ],
+      "total": 375,
+      "changes": {
+        "rerolls": 5
+      }
+    },
+    "zakaz": {
+      "name": "Zákaz",
+      "icon": "🚫",
+      "max": 3,
+      "desc": "+1 zákaz karty za hru",
+      "costs": [
+        40,
+        80,
+        120
+      ],
+      "total": 240,
+      "changes": {
+        "bans": 3
+      }
+    },
+    "slotZ": {
+      "name": "Slot na zbraň",
+      "icon": "🗡️",
+      "max": 2,
+      "desc": "+1 místo pro zbraň (začínáš se 3)",
+      "costs": [
+        120,
+        300
+      ],
+      "total": 420,
+      "changes": {
+        "wSlots": 2
+      }
+    },
+    "slotP": {
+      "name": "Slot na předmět",
+      "icon": "🎒",
+      "max": 2,
+      "desc": "+1 místo pro předmět z level-upu (začínáš se 3)",
+      "costs": [
+        100,
+        250
+      ],
+      "total": 350,
+      "changes": {
+        "pSlots": 2
+      }
+    },
+    "sance": {
+      "name": "Druhá šance",
+      "icon": "💖",
+      "max": 2,
+      "desc": "Každá úroveň přidá jedno oživení s polovinou životů (max. 2)",
+      "costs": [
+        150,
+        300
+      ],
+      "total": 450,
+      "changes": {
+        "extraLives": 2
+      }
+    },
+    "sporitelna": {
+      "name": "Spořitelna",
+      "icon": "🐷",
+      "max": 5,
+      "desc": "+10 % zlatých knedlíků za hru",
+      "costs": [
+        40,
+        80,
+        120,
+        160,
+        200
+      ],
+      "total": 600,
+      "changes": {}
+    }
+  },
+  "perks": [
+    {
+      "id": "sila",
+      "name": "Síla",
+      "icon": "💪",
+      "max": 3,
+      "desc": "+4 % poškození"
+    },
+    {
+      "id": "vydrz",
+      "name": "Výdrž",
+      "icon": "❤️",
+      "max": 3,
+      "desc": "+10 max. životů"
+    },
+    {
+      "id": "tempo",
+      "name": "Tempo",
+      "icon": "⚡",
+      "max": 3,
+      "desc": "+3 % rychlost útoků"
+    },
+    {
+      "id": "stesti",
+      "name": "Štěstí",
+      "icon": "🍀",
+      "max": 3,
+      "desc": "+6 % štěstí"
+    },
+    {
+      "id": "mistr",
+      "name": "Mistr zbraně",
+      "icon": "⭐",
+      "max": 2,
+      "desc": "Startovní zbraň začíná o úroveň výš"
+    }
+  ],
+  "pets": {
+    "none": {
+      "name": "Bez mazlíčka",
+      "icon": "—"
+    },
+    "pes": {
+      "name": "Pes Alík",
+      "icon": "🐕",
+      "desc": "+50 % dosah sbírání korun"
+    },
+    "kocka": {
+      "name": "Kočka Micka",
+      "icon": "🐈",
+      "desc": "Škrábe nejbližší nepřátele",
+      "t": "Odehraj 10 her"
+    },
+    "krecek": {
+      "name": "Křeček Pepík",
+      "icon": "🐹",
+      "desc": "+30 % štěstí, +10 % zkušeností",
+      "t": "Otevři celkem 20 truhel"
+    },
+    "holub": {
+      "name": "Ochočený holub",
+      "icon": "🕊️",
+      "desc": "Každých 8 s přinese bankovku",
+      "t": "Zabij celkem 2 000 holubů"
+    }
+  },
+  "skins": {
+    "normal": {
+      "name": "Normální",
+      "icon": "👕"
+    },
+    "gold": {
+      "name": "Zlatý",
+      "icon": "🥇",
+      "how": "Vyhraj za tohoto hrdinu"
+    },
+    "mistr": {
+      "name": "Legenda sídliště",
+      "icon": "⭐",
+      "how": "Splň osobní výzvu hrdiny"
+    },
+    "night": {
+      "name": "Noční",
+      "icon": "🌙",
+      "price": 120
+    },
+    "retro": {
+      "name": "Retro",
+      "icon": "🕹️",
+      "price": 120
+    },
+    "xmas": {
+      "name": "Vánoční",
+      "icon": "🎄",
+      "how": "Zdarma během Vánoc",
+      "event": true
+    }
+  },
+  "rarities": [
+    {
+      "name": "Běžné",
+      "color": "#d0d0d0",
+      "mult": 1,
+      "w": 60,
+      "stats": 1,
+      "lvls": 1
+    },
+    {
+      "name": "Vzácné",
+      "color": "#4aa3ff",
+      "mult": 1.6,
+      "w": 27,
+      "stats": 1,
+      "lvls": 1
+    },
+    {
+      "name": "Epické",
+      "color": "#b46bff",
+      "mult": 2.4,
+      "w": 10,
+      "stats": 2,
+      "lvls": 2
+    },
+    {
+      "name": "Legendární",
+      "color": "#ffb020",
+      "mult": 3.5,
+      "w": 3,
+      "stats": 3,
+      "lvls": 3
+    }
+  ],
+  "maps": [
+    {
+      "id": "sidliste",
+      "name": "Sídliště",
+      "icon": "🏢",
+      "desc": "Paneláky, holubi a revizoři.",
+      "sky": 10473712,
+      "fog": [
+        70,
+        175
+      ],
+      "ground": "#6fa64a",
+      "hp": 1,
+      "dmg": 1,
+      "sc": 1,
+      "bosses": [
+        {
+          "t": 120,
+          "type": "obriHolub"
+        },
+        {
+          "t": 300,
+          "type": "hlavniExekutor"
+        },
+        {
+          "t": 480,
+          "type": "panDomaci"
+        }
+      ],
+      "horde": "holub",
+      "pool": [
+        [
+          40,
+          {
+            "holub": 75,
+            "revizor": 25
+          }
+        ],
+        [
+          120,
+          {
+            "holub": 40,
+            "revizor": 25,
+            "turista": 20,
+            "puberta": 15
+          }
+        ],
+        [
+          240,
+          {
+            "holub": 20,
+            "revizor": 18,
+            "turista": 18,
+            "puberta": 14,
+            "delnik": 12,
+            "voziky": 10,
+            "exekutor": 8
+          }
+        ],
+        [
+          1000000000,
+          {
+            "holub": 12,
+            "revizor": 15,
+            "turista": 18,
+            "puberta": 14,
+            "delnik": 14,
+            "voziky": 14,
+            "exekutor": 13
+          }
+        ]
+      ]
+    },
+    {
+      "id": "chaty",
+      "name": "Chatová osada",
+      "icon": "🏕️",
+      "desc": "Chatky v lese, kuny a psi bez vodítka. Těžší.",
+      "sky": 12180676,
+      "fog": [
+        50,
+        150
+      ],
+      "ground": "#4f8a3a",
+      "hp": 1.45,
+      "dmg": 1.2,
+      "sc": 1.5,
+      "unlock": "sidliste",
+      "bosses": [
+        {
+          "t": 120,
+          "type": "obriKuna"
+        },
+        {
+          "t": 300,
+          "type": "hlavniExekutor"
+        },
+        {
+          "t": 480,
+          "type": "predseda"
+        }
+      ],
+      "horde": "kuna",
+      "pool": [
+        [
+          40,
+          {
+            "kuna": 70,
+            "holub": 30
+          }
+        ],
+        [
+          120,
+          {
+            "kuna": 40,
+            "pes": 25,
+            "turista": 20,
+            "holub": 15
+          }
+        ],
+        [
+          240,
+          {
+            "kuna": 25,
+            "pes": 22,
+            "turista": 18,
+            "delnik": 15,
+            "puberta": 10,
+            "voziky": 10
+          }
+        ],
+        [
+          1000000000,
+          {
+            "kuna": 20,
+            "pes": 20,
+            "turista": 14,
+            "delnik": 16,
+            "puberta": 10,
+            "voziky": 10,
+            "exekutor": 10
+          }
+        ]
+      ]
+    },
+    {
+      "id": "nadrazi",
+      "name": "Okresní nádraží",
+      "icon": "🚉",
+      "desc": "Koleje, vagony a armáda revizorů. Nejtěžší.",
+      "sky": 11187392,
+      "fog": [
+        55,
+        160
+      ],
+      "ground": "#8d8a84",
+      "hp": 2,
+      "dmg": 1.45,
+      "sc": 2,
+      "unlock": "chaty",
+      "bosses": [
+        {
+          "t": 120,
+          "type": "obriKuna"
+        },
+        {
+          "t": 300,
+          "type": "predseda"
+        },
+        {
+          "t": 480,
+          "type": "vypravci"
+        }
+      ],
+      "horde": "revizor",
+      "pool": [
+        [
+          40,
+          {
+            "holub": 50,
+            "revizor": 50
+          }
+        ],
+        [
+          120,
+          {
+            "revizor": 40,
+            "holub": 20,
+            "puberta": 25,
+            "pes": 15
+          }
+        ],
+        [
+          240,
+          {
+            "revizor": 28,
+            "puberta": 18,
+            "delnik": 16,
+            "voziky": 14,
+            "pes": 12,
+            "exekutor": 12
+          }
+        ],
+        [
+          1000000000,
+          {
+            "revizor": 22,
+            "puberta": 16,
+            "delnik": 18,
+            "voziky": 16,
+            "pes": 12,
+            "exekutor": 16
+          }
+        ]
+      ]
+    },
+    {
+      "id": "vanoce",
+      "name": "Vánoční trhy",
+      "icon": "🎄",
+      "desc": "Sníh, stánky s punčem, čerti, Obří kapr a rockové české koledy. Vánoční event!",
+      "sky": 13624306,
+      "fog": [
+        45,
+        140
+      ],
+      "ground": "#eef3f7",
+      "hp": 1.5,
+      "dmg": 1.25,
+      "sc": 1.6,
+      "event": true,
+      "bosses": [
+        {
+          "t": 120,
+          "type": "obriSnehulak"
+        },
+        {
+          "t": 300,
+          "type": "certBoss"
+        },
+        {
+          "t": 480,
+          "type": "obriKapr"
+        }
+      ],
+      "horde": "cert",
+      "pool": [
+        [
+          40,
+          {
+            "cert": 60,
+            "kaprik": 40
+          }
+        ],
+        [
+          120,
+          {
+            "cert": 40,
+            "kaprik": 25,
+            "snehulak": 20,
+            "holub": 15
+          }
+        ],
+        [
+          240,
+          {
+            "cert": 30,
+            "snehulak": 22,
+            "kaprik": 18,
+            "turista": 15,
+            "babka": 15
+          }
+        ],
+        [
+          1000000000,
+          {
+            "cert": 26,
+            "snehulak": 22,
+            "kaprik": 16,
+            "babka": 18,
+            "exekutor": 18
+          }
+        ]
+      ]
+    },
+    {
+      "id": "trznice",
+      "name": "Tržnice",
+      "icon": "🧺",
+      "desc": "Stánky, holubi a babky s taškami. Střední obtížnost.",
+      "sky": 15981742,
+      "fog": [
+        55,
+        160
+      ],
+      "ground": "#b4a58a",
+      "hp": 1.3,
+      "dmg": 1.15,
+      "sc": 1.4,
+      "unlock": "sidliste",
+      "bosses": [
+        {
+          "t": 120,
+          "type": "obriHolub"
+        },
+        {
+          "t": 300,
+          "type": "hlavniExekutor"
+        },
+        {
+          "t": 480,
+          "type": "inspektor"
+        }
+      ],
+      "horde": "holub",
+      "pool": [
+        [
+          40,
+          {
+            "holub": 60,
+            "babka": 20,
+            "turista": 20
+          }
+        ],
+        [
+          120,
+          {
+            "holub": 30,
+            "babka": 25,
+            "turista": 25,
+            "puberta": 20
+          }
+        ],
+        [
+          240,
+          {
+            "babka": 25,
+            "turista": 20,
+            "puberta": 18,
+            "revizor": 15,
+            "voziky": 12,
+            "exekutor": 10
+          }
+        ],
+        [
+          1000000000,
+          {
+            "babka": 24,
+            "turista": 16,
+            "puberta": 16,
+            "revizor": 14,
+            "voziky": 16,
+            "exekutor": 14
+          }
+        ]
+      ]
+    },
+    {
+      "id": "skola",
+      "name": "Školní hřiště",
+      "icon": "🏫",
+      "desc": "Atletická dráha, branky a armáda žáků s míči. Těžší.",
+      "sky": 12375788,
+      "fog": [
+        55,
+        160
+      ],
+      "ground": "#5e9e4a",
+      "hp": 1.7,
+      "dmg": 1.3,
+      "sc": 1.7,
+      "unlock": "chaty",
+      "bosses": [
+        {
+          "t": 120,
+          "type": "obriKuna"
+        },
+        {
+          "t": 300,
+          "type": "predseda"
+        },
+        {
+          "t": 480,
+          "type": "telocvikar"
+        }
+      ],
+      "horde": "zak",
+      "pool": [
+        [
+          40,
+          {
+            "zak": 50,
+            "holub": 30,
+            "kuna": 20
+          }
+        ],
+        [
+          120,
+          {
+            "zak": 40,
+            "puberta": 25,
+            "pes": 15,
+            "holub": 20
+          }
+        ],
+        [
+          240,
+          {
+            "zak": 32,
+            "puberta": 22,
+            "pes": 14,
+            "delnik": 12,
+            "voziky": 10,
+            "exekutor": 10
+          }
+        ],
+        [
+          1000000000,
+          {
+            "zak": 28,
+            "puberta": 20,
+            "pes": 14,
+            "delnik": 14,
+            "voziky": 12,
+            "exekutor": 12
+          }
+        ]
+      ]
+    },
+    {
+      "id": "koupaliste",
+      "name": "Koupaliště",
+      "icon": "🏊",
+      "desc": "Bazény, tobogán, kačenky a plavčíci. Nejtěžší.",
+      "sky": 9425919,
+      "fog": [
+        60,
+        170
+      ],
+      "ground": "#7cc35a",
+      "hp": 2.3,
+      "dmg": 1.6,
+      "sc": 2.3,
+      "unlock": "nadrazi",
+      "bosses": [
+        {
+          "t": 120,
+          "type": "obriKuna"
+        },
+        {
+          "t": 300,
+          "type": "inspektor"
+        },
+        {
+          "t": 480,
+          "type": "plavcik"
+        }
+      ],
+      "horde": "kacenka",
+      "pool": [
+        [
+          40,
+          {
+            "kacenka": 60,
+            "holub": 40
+          }
+        ],
+        [
+          120,
+          {
+            "kacenka": 40,
+            "turista": 25,
+            "opalovac": 15,
+            "holub": 20
+          }
+        ],
+        [
+          240,
+          {
+            "kacenka": 28,
+            "turista": 20,
+            "opalovac": 18,
+            "zak": 14,
+            "puberta": 10,
+            "exekutor": 10
+          }
+        ],
+        [
+          1000000000,
+          {
+            "kacenka": 24,
+            "turista": 18,
+            "opalovac": 20,
+            "zak": 14,
+            "puberta": 10,
+            "exekutor": 14
+          }
+        ]
+      ]
+    }
+  ],
+  "tiers": [
+    {
+      "name": "Stupeň 1",
+      "hp": 1.15,
+      "dmg": 1,
+      "spawn": 1,
+      "sc": 1,
+      "kn": 1
+    },
+    {
+      "name": "Stupeň 2",
+      "hp": 1.9,
+      "dmg": 1.4,
+      "spawn": 1.3,
+      "sc": 1.6,
+      "kn": 1.5
+    },
+    {
+      "name": "Stupeň 3",
+      "hp": 3,
+      "dmg": 1.85,
+      "spawn": 1.6,
+      "sc": 2.5,
+      "kn": 2.2
+    }
+  ],
+  "challenges": {
+    "sidliste": [
+      {
+        "id": "nohit",
+        "t": "Vydrž 90 s v kuse bez zásahu",
+        "kn": 80
+      },
+      {
+        "id": "chests",
+        "t": "Otevři 4 truhly v jedné hře",
+        "kn": 80
+      },
+      {
+        "id": "speed",
+        "t": "Poraz Pana Domácího do 45 s od jeho příchodu",
+        "kn": 150
+      }
+    ],
+    "chaty": [
+      {
+        "id": "nohit",
+        "t": "Vydrž 120 s v kuse bez zásahu",
+        "kn": 120
+      },
+      {
+        "id": "greed",
+        "t": "Aktivuj 3 svatyně chamtivosti v jedné hře",
+        "kn": 120
+      },
+      {
+        "id": "elites",
+        "t": "Zabij 15 elitních nepřátel v jedné hře",
+        "kn": 150
+      }
+    ],
+    "trznice": [
+      {
+        "id": "nohit",
+        "t": "Vydrž 100 s v kuse bez zásahu",
+        "kn": 100
+      },
+      {
+        "id": "chests",
+        "t": "Otevři 6 truhel v jedné hře",
+        "kn": 120
+      },
+      {
+        "id": "win",
+        "t": "Poraz Tržního inspektora",
+        "kn": 150
+      }
+    ],
+    "skola": [
+      {
+        "id": "elites",
+        "t": "Zabij 20 elitních nepřátel v jedné hře",
+        "kn": 150
+      },
+      {
+        "id": "speed",
+        "t": "Poraz Tělocvikáře do 45 s od příchodu",
+        "kn": 200
+      },
+      {
+        "id": "t2",
+        "t": "Vyhraj na stupni 2 nebo 3",
+        "kn": 250
+      }
+    ],
+    "vanoce": [
+      {
+        "id": "win",
+        "t": "Poraz Obřího kapra",
+        "kn": 200
+      },
+      {
+        "id": "gifts",
+        "t": "Rozbal 6 dárků v jedné hře",
+        "kn": 150
+      },
+      {
+        "id": "nohit",
+        "t": "Vydrž 120 s v kuse bez zásahu",
+        "kn": 150
+      }
+    ],
+    "koupaliste": [
+      {
+        "id": "win",
+        "t": "Poraz Hlavního plavčíka",
+        "kn": 250
+      },
+      {
+        "id": "endless",
+        "t": "Přežij 3 minuty proti Smrtce",
+        "kn": 300
+      },
+      {
+        "id": "t3",
+        "t": "Vyhraj na stupni 3",
+        "kn": 500
+      }
+    ],
+    "nadrazi": [
+      {
+        "id": "t2",
+        "t": "Vyhraj nádraží na stupni 2 nebo 3",
+        "kn": 250
+      },
+      {
+        "id": "endless",
+        "t": "Přežij 2 minuty po porážce Výpravčího",
+        "kn": 200
+      },
+      {
+        "id": "kills",
+        "t": "Zabij 2 500 nepřátel v jedné hře",
+        "kn": 200
+      }
+    ]
+  },
+  "enemyTypes": {
+    "holub": {
+      "hp": 6,
+      "speed": 5.2,
+      "dmg": 5,
+      "r": 0.5,
+      "xp": 1,
+      "geo": "holub",
+      "scale": 1,
+      "loot": 0.006,
+      "reach": 3.2
+    },
+    "revizor": {
+      "hp": 16,
+      "speed": 4.3,
+      "dmg": 8,
+      "r": 0.55,
+      "xp": 2,
+      "geo": "revizor",
+      "scale": 1,
+      "loot": 0.01,
+      "reach": 2.1
+    },
+    "turista": {
+      "hp": 32,
+      "speed": 3.6,
+      "dmg": 10,
+      "r": 0.6,
+      "xp": 3,
+      "geo": "turista",
+      "scale": 1.05,
+      "loot": 0.02,
+      "reach": 2.1
+    },
+    "exekutor": {
+      "hp": 140,
+      "speed": 2.9,
+      "dmg": 18,
+      "r": 0.9,
+      "xp": 10,
+      "geo": "exekutor",
+      "scale": 1.4,
+      "loot": 0.15,
+      "kb": 0.4,
+      "reach": 2.4
+    },
+    "kuna": {
+      "hp": 7,
+      "speed": 7.4,
+      "dmg": 6,
+      "r": 0.45,
+      "xp": 1,
+      "geo": "kuna",
+      "scale": 1,
+      "loot": 0.006,
+      "reach": 0.9
+    },
+    "pes": {
+      "hp": 24,
+      "speed": 4.8,
+      "dmg": 11,
+      "r": 0.55,
+      "xp": 2,
+      "geo": "pes",
+      "scale": 1,
+      "loot": 0.012,
+      "ai": "lunge",
+      "reach": 1.2
+    },
+    "delnik": {
+      "hp": 28,
+      "speed": 3.8,
+      "dmg": 10,
+      "r": 0.55,
+      "xp": 3,
+      "geo": "delnik",
+      "scale": 1,
+      "loot": 0.02,
+      "ai": "ranged",
+      "reach": 2.1
+    },
+    "puberta": {
+      "hp": 20,
+      "speed": 4.2,
+      "dmg": 13,
+      "r": 0.5,
+      "xp": 3,
+      "geo": "puberta",
+      "scale": 0.95,
+      "loot": 0.02,
+      "ai": "lobber",
+      "reach": 2
+    },
+    "voziky": {
+      "hp": 230,
+      "speed": 2.4,
+      "dmg": 16,
+      "r": 1,
+      "xp": 12,
+      "geo": "voziky",
+      "scale": 1.05,
+      "loot": 0.08,
+      "kb": 0.15,
+      "shield": true,
+      "reach": 2
+    },
+    "popelar": {
+      "hp": 450,
+      "speed": 15,
+      "dmg": 32,
+      "r": 1.7,
+      "xp": 25,
+      "geo": "popelar",
+      "scale": 1,
+      "loot": 1,
+      "kb": 0,
+      "ai": "truck"
+    },
+    "babka": {
+      "hp": 70,
+      "speed": 3,
+      "dmg": 14,
+      "r": 0.7,
+      "xp": 5,
+      "geo": "babka",
+      "scale": 1.05,
+      "loot": 0.04,
+      "kb": 0.3,
+      "reach": 2.1
+    },
+    "zak": {
+      "hp": 22,
+      "speed": 4.6,
+      "dmg": 9,
+      "r": 0.5,
+      "xp": 3,
+      "geo": "zak",
+      "scale": 0.85,
+      "loot": 0.02,
+      "ai": "ranged",
+      "reach": 1.8
+    },
+    "kacenka": {
+      "hp": 14,
+      "speed": 6.4,
+      "dmg": 8,
+      "r": 0.6,
+      "xp": 2,
+      "geo": "kacenka",
+      "scale": 1,
+      "loot": 0.01,
+      "ai": "lunge",
+      "reach": 1.3
+    },
+    "opalovac": {
+      "hp": 260,
+      "speed": 1.9,
+      "dmg": 20,
+      "r": 1,
+      "xp": 14,
+      "geo": "opalovac",
+      "scale": 1.1,
+      "loot": 0.08,
+      "kb": 0.1,
+      "reach": 1
+    },
+    "smrtka": {
+      "hp": 1000000000000,
+      "speed": 5.5,
+      "dmg": 99999,
+      "r": 1,
+      "xp": 0,
+      "geo": "smrtka",
+      "scale": 1.6,
+      "kb": 0,
+      "reaper": true,
+      "reach": 9
+    },
+    "cert": {
+      "hp": 12,
+      "speed": 6.2,
+      "dmg": 9,
+      "r": 0.5,
+      "xp": 2,
+      "geo": "cert",
+      "scale": 0.95,
+      "loot": 0.01,
+      "reach": 1.9
+    },
+    "snehulak": {
+      "hp": 40,
+      "speed": 3.2,
+      "dmg": 11,
+      "r": 0.7,
+      "xp": 4,
+      "geo": "snehulak",
+      "scale": 1,
+      "loot": 0.03,
+      "ai": "ranged",
+      "shot": "snow",
+      "reach": 2.2
+    },
+    "kaprik": {
+      "hp": 10,
+      "speed": 5.4,
+      "dmg": 8,
+      "r": 0.5,
+      "xp": 2,
+      "geo": "kaprik",
+      "scale": 1,
+      "loot": 0.01,
+      "ai": "lunge",
+      "reach": 1
+    },
+    "darek": {
+      "hp": 1,
+      "speed": 0,
+      "dmg": 0,
+      "r": 0.5,
+      "xp": 0,
+      "geo": "darek",
+      "scale": 1,
+      "kb": 0,
+      "static": true
+    },
+    "obriSnehulak": {
+      "hp": 3200,
+      "speed": 3.8,
+      "dmg": 26,
+      "r": 2.4,
+      "xp": 60,
+      "geo": "snehulak",
+      "scale": 4,
+      "boss": "OBŘÍ SNĚHULÁK",
+      "abil": [
+        "rain",
+        "summon"
+      ],
+      "minion": "snehulak"
+    },
+    "certBoss": {
+      "hp": 11000,
+      "speed": 4.6,
+      "dmg": 36,
+      "r": 2,
+      "xp": 120,
+      "geo": "cert",
+      "scale": 3,
+      "boss": "HLAVNÍ ČERT",
+      "abil": [
+        "slam",
+        "summon",
+        "nova"
+      ],
+      "minion": "cert"
+    },
+    "obriKapr": {
+      "hp": 30000,
+      "speed": 4.2,
+      "dmg": 46,
+      "r": 2.6,
+      "xp": 220,
+      "geo": "kaprik",
+      "scale": 5,
+      "boss": "OBŘÍ KAPR",
+      "abil": [
+        "wave3",
+        "rain",
+        "summon",
+        "slam"
+      ],
+      "minion": "kaprik"
+    },
+    "popelnice": {
+      "hp": 1,
+      "speed": 0,
+      "dmg": 0,
+      "r": 0.5,
+      "xp": 0,
+      "geo": "popelnice",
+      "scale": 1,
+      "kb": 0,
+      "static": true
+    },
+    "kvetinac": {
+      "hp": 1,
+      "speed": 0,
+      "dmg": 0,
+      "r": 0.45,
+      "xp": 0,
+      "geo": "kvetinac",
+      "scale": 1,
+      "kb": 0,
+      "static": true
+    },
+    "obriHolub": {
+      "hp": 2900,
+      "speed": 4.4,
+      "dmg": 25,
+      "r": 2.2,
+      "xp": 60,
+      "geo": "holub",
+      "scale": 4.5,
+      "boss": "OBŘÍ HOLUB",
+      "abil": [
+        "rain",
+        "summon"
+      ],
+      "minion": "holub"
+    },
+    "hlavniExekutor": {
+      "hp": 10500,
+      "speed": 3.7,
+      "dmg": 35,
+      "r": 2,
+      "xp": 120,
+      "geo": "exekutor",
+      "scale": 2.8,
+      "boss": "HLAVNÍ EXEKUTOR",
+      "abil": [
+        "slam",
+        "summon"
+      ],
+      "minion": "revizor"
+    },
+    "panDomaci": {
+      "hp": 26000,
+      "speed": 3.9,
+      "dmg": 45,
+      "r": 2.4,
+      "xp": 200,
+      "geo": "domaci",
+      "scale": 3.2,
+      "boss": "PAN DOMÁCÍ",
+      "abil": [
+        "slam",
+        "rain",
+        "nova"
+      ],
+      "minion": "revizor"
+    },
+    "obriKuna": {
+      "hp": 3800,
+      "speed": 6.2,
+      "dmg": 24,
+      "r": 1.9,
+      "xp": 60,
+      "geo": "kuna",
+      "scale": 4,
+      "boss": "OBŘÍ KUNA",
+      "abil": [
+        "summon",
+        "slam"
+      ],
+      "minion": "kuna"
+    },
+    "predseda": {
+      "hp": 14500,
+      "speed": 3.4,
+      "dmg": 36,
+      "r": 2,
+      "xp": 150,
+      "geo": "predseda",
+      "scale": 2.8,
+      "boss": "PŘEDSEDA OSADY",
+      "abil": [
+        "nova",
+        "rain",
+        "summon"
+      ],
+      "minion": "delnik"
+    },
+    "vypravci": {
+      "hp": 32000,
+      "speed": 3.8,
+      "dmg": 46,
+      "r": 2.2,
+      "xp": 220,
+      "geo": "vypravci",
+      "scale": 3.1,
+      "boss": "VÝPRAVČÍ",
+      "abil": [
+        "wave3",
+        "slam",
+        "summon"
+      ],
+      "minion": "revizor"
+    },
+    "inspektor": {
+      "hp": 30000,
+      "speed": 3.6,
+      "dmg": 44,
+      "r": 2.2,
+      "xp": 220,
+      "geo": "inspektor",
+      "scale": 3,
+      "boss": "TRŽNÍ INSPEKTOR",
+      "abil": [
+        "rain",
+        "summon",
+        "nova"
+      ],
+      "minion": "babka"
+    },
+    "telocvikar": {
+      "hp": 32000,
+      "speed": 4.4,
+      "dmg": 46,
+      "r": 2.2,
+      "xp": 230,
+      "geo": "telocvikar",
+      "scale": 3,
+      "boss": "TĚLOCVIKÁŘ",
+      "abil": [
+        "slam",
+        "rain",
+        "wave3"
+      ],
+      "minion": "zak"
+    },
+    "plavcik": {
+      "hp": 36000,
+      "speed": 4,
+      "dmg": 48,
+      "r": 2.2,
+      "xp": 240,
+      "geo": "plavcik",
+      "scale": 3.1,
+      "boss": "HLAVNÍ PLAVČÍK",
+      "abil": [
+        "wave3",
+        "summon",
+        "rain"
+      ],
+      "minion": "kacenka"
+    }
+  },
+  "objects": {
+    "automat": {
+      "name": "Automat štěstí",
+      "icon": "🎰",
+      "cost": 6
+    },
+    "lavicka": {
+      "name": "Prokletá lavička",
+      "icon": "🪑"
+    },
+    "kiosek": {
+      "name": "Kiosek",
+      "icon": "🏪",
+      "cost": 20
+    },
+    "truhla": {
+      "name": "Truhla",
+      "icon": "🧰"
+    },
+    "nabijeci": {
+      "name": "Nabíjecí svatyně",
+      "icon": "🔆",
+      "need": 6,
+      "rad": 3.5
+    },
+    "chamtivost": {
+      "name": "Svatyně chamtivosti",
+      "icon": "😈"
+    }
+  },
+  "events": {
+    "tma": {
+      "name": "VÝPADEK PROUDU!",
+      "t": 25
+    },
+    "lijak": {
+      "name": "LIJÁK! Nepřátelé kloužou",
+      "t": 30
+    },
+    "holubi": {
+      "name": "HOLUBI Z NEBE!",
+      "t": 0
+    },
+    "koruny": {
+      "name": "DVOJITÉ KORUNY 30 s!",
+      "t": 30
+    }
+  },
+  "counts": {
+    "heroes": 21,
+    "weapons": 28,
+    "passives": 11,
+    "items": 23,
+    "stats": 11,
+    "evolutions": 28,
+    "shop": 13,
+    "perks": 5,
+    "pets": 5,
+    "skins": 6,
+    "maps": 7,
+    "enemies": 33
+  },
+  "heroPrice": 250,
+  "xpLevels": [
+    12,
+    21,
+    32,
+    44,
+    58,
+    74,
+    92,
+    111,
+    132,
+    156,
+    180,
+    207,
+    236,
+    266,
+    298,
+    332,
+    368,
+    405,
+    444,
+    486
+  ]
+}

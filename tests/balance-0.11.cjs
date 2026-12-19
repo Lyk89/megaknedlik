@@ -11,7 +11,7 @@ const api=new Function([
  between('function collide(o,r,ay)','/* ---------- sdílené geometrie efektů'),
  between('const r2=','/* ================= ONLINE ŽEBŘÍČEK'),
  between('/* ================= SIMULACE','/* ================= SÍŤ (PeerJS)'),
- `function game(hero='kotlar',pvp=false){
+ `function game(hero='adam',pvp=false){
   colliders=[];newGame([{id:'p0',name:'test',hero,meta:{},skin:'normal'},...(pvp?[{id:'p1',name:'test 2',hero:'kotlar',meta:{},skin:'normal'}]:[])],'sidliste',1,pvp);
   G.spawnAcc=-1e9;G.hordeT=G.objT=G.evtT=1e9;G.objs=[];
   for(const p of G.players){p.x=p.z=p.y=0;p.weapons=[];p.specT=p.quoteT=1e9;p.inv=0;p.crit=0;p.hp=p.maxHp;p.armor=0;}
@@ -63,6 +63,6 @@ assert(T.jumps<=2);assert(T.y<5);
 G.time+=.5;api.advanceRemotePlayers(1/30);assert(!T.netInput&&!T.moving);
 // A projectile must not consume its pierce on the shooter's own proxy.
 G=api.game('kotlar',true);P=G.players[0];const target=G.players[1];P.x=-3;target.x=3;P.weapons=[{id:'poznamka',lv:1,cd:0,t:0}];
-api.setCols([{x:0,z:0,hw:1,hd:2}]);for(let i=0;i<60;i++)api.simUpdate(1/30);near(target.hp,100);
-api.setCols([]);for(let i=0;i<90;i++)api.simUpdate(1/30);assert(target.hp<100,'unobstructed PvP target is damaged');near(P.hp,100);
+api.setCols([{x:0,z:0,hw:1,hd:2}]);for(let i=0;i<60;i++)api.simUpdate(1/30);near(target.hp,target.maxHp);
+api.setCols([]);for(let i=0;i<90;i++)api.simUpdate(1/30);assert(target.hp<target.maxHp,'unobstructed PvP target is damaged');near(P.hp,P.maxHp);
 console.log('PASS hero buffs, leech scaling/overkill/budget/HP/snapshot, energy timer, attack speed, wall navigation, PvP height/LOS, authoritative remote input');

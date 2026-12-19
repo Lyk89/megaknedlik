@@ -2,19 +2,21 @@
 
 3D akční roguelike hra do prohlížeče ve stylu Megabonk a Vampire Survivors, s českou memovou tematikou. Běháš po sídlišti, útoky se spouští samy a přežíváš vlny holubů, revizorů, turistů a exekutorů. Vydrž, dokud nepřijde Pan Domácí.
 
-## Verze 0.14 – Legendy sídliště
+## Verze 0.14.1 – Legendy sídliště
 
 Knedlíkov nad Labem pořádal Knedlíkovou slavnost, na které se příprava rekordního knedlíku zvrtla. Poslední bezpečné místo je Náměstí U Knedlíku. Hráči se vydávají osvobodit město, jehož ulice ovládl Pan Domácí.
 
-- 22 hrdinů, všichni s životopisem, classou, startovní zbraní, popisem schopnosti a vlastní osobní výzvou. Za splnění výzvy v PvE se odemkne kosmetický skin Legenda sídliště.
-- Král laviček je nový startovní tank; Sekuriťák zůstává hratelný, stráží lobby jako NPC a noví hráči ho odemknou za tři hry. Dosavadní hráči si ho ponechají. Všechna původní ID zůstala zachována.
-- Na náměstí stojí všech 22 obyvatel. Přibliž se k nim a stiskni F nebo tlačítko na dotykové obrazovce pro jejich příběh. Blízcí spoluhráči si občas vymění krátké hlášky během PvE.
+- 21 hrdinů, všichni s životopisem, classou, startovní zbraní, popisem schopnosti a vlastní osobní výzvou. Za splnění výzvy v PvE se odemkne kosmetický skin Legenda sídliště.
+- Král laviček je rework původního Sekuriťáka, nikoli nová postava. Zachovává jeho ID a odemčení od začátku. Uložený postup obou dočasných variant z 0.14 se jednorázově sloučí.
+- Všech 21 portrétů má jednotný malovaný styl, formát a kompozici; soubory jsou v `assets/portraits-v0141/`.
+- Na náměstí stojí všech 21 obyvatel. Přibliž se k nim a stiskni F nebo tlačítko na dotykové obrazovce pro jejich příběh. Blízcí spoluhráči si občas vymění krátké hlášky během PvE.
 - 28 zbraní a 28 evolucí; přidány Těžká igelitka a Pivní tácek. Staré zbraně Obušek a Pivo zůstávají. Podpůrné schopnosti fungují na sebe i v sólu a v PvP neposilují soupeře.
-- Aktualizovaný síťový protokol používá PeerJS v6 a veřejné lobby v5. Pro společnou hru musí mít všichni verzi 0.14.
+- Aktualizovaný síťový protokol používá PeerJS v7 a veřejné lobby v6. Pro společnou hru musí mít všichni verzi 0.14.1.
 
 ## Audit a herní katalog
 
-- [Rework a síla hrdinů 0.14](audit/0.14/PATCH.md) · [Katalog dat](audit/0.14/catalog.json) · [Výsledky simulace](audit/0.14/runs.jsonl)
+- [Oprava reworku a portrétů 0.14.1](audit/0.14.1/PATCH.md) · [Aktuální katalog](audit/0.14.1/catalog.json)
+- [Archivní rework a síla hrdinů 0.14](audit/0.14/PATCH.md) · [Katalog dat](audit/0.14/catalog.json) · [Výsledky simulace](audit/0.14/runs.jsonl)
 
 - [Archivní katalog 0.12](audit/0.12/KATALOG.md) a [28 simulací s Jardou](audit/0.12/jarda.jsonl)
 - [Audit a grafy síly hrdinů v0.10.1 (560 simulací)](audit/0.10.1/AUDIT.md)
@@ -33,9 +35,9 @@ Knedlíkov nad Labem pořádal Knedlíkovou slavnost, na které se příprava re
 
 Ve verzi 0.9 používá společné lobby Supabase Realtime (Presence pro přítomnost, Broadcast pro chat a pozvánky). Využívá existující URL projektu a veřejný klíč, nevyžaduje novou SQL tabulku. Supabase musí povolovat veřejné Realtime kanály. Chat obsahuje posledních 70 zpráv přijatých během aktuálního připojení a neukládá se do databáze. Jde o veřejnou komunikaci pod zvolenou přezdívkou, nikoli ověřený účet či moderovaný chat. Pokud Realtime není dostupné, lze dál použít soukromé hry.
 
-Samotné zápasy běží přes WebRTC (PeerJS) mezi prohlížeči. Hostitel simuluje zápas; při jeho odpojení zápas nebo skupina končí a ostatní se vrátí do veřejného lobby, pokud v něm byli. Od verze 0.11 hostitel vypočítává pohyb všech hráčů, klient posílá pouze směr a požadavky na skok/skluz. Pro společné 3D náměstí všichni obnovte hru na verzi 0.14. Používá vlastní místnosti PeerJS v6 a veřejné lobby v5, aby se nemísily verze s odlišným síťovým protokolem. GitHub Pages podporuje síťové spojení, některé náhledy v chatu ho mohou blokovat.
+Samotné zápasy běží přes WebRTC (PeerJS) mezi prohlížeči. Hostitel simuluje zápas; při jeho odpojení zápas nebo skupina končí a ostatní se vrátí do veřejného lobby, pokud v něm byli. Od verze 0.11 hostitel vypočítává pohyb všech hráčů, klient posílá pouze směr a požadavky na skok/skluz. Pro společné 3D náměstí všichni obnovte hru na verzi 0.14.1. Používá vlastní místnosti PeerJS v7 a veřejné lobby v6, aby se nemísily verze s odlišným síťovým protokolem. GitHub Pages podporuje síťové spojení, některé náhledy v chatu ho mohou blokovat.
 
-Otevři `index.html` v prohlížeči spolu se složkou `assets/`. Herní kód je v HTML, ilustrace hrdinů jsou v `assets/portraits.js` a v samostatných WebP souborech ve složce `assets/` a 3D knihovna Three.js se načítá z internetu.
+Otevři `index.html` v prohlížeči spolu se složkou `assets/`. Herní kód je v HTML, aktuální ilustrace hrdinů jsou v samostatných WebP souborech ve složce `assets/portraits-v0141/` a 3D knihovna Three.js se načítá z internetu.
 
 | Klávesa | Akce |
 |---|---|
@@ -54,7 +56,6 @@ Na začátku jsou odemčení 4 hrdinové, ostatní se odemykají výzvami nebo z
 | Hrdina | Zbraň | Odemčení |
 |---|---|---|
 | Král laviček | Těžká igelitka | Od začátku |
-| Sekuriťák | Obušek | Odehraj 3 hry (starým hráčům zůstává odemčený) |
 | Ředitel ze školy | Poznámka do žákovské | Od začátku |
 | Babička Knedlíková | Knedlík | Od začátku |
 | Pan Vrchní | Pivní tácek | Dosáhni úrovně 15 |
@@ -80,7 +81,7 @@ Na začátku jsou odemčení 4 hrdinové, ostatní se odemykají výzvami nebo z
 
 Každá karta hrdiny má ikonu hlavní role. Role pomáhá s výběrem a sestavením co-op družstva, ale sama o sobě nemění statistiky.
 
-- 🛡️ **Tank:** Král laviček, Sekuriťák, Babička Knedlíková, Sídlištní stěhovák
+- 🛡️ **Tank:** Král laviček, Babička Knedlíková, Sídlištní stěhovák
 - ⚔️ **DPS:** Pan Vrchní, Děda z garáže, Pařan z paneláku, Mistr ze sokolovny, Paní s jezevčíkama, Řidič MHD
 - 💚 **Support:** Paní z jídelny, Dobrovolný hasič, Trenér z florbalu, Kutil Jarda
 - 🌀 **Kontrola:** Paní Úřednice, Školní uklízečka, Třídní učitel, Rybář Pepa, Instalatér Mirek
