@@ -2,6 +2,32 @@
 
 3D akční roguelike hra do prohlížeče ve stylu Megabonk a Vampire Survivors, s českou memovou tematikou. Běháš po sídlišti, útoky se spouští samy a přežíváš vlny holubů, revizorů, turistů a exekutorů. Vydrž, dokud nepřijde Pan Domácí.
 
+## Verze 0.18 – souhrn hry, statistiky a opravy
+
+- **Souhrn na konci hry:** celkové poškození, poškození za sekundu, největší zásah, kritické zásahy, obdržené poškození, štít, léčení a vydělané bankovky. Graf ukazuje, kolik poškození a zabití dala každá zbraň, speciální schopnost, mazlíček i předměty. Pod ním je seznam všech vylepšení (zbraně s úrovní a evolucí, pasivky, předměty). V co-opu je navíc srovnání celé party.
+- **Oprava:** pravé tlačítko myši už neotevírá menu prohlížeče, takže se postava nezasekne a neběží sama.
+- **Kamera:** nejde přiblížit tak, aby se dívala skoro po zemi, drží si výšku a víc se vyhýbá panelákům. Vzdálené lesy a sídliště jsou dál od okraje mapy.
+- **Anonymní statistiky pro autora** (viz níže), dají se vypnout v nastavení.
+
+## Statistiky hraní (jen pro autora)
+
+Hra posílá do Supabase anonymní události: otevření hry, začátek a konec hry (mapa, hrdina, výsledek, zbraně, pasivky, předměty, poškození). Hráče pozná jen podle náhodného ID zařízení a přezdívky, kterou si sám napsal. Neukládá se e-mail, heslo ani IP adresa. Kdo nechce, vypne si to v ⚙️ nastavení.
+
+**Zapnutí (jednou):** v Supabase otevři *SQL Editor*, vlož celý soubor [`backend/analytics.sql`](backend/analytics.sql) a dej *Run*. Tabulka `events` má z prohlížeče povolený jen zápis, číst ji můžeš jen ty.
+
+**Prohlížení:** v SQL Editoru spusť třeba:
+
+```sql
+select * from stats.daily;         -- hráči, návštěvy a hry po dnech
+select * from stats.players;       -- kdo hraje (přezdívka, poprvé/naposledy, počet her)
+select * from stats.heroes;        -- nejhranější hrdinové, průměrný čas a výhry
+select * from stats.maps;          -- mapy a režimy
+select * from stats.weapons;       -- zbraně, průměrná úroveň a evoluce
+select * from stats.weapon_damage; -- průměrné poškození zbraní
+select * from stats.items;         -- nejčastější předměty z truhel
+select * from stats.passives;      -- pasivky
+```
+
 ## Verze 0.17 – propracovanější mapy
 
 - **Terén:** na Sídlišti, Školním hřišti, Tržnici, Koupališti a Vánočních trzích jsou mírné kopečky mezi chodníky. Tráva má podrobnější texturu se skvrnami, květinkami a velkými barevnými přechody, takže mapa nevypadá jako placka.

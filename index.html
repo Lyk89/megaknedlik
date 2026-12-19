@@ -19,6 +19,11 @@ button{font:700 16px Rubik,sans-serif;cursor:pointer;border:0;border-radius:10px
 button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .net{display:inline-block;margin:4px auto 0;padding:3px 10px;border-radius:999px;font-size:13px;font-weight:700;background:rgba(0,0,0,.35)}.net.ok{color:#7dff8a}.net.part{color:#ffcf5c}.net.off{color:#ff8a80}.net.wait{color:#ddd}
+#oversum{text-align:left;margin:10px 0}#oversum h3{margin:6px 0;text-align:center}#oversum h4{margin:12px 0 6px;font-size:15px;opacity:.9}
+.sumgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.sumgrid div{background:rgba(255,255,255,.07);border-radius:8px;padding:6px;font-size:12px;text-align:center}.sumgrid b{display:block;font-size:16px}.sumgrid small{font-size:11px;opacity:.7}
+.dmgrows{display:grid;gap:4px}.dr{display:grid;grid-template-columns:190px 1fr 150px;gap:8px;align-items:center;font-size:13px}.dn{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.db{height:12px;background:rgba(255,255,255,.08);border-radius:6px;overflow:hidden}.db i{display:block;height:100%;background:linear-gradient(90deg,#ffd400,#ff7a1a)}.dv{font-weight:700;text-align:right}.dv small{display:block;font-weight:400;font-size:11px;opacity:.75}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chip{background:rgba(255,255,255,.09);border-radius:999px;padding:3px 10px;font-size:13px}.chip.evo{background:rgba(255,212,0,.25)}
+@media(max-width:640px){.sumgrid{grid-template-columns:repeat(2,1fr)}.dr{grid-template-columns:110px 1fr 100px}}
 </style>
 </head>
 <body>
@@ -72,7 +77,7 @@ kbd{background:#000;border-radius:5px;padding:1px 6px;font:700 13px Rubik}
 <div id="menu">
   <h1>MEGAKNEDLÍK</h1>
   <div class="sub">Survivors po česku: přežij sídliště, chaty, nádraží, tržnici, školu i koupaliště.</div>
-  <div class="note">Verze 0.17 · Legendy českého sídliště</div><div id="netStatus" class="net wait">⏳ Připojuji databázi…</div><div class="note">Knedlíkov nad Labem: slavnost obřího knedlíku skončila katastrofou. Holubi rostou, ulicemi vládne Pan Domácí. Sejděte se na náměstí a zachraňte město.</div>
+  <div class="note">Verze 0.18 · Legendy českého sídliště</div><div id="netStatus" class="net wait">⏳ Připojuji databázi…</div><div class="note">Knedlíkov nad Labem: slavnost obřího knedlíku skončila katastrofou. Holubi rostou, ulicemi vládne Pan Domácí. Sejděte se na náměstí a zachraňte město.</div>
   <div id="bar">
     <label>Jméno <input id="nameIn" maxlength="16" placeholder="Tvoje jméno" autocomplete="nickname"></label>
     <span class="sel">Hrdina: <b id="selName"></b></span>
@@ -215,7 +220,7 @@ tr.me td{background:rgba(255,212,0,.18)}
 </style>
 <div id="levelup" class="modal hidden"><div class="box"><h2 id="lvtitle">LEVEL UP!</h2><div id="lvsub" style="opacity:.8;font-size:14px">Vyber si vylepšení (klávesy 1–3)</div><div id="cards"></div><div id="lvfoot"><button id="rerollBtn" class="btn2">🔄 Přehodit</button><span id="banInfo"></span></div></div></div>
 <div id="pause" class="modal hidden"><div class="box" style="max-width:460px"><h2>PAUZA</h2><p id="pausetext">Babička zatím ohřívá knedlíky.</p><p style="font-size:13px;opacity:.8">„Ukončit hru“ ukončí kolo a započítá body. Po porážce finálního bosse se tak vybírá výhra.</p><div class="row"><button id="resumeBtn">Pokračovat</button><button id="pauseSetBtn" style="background:#fff">⚙️ Nastavení</button><button id="quitBtn" style="background:#fff">Ukončit hru</button></div></div></div>
-<div id="over" class="modal hidden"><div class="box" style="max-width:560px"><h2 id="overtitle">KONEC SMĚNY</h2><p id="overtext"></p><div class="stats" id="overstats"></div>
+<div id="over" class="modal hidden"><div class="box" style="max-width:720px;max-height:92vh;overflow:auto"><h2 id="overtitle">KONEC SMĚNY</h2><p id="overtext"></p><div class="stats" id="overstats"></div><div id="oversum"></div>
   <div id="overkn"></div>
   <div class="save"><input id="overName" maxlength="16" placeholder="Tvoje jméno" aria-label="Jméno do žebříčku"><button id="saveBtn" class="btn3">Uložit do žebříčku</button></div>
   <div id="saveMsg"></div>
@@ -318,6 +323,7 @@ tr.me td{background:rgba(255,212,0,.18)}
   <label><input type="checkbox" id="setShadows"> 🌗 Skutečné stíny (při vysoké kvalitě)</label>
   <label><input type="checkbox" id="setAutoRes"> ⚡ Automaticky snížit rozlišení, když hra laguje</label>
   <label><input type="checkbox" id="setFps"> 📈 Zobrazit FPS</label>
+  <label><input type="checkbox" id="setTele"> 📮 Posílat autorovi anonymní statistiky hraní (co se hraje, bez osobních údajů)</label>
   <label>🎥 Citlivost kamery <input id="setCam" type="range" min="0.3" max="2.5" step="0.1"></label>
   <label>✨ Částice <input id="setParts" type="checkbox"></label>
   <label>💥 Čísla poškození <input id="setDmg" type="checkbox"></label>
@@ -355,7 +361,7 @@ const fmt=t=>String(Math.floor(t/60)).padStart(2,'0')+':'+String(Math.floor(t%60
 /* ================= ZVUK ================= */
 let AC=null,muted=false,sfxBus=null,musBus=null;
 const SET_KEY='megaknedlik-settings';
-const SET=Object.assign({music:0.5,sfx:0.8,quality:'mid',cam:1,dmgNums:true,minimap:true,voice:false,particles:true,autoRes:true,fps:false,shadows:true,camDist:14},(()=>{try{return JSON.parse(localStorage.getItem(SET_KEY)||'{}')||{};}catch(e){return{};}})());
+const SET=Object.assign({music:0.5,sfx:0.8,quality:'mid',cam:1,dmgNums:true,minimap:true,voice:false,particles:true,autoRes:true,fps:false,shadows:true,camDist:14,telemetry:true},(()=>{try{return JSON.parse(localStorage.getItem(SET_KEY)||'{}')||{};}catch(e){return{};}})());
 function saveSet(){try{localStorage.setItem(SET_KEY,JSON.stringify(SET));}catch(e){}applyVolumes();}
 function applyVolumes(){if(sfxBus)sfxBus.gain.value=muted?0:SET.sfx;if(musBus)musBus.gain.value=muted?0:SET.music*0.35;}
 function ensureAudio(){if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)();sfxBus=AC.createGain();musBus=AC.createGain();sfxBus.connect(AC.destination);musBus.connect(AC.destination);applyVolumes();}catch(e){}}
@@ -1716,8 +1722,8 @@ function decorate(M){const P=[],id=M.id,snow=id==='vanoce',wild=id==='chaty';
   if(SET.quality!=='low'&&!['nadrazi','hub','trznice'].includes(id)){const N=SET.quality==='high'?5200:3000,gt=new THREE.InstancedMesh(grassGeo,snow?snowTuftMat:grassMat,N),o=new THREE.Object3D();let k=0,tries=0;
     const base=new THREE.Color(M.ground);let cx=0,cz=0,left=0;
     while(k<N&&tries<N*4){tries++;if(left<=0){cx=sr(-148,148);cz=sr(-148,148);left=(sr(6,16))|0;}left--;const x=cx+sr(-2.2,2.2),z=cz+sr(-2.2,2.2);if(nearStrip(x,z,0.2)||insideAny(x,z,0.3)||inPool(x,z))continue;
-      o.position.set(x,terrainH(x,z)-0.02,z);o.rotation.set(0,sr(0,6.28),0);const sc=sr(0.9,1.8);o.scale.set(sc,sr(0.7,1.4)*sc,sc);o.updateMatrix();gt.setMatrixAt(k,o.matrix);
-      const f=sr(0.75,1.25);gt.setColorAt(k,_gc.setRGB(base.r*f*2.2,base.g*f*1.6,base.b*f*2.2));k++;}
+      o.position.set(x,terrainH(x,z)-0.02,z);o.rotation.set(0,sr(0,6.28),0);const sc=sr(0.6,1.25);o.scale.set(sc,sr(0.7,1.3)*sc,sc);o.updateMatrix();gt.setMatrixAt(k,o.matrix);
+      const f=sr(0.75,1.25);gt.setColorAt(k,_gc.setRGB(base.r*f*2.7,base.g*f*1.9,base.b*f*2.5));k++;}
     gt.count=k;gt.instanceMatrix.needsUpdate=true;if(gt.instanceColor)gt.instanceColor.needsUpdate=true;gt.frustumCulled=false;gt.receiveShadow=true;worldGroup.add(gt);}
 }
 const grassGeo=!VISUAL?null:(()=>{const g=new THREE.BufferGeometry(),p=[],c=[];for(let k=0;k<3;k++){const a=k*Math.PI/3,dx=Math.cos(a)*0.22,dz=Math.sin(a)*0.22;
@@ -1942,7 +1948,7 @@ function newPlayer(id,name,heroId,i,meta,skin){
 }
 function newGame(list,mapId,tier,pvp){
   const M=MAP_BY_ID[mapId]||MAPS[0],t=clamp(tier|0||1,1,3);
-  G={map:M,tier:t,T:TIERS[t-1],diff:1,greed:0,time:0,kills:0,bossKills:0,enemies:[],proj:[],eproj:[],zones:[],pickups:[],objs:[],ev:[],booms:[],hazards:[],nid:1,spawnAcc:0,bossIdx:0,boss:null,
+  G={map:M,tier:t,T:TIERS[t-1],diff:1,greed:0,time:0,kills:0,bossKills:0,enemies:[],proj:tagPush([]),eproj:[],zones:tagPush([]),pickups:[],objs:[],ev:[],booms:[],hazards:[],nid:1,spawnAcc:0,bossIdx:0,boss:null,
      hordeT:60,truckT:170,objT:45,evtT:75,evt:null,curseT:0,win:false,winTime:0,reaperT:0,reapers:0,finalSpawnT:0,finalKill:0,over:false,
      players:list.map((q,i)=>newPlayer(q.id,q.name,q.hero,i,q.meta,q.skin))};
   G.pvp=!!pvp;
@@ -1997,14 +2003,14 @@ function hurtEnemy(e,dmg,kx,kz,kb,P){
   if(P.hero.id==='urednice'&&!e.boss){e.slowT=Math.max(e.slowT||0,2);e.slow2=Math.max(e.slow2||0,.35);}
   if(P.hero.id==='trener'||P.hero.id==='ucitel')e.markUntil=Math.max(e.markUntil||0,G.time+3);
   if(e.def.shield&&(kx||kz)){const fx=Math.sin(e.rot),fz=Math.cos(e.rot);if(kx*fx+kz*fz<-0.3)d*=0.4;}
-  d=Math.max(1,Math.round(d));const actual=Math.max(0,Math.min(e.hp,d));if(e.boss)P.bossDamage=(P.bossDamage||0)+actual;e.hp-=d;e.flash=0.1;applyLifesteal(P,actual);
+  d=Math.max(1,Math.round(d));const actual=Math.max(0,Math.min(e.hp,d));{const A=pstat(P);A.dmg[curSrc]=(A.dmg[curSrc]||0)+actual;A.hits++;if(crit)A.crit++;if(d>A.big)A.big=d;}if(e.boss)P.bossDamage=(P.bossDamage||0)+actual;e.hp-=d;e.flash=0.1;applyLifesteal(P,actual);
   const km=e.boss?0:(e.def.kb??1);
   if(kb&&km){e.kbx+=kx*kb*km;e.kbz+=kz*kb*km;}
   emit({k:'d',x:r2(e.x),y:r2((e.y||0)+(e.boss?e.def.scale*2:2.1*(e.elite?1.3:1))),z:r2(e.z),v:d,c:crit?1:0});
   if(e.hp<=0)killEnemy(e,P);
 }
 function killEnemy(e,P){
-  e.dead=true;
+  e.dead=true;if(P&&!e.def.static){const A=pstat(P);A.kill[curSrc]=(A.kill[curSrc]||0)+1;}
   if(P&&P.hero&&P.hero.id==='filda'&&!e.def.static){const st=P.streak||(P.streak=[]);st.push(G.time);while(st.length&&st[0]<G.time-5)st.shift();
     if(st.length>=14&&G.time>=(P.ocReady||0)){P.ocReady=G.time+15;P.rageT=4;st.length=0;say(P,'OVERCLOCK!');emit({k:'s',n:'boss',p:P.id});emit({k:'ring',x:r2(P.x),z:r2(P.z),r:3,c:0x7cf7ff});}}
   if(e.def.static){emit({k:'poof',x:r2(e.x),y:0.8,z:r2(e.z),s:1.2,c:0x9a9a9a,n:'bonk'});const r=Math.random();
@@ -2073,7 +2079,7 @@ function collectWithBag(P){
 }
 function damagePlayer(P,dmg,src){
   if(P.dead||P.inv>0)return;
-  if(src&&P.thorns&&!src.def.reaper)hurtEnemy(src,P.thorns,0,0,0,P);
+  if(src&&P.thorns&&!src.def.reaper){const cs=curSrc;curSrc='item';hurtEnemy(src,P.thorns,0,0,0,P);curSrc=cs;}
   if(P.dodge&&Math.random()<P.dodge){P.inv=0.3;say(P,'Vedle!');return;}
   let taken=Math.max(1,dmg-P.armor);
   if(P.hero.id==='jezkova'&&P.weapons.some(w=>w.id==='jezci'))taken*=0.85;
@@ -2104,7 +2110,10 @@ function damagePlayer(P,dmg,src){
 function pvpTargetAllowed(e){if(!e.def.pvp)return true;const T=PL(e.pvpOf);return !!(curOwner&&T&&!T.dead&&curOwner.id!==T.id&&pvpCanHit(curOwner,T));}
 function nearestEnemy(x,z,maxR,ex){let best=null,bd=maxR*maxR;for(const e of G.enemies){if(e.dead||e.def.static||!pvpTargetAllowed(e)||e.def.reaper||(ex&&ex.has(e)))continue;const d=(e.x-x)**2+(e.z-z)**2;if(d<bd){bd=d;best=e;}}return best;}
 function randomEnemyNear(x,z,r,ex){const a=[];for(const e of G.enemies)if(!e.dead&&!e.def.static&&pvpTargetAllowed(e)&&!e.def.reaper&&!(ex&&ex.has(e))&&(e.x-x)**2+(e.z-z)**2<r*r)a.push(e);return a.length?pick(a):null;}
-const PVPDEF={hp:1e12,r:0.6,pvp:true,kb:0,static:false};let curOwner=null;
+const PVPDEF={hp:1e12,r:0.6,pvp:true,kb:0,static:false};let curOwner=null,curSrc='other';
+/* každý projektil a zóna si pamatuje, z čeho vznikl (zbraň, schopnost, mazlíček…) */
+function tagPush(a){a.push=function(...xs){for(const o of xs)if(o&&o.src==null)o.src=curSrc;return Array.prototype.push.apply(this,xs);};return a;}
+const pstat=P=>P.stat||(P.stat={dmg:{},kill:{},big:0,crit:0,hits:0,healed:0,gold:0});
 const QG=new Map(),QC=4;let qgFrame=-1;
 /* 0.15: pomocné funkce reworku */
 function denseSpot(x,z,maxR,minD){let best=null,bc=0;const cand=[];for(const e of G.enemies){if(e.dead||e.def.static||e.def.pvp||e.def.reaper)continue;if((e.x-x)**2+(e.z-z)**2<maxR*maxR)cand.push(e);}
@@ -2127,7 +2136,7 @@ const addZone=(P,kind,x,z,r,life,tick,dmg,slow,op,extra)=>G.zones.push(Object.as
 function orbitReady(e,P,w,interval){const cd=e.orbitCds||(e.orbitCds=new Map()),key=P.id+':'+w.id;
   if((cd.get(key)||0)>G.time)return false;cd.set(key,G.time+interval);return true;}
 function updateWeapon(P,w,dt){
-  curOwner=P;
+  curOwner=P;curSrc=w.id;
   const lv=w.evo?9:w.lv,A=P.area*(w.evo?1.25:1),cdm=P.cdMult*(P.rageT>0?0.5:1)*(w.evo?0.8:1)*((P.teamAtkUntil||0)>G.time?.85:1)*((P.serveUntil||0)>G.time?1-.03*(P.serveStacks||0):1);w.cd-=dt;
   switch(w.id){
   case'valecek':{if(w.cd>0)break;const t=nearestEnemy(P.x,P.z,16);if(!t){w.cd=0.1;break;}w.cd=(1.5-0.08*Math.min(lv,6))*cdm;
@@ -2349,7 +2358,7 @@ function simUpdate(dt){
   syncPvp();buildQG();G.qg=true;const n=G.players.length,M=G.map;
   if(G.win){G.reaperT-=dt;if(G.reaperT<=0){G.reaperT=40;G.reapers++;const p=randomAlive(),a=rand(0,6.28);const e=spawnEnemy('smrtka',p.x+Math.sin(a)*30,p.z+Math.cos(a)*30);
     e.speed=5.5+G.reapers*0.8;emit({k:'ban',t:'☠ EXEKUTOR SMRTKA PŘICHÁZÍ!',d:3});emit({k:'s',n:'boss'});}}
-  for(const b of G.booms){curOwner=b.P;enemiesIn(b.x,b.z,3,e=>hurtEnemy(e,25+b.P.level*2,0,0,0,b.P));emit({k:'ring',x:r2(b.x),z:r2(b.z),r:3,c:0xff7a1a});emit({k:'s',n:'boom'});}
+  curSrc='item';for(const b of G.booms){curOwner=b.P;enemiesIn(b.x,b.z,3,e=>hurtEnemy(e,25+b.P.level*2,0,0,0,b.P));emit({k:'ring',x:r2(b.x),z:r2(b.z),r:3,c:0xff7a1a});emit({k:'s',n:'boom'});}
   G.booms=[];
   for(const hz of G.hazards){hz.t-=dt;if(hz.follow&&!hz.follow.dead){hz.x=hz.follow.x;hz.z=hz.follow.z;hz.y=hz.follow.y||0;}
     if(hz.t<=0){hz.done=true;for(const P of G.players)if(!P.dead&&Math.abs(P.y-(hz.y||0))<1.2&&(P.x-hz.x)**2+(P.z-hz.z)**2<(hz.r+P.rad)**2)damagePlayer(P,hz.dmg*(1-(P.projRes||0)));
@@ -2362,7 +2371,7 @@ function simUpdate(dt){
     else G.evt={k,t:EVENTS[k].t};}
   G.objT-=dt;if(G.objT<=0){G.objT=rand(60,90);if(G.objs.length<3)spawnObj();}
   /* hráči */
-  for(const P of G.players){
+  for(const P of G.players){const A=pstat(P);if(P._hp0!=null&&!P.dead){const gain=(P.hp-P._hp0)+((P.dmgTaken||0)-(P._dt0||0));if(gain>0.001&&gain<P.maxHp)A.healed+=gain;}P._hp0=P.hp;P._dt0=P.dmgTaken||0;
     curOwner=P;
     if(P.hero.id==='instalater'&&!P.dead)P.press=Math.min(1,(P.press||0)+dt*(P.moving?0.35:0)+(P.slideT>0?dt*1.5:0));
     if(P.hero.id==='libso'&&!P.dead){P.heat=P.moving?Math.min(1,(P.heat||0)+dt/4):Math.max(0,(P.heat||0)-dt*1.5);
@@ -2379,7 +2388,7 @@ function simUpdate(dt){
     }
     P.speed=Math.min(P.speed,P.spdCap);P.area=Math.min(P.area,2.4);P.dmgMult=Math.min(P.dmgMult,5);P.crit=Math.min(P.crit,0.6);P.luck=Math.min(P.luck,3);
     P.hp=Math.min(P.maxHp,P.hp+P.regen*dt);P.leechBudget=Math.min(P.maxHp*LIFESTEAL_HEAL_RATE,(P.leechBudget||0)+P.maxHp*LIFESTEAL_HEAL_RATE*dt);P.hasteT=Math.max(0,P.hasteT-dt);P.noHitT+=dt;P.maxNoHit=Math.max(P.maxNoHit,P.noHitT);
-    if(P.pet==='kocka'||P.pet==='holub'){P.petT-=dt;if(P.petT<=0){
+    curSrc='pet';if(P.pet==='kocka'||P.pet==='holub'){P.petT-=dt;if(P.petT<=0){
       if(P.pet==='holub'){P.petT=8;P.gold+=1;}else{P.petT=1.1;const t=nearestEnemy(P.x,P.z,7);if(t){const ex=t.x-P.x,ez=t.z-P.z,ed=Math.hypot(ex,ez)||1;hurtEnemy(t,6+P.level*1.2,ex/ed,ez/ed,2,P);emit({k:'poof',x:r2(t.x),y:0.8,z:r2(t.z),s:0.5,c:0xffcc80});}}}}
     if(P.bagAt!=null&&G.time>=P.bagAt)collectWithBag(P);
     if(P.allowance){P.allowT-=dt;if(P.allowT<=0){P.allowT=10;P.gold+=P.allowance;}}
@@ -2388,7 +2397,7 @@ function simUpdate(dt){
     P.lastY=P.y;
     P.quoteT-=dt;if(P.quoteT<=0){P.quoteT=rand(11,17);say(P,pick(P.hero.quotes));if(!G.pvp&&n>1){const q=G.players.find(q=>q!==P&&!q.dead&&Math.hypot(q.x-P.x,q.z-P.z)<7&&q.quoteT>4);if(q&&G.time>=(G.chatAt||0)){G.chatAt=G.time+12;say(q,P.hero.id==='babicka'?'Děkuju za oběd!':q.hero.id==='jarda'?'To společně spravíme!':'Držíme spolu!');}}}
     P.specT-=dt;
-    if(P.specT<=0){
+    curSrc='special';if(P.specT<=0){
       if(h==='adam'){P.specT=12;const sp=denseSpot(P.x,P.z,10);if(sp){const[tx,tz]=sp,dx=tx-P.x,dz=tz-P.z,L=Math.hypot(dx,dz)||1,ux=dx/L,uz=dz/L;
           enemiesIn((P.x+tx)/2,(P.z+tz)/2,L/2+1.5,e=>{const ex=e.x-P.x,ez=e.z-P.z,al=ex*ux+ez*uz,pe=Math.abs(ex*uz-ez*ux);if(al>-0.5&&al<L+1&&pe<1.4+e.r)hurtEnemy(e,12+2*P.level,ux,uz,6,P);});
           enemiesIn(tx,tz,3.5*P.area,e=>{const ex=e.x-tx,ez=e.z-tz,ed=Math.hypot(ex,ez)||1;hurtEnemy(e,18+3*P.level,ex/ed,ez/ed,12,P);});
@@ -2441,7 +2450,7 @@ function simUpdate(dt){
 
   /* hráčovy projektily */
   for(const q of G.proj){
-    curOwner=q.owner;
+    curOwner=q.owner;curSrc=q.src||'other';
     if(q.type==='note'||q.type==='kb'||q.type==='ball'||q.type==='pellet'||q.type==='spine'||q.type==='tacek'||q.type==='krida'||q.type==='zapis'){
       q.life-=dt;
       if(q.homing!==false){if(!q.target||q.target.dead)q.target=nearestEnemy(q.x,q.z,q.type==='ball'?12:20,q.hit);
@@ -2492,7 +2501,7 @@ function simUpdate(dt){
         emit({k:'mark',x:r2(q.x),z:r2(q.z),r:r2(q.r)});emit({k:'ring',x:r2(q.x),z:r2(q.z),r:r2(q.r),c:0xc81414});emit({k:'s',n:'bonk'});}
     }
   }
-  G.proj=G.proj.filter(q=>!q.dead);
+  G.proj=tagPush(G.proj.filter(q=>!q.dead));
   /* nepřátelské projektily */
   for(const q of G.eproj){
     if(q.type==='petarda'){q.t+=dt;const f=Math.min(1,q.t/q.dur);q.x=q.sx+(q.tx-q.sx)*f;q.y=1.5+4*4*f*(1-f)-1.3*f+(q.sy||0)*(1-f)+(q.ty||0)*f;q.z=q.sz+(q.tz-q.sz)*f;
@@ -2501,11 +2510,11 @@ function simUpdate(dt){
     else{q.life-=dt;q.x+=q.vx*dt;q.z+=q.vz*dt;if(q.life<=0)q.dead=true;
       for(const P of G.players)if(!q.dead&&!P.dead&&Math.abs(P.y-(q.ey||0))<1.4&&(P.x-q.x)**2+(P.z-q.z)**2<(q.r+P.rad)**2){damagePlayer(P,q.dmg*(1-(P.projRes||0))*((P.waterCoverUntil||0)>G.time?.75:1));q.dead=true;}}
   }
-  G.eproj=G.eproj.filter(q=>!q.dead);curOwner=null;
+  G.eproj=G.eproj.filter(q=>!q.dead);curOwner=null;curSrc='item';
 
   /* zóny */
   if(G.pvp)for(const p of G.players)p.foamSlow=0;
-  for(const z of G.zones){curOwner=z.owner;z.life-=dt;z.tickT-=dt;
+  for(const z of G.zones){curOwner=z.owner;curSrc=z.src||'other';z.life-=dt;z.tickT-=dt;
     if(z.tickT<=0&&z.ticksLeft!==0){
       if(z.ticksLeft!=null){z.ticksLeft--;z.tickT+=z.tick;}else z.tickT=z.tick;
       if(z.dmg)enemiesIn(z.x,z.z,z.r,e=>hurtEnemy(e,z.dmg,0,0,0,z.owner));
@@ -2518,7 +2527,7 @@ function simUpdate(dt){
       }
     });
   }
-  G.zones=G.zones.filter(z=>z.life>0);G.blockers=G.zones.filter(z=>z.block);
+  G.zones=tagPush(G.zones.filter(z=>z.life>0));G.blockers=G.zones.filter(z=>z.block);
 
   /* nepřátelé */
   const evSpd=G.evt?(G.evt.k==='lijak'?0.8:G.evt.k==='tma'?1.1:1):1;
@@ -2594,7 +2603,7 @@ function simUpdate(dt){
     if(c.mag){c.ms+=dt*30;const s=Math.min(d,(16+c.ms)*dt);c.x+=dx/(d||1)*s;c.z+=dz/(d||1)*s;}
     if(d<0.9+T.rad*0.4){c.dead=true;
       if(c.kind==='coin'){for(const P of G.pvp?[T]:G.players)gainXp(P,c.val*coinMul*(G.pvp?1.4:1));emit({k:'s',n:'coin'});}
-      else if(c.kind==='gold'){const exact=c.val*T.goldMult*((T.goldBoostUntil||0)>G.time?1.5:1)+T.goldRemainder,whole=Math.floor(exact+1e-9);T.gold+=whole;T.goldRemainder=Math.max(0,exact-whole);emit({k:'s',n:'coin',p:T.id});}
+      else if(c.kind==='gold'){const exact=c.val*T.goldMult*((T.goldBoostUntil||0)>G.time?1.5:1)+T.goldRemainder,whole=Math.floor(exact+1e-9);T.gold+=whole;pstat(T).gold+=whole;T.goldRemainder=Math.max(0,exact-whole);emit({k:'s',n:'coin',p:T.id});}
       else if(c.kind==='parek'){T.hp=Math.min(T.maxHp,T.hp+30*(T.foodMult||1));say(T,'Párek v rohlíku!');emit({k:'s',n:'lvl',p:T.id});}
       else if(c.kind==='loot'){const r=rollRarity(T.luck,c.val),st=rollStats(r).map(([id,m])=>[id,r2(m*0.6)]);applyStats(T,st);if(r>=3){T.hp=T.maxHp;T.legend++;}
         emit({k:'loot',p:T.id,r,t:statText(st)+(r>=3?' + plné životy':'')});emit({k:'s',n:r>=2?'lvl':'coin',p:T.id});}
@@ -2612,8 +2621,10 @@ const scoreOf=(P,win)=>Math.round(((P.pvpKills|0)*1500+P.kills*10+Math.floor(G.t
 function finishGame(win){
   if(!G||G.over)return;G.over=true;if(SIM_RUNNING)return;
   const st={};for(const P of G.players)st[P.id]={pv:G.pvp?1:0,pw:G.pvp&&G.pvpWinner===P.id?1:0,pk:P.pvpKills|0,k:P.kills,l:P.level,s:scoreOf(P,win),h:P.hero.id,b:G.bossKills,lg:P.legend,w:win?1:0,m:G.map.id,t:G.tier,
-    nh:Math.floor(P.maxNoHit),ch:P.opened,gr:G.greed,el:P.elites,fk:r2(G.finalKill),en:G.win?Math.floor(G.time-G.winTime):0,kc:P.kc,ev:P.evos,it:Object.keys(P.items)};
-  if(MODE==='host')broadcast({t:'end',win,tm:G.time,st,mode:'coop'});
+    nh:Math.floor(P.maxNoHit),ch:P.opened,gr:G.greed,el:P.elites,fk:r2(G.finalKill),en:G.win?Math.floor(G.time-G.winTime):0,kc:P.kc,ev:P.evos,it:Object.keys(P.items),
+    sum:(()=>{const A=pstat(P);return{n:P.name,dmg:A.dmg,kill:A.kill,big:A.big,crit:A.crit,hits:A.hits,healed:Math.round(A.healed),gold:A.gold,taken:Math.round(P.dmgTaken||0),shield:Math.round(P.shieldAbsorbed||0),
+      wp:P.weapons.map(w=>[w.id,w.lv,w.evo?1:0]),ps:P.passives,its:P.items,pet:P.pet||'',sp:P.hero.special||''};})()};
+  lastAllSt=st;if(MODE==='host')broadcast({t:'end',win,tm:G.time,st,mode:'coop'});
   showOver(win,G.time,st[myId]||{k:0,l:1,s:0,h:selHero,b:0,lg:0,w:0,m:G.map.id,t:G.tier},MODE==='solo'?'solo':'coop');
 }
 
@@ -2804,7 +2815,7 @@ function clientOnData(d){
     case's':if(state==='play'){CS=d;CS.rt=performance.now();processEvents(d.V||[]);}break;
     case'c':if(state==='play')showChoices(d.c,d.ch,d.lv,d.rr|0,d.bn|0);break;
     case'cx':uiChoice=false;$('levelup').classList.add('hidden');break;
-    case'end':if(state==='play'){CS=null;showOver(d.win,d.tm,(d.st||{})[myId]||{k:0,l:1,s:0,h:selHero},'coop');}break;
+    case'end':if(state==='play'){CS=null;lastAllSt=d.st||null;showOver(d.win,d.tm,(d.st||{})[myId]||{k:0,l:1,s:0,h:selHero},'coop');}break;
   }
 }
 
@@ -3370,13 +3381,13 @@ function toast(m){const t=$('toast');t.textContent=m;t.classList.remove('hidden'
 function hideAll(){resetInput();inputFrozen=false;['menu','lobby','levelup','pause','over','board','hud','shop','statsM','settings','tut','cloud','perkM'].forEach(i=>$(i).classList.add('hidden'));uiChoice=false;paused=false;}
 function enterPlay(){camT.fresh=true;hideAll();clearView();clearHub();invKey='';$('touchUI').classList.toggle('hidden',!IS_TOUCH);ensureAudio();setMusic(curMap?curMap.id:'sidliste',true);$('hud').classList.remove('hidden');$('help').textContent=MODE==='solo'?'Mezerník 2× = dvojskok · P pauza · M zvuk':'Mezerník 2× = dvojskok · při výběru vylepšení se hra všem zastaví · stůj u padlého kámoše 3 s a oživíš ho · M zvuk';}
 function toMenu(){clearHub();G=null;LP=null;MODE='solo';myId='p0';state='menu';$('touchUI').classList.add('hidden');setMusic('sidliste',false);hideAll();clearView();applyEnv(null,1);buildWorld(selMap,4242);renderMenu();$('menu').classList.remove('hidden');}
-function startSolo(hero){if(hero)selHero=hero;if(!heroUnlocked(selHero))selHero='kotlar';if(!MAP_BY_ID[selMap]||!mapUnlocked(selMap))selMap='sidliste';if(SOC.active)leavePartyNet();else leaveNet();MODE='solo';myId='p0';
+function startSolo(hero){if(!SIM_RUNNING)setTimeout(()=>typeof track==='function'&&track('run_start',{map:selMap,tier:selTier,hero:selHero,mode:'solo',pet:SAVE.petSel}),0);if(hero)selHero=hero;if(!heroUnlocked(selHero))selHero='kotlar';if(!MAP_BY_ID[selMap]||!mapUnlocked(selMap))selMap='sidliste';if(SOC.active)leavePartyNet();else leaveNet();MODE='solo';myId='p0';
   if(!tierUnlocked(selMap,selTier))selTier=1;buildWorld(selMap,(Math.random()*1e9)|0);newGame([{id:'p0',name:myName(),hero:selHero,meta:myMeta(),skin:mySkin()}],selMap,selTier);state='play';enterPlay();publishSocial();
   emit({k:'ban',t:'PŘEŽIJ: '+MAP_BY_ID[selMap].name.toUpperCase()+'!',d:2});say(G.players[0],G.players[0].hero.quotes[0]);}
 function partyCanStart(){
   return MODE==='host'&&partyOnline&&state==='lobby'&&lobby.length>=(selPvp||partyPublic?2:1)&&lobby.every(q=>q.ready);
 }
-function startHostGame(){
+function startHostGame(){setTimeout(()=>typeof track==='function'&&track('run_start',{map:selMap,tier:selTier,hero:selHero,mode:selPvp?'pvp':'coop',players:lobby.length}),0);
   if(!partyCanStart()){toast('Počkej, až budou všichni připravení.');return;}
   const seed=(Math.random()*1e9)|0;buildWorld(selMap,seed);newGame(lobby,selMap,selTier,selPvp&&lobby.length>1);G.seed=seed;state='play';enterPlay();
   broadcast({t:'start',map:selMap,seed,tr:selTier,pvp:G.pvp?1:0});publishSocial();
@@ -3456,6 +3467,7 @@ $('cards').addEventListener('click',e=>{const bb=e.target.closest('.banb');if(bb
 $('cards').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const b=e.target.closest('.card');if(b){e.preventDefault();choose(+b.dataset.i);}}});
 $('rerollBtn').onclick=reroll;
 let lastOver=null;
+let lastAllSt=null;
 function showOver(win,tm,st,mode){
   $('touchUI').classList.add('hidden');
   setMusic('sidliste',false);
@@ -3481,8 +3493,25 @@ function showOver(win,tm,st,mode){
   $('overkn').innerHTML=`+${kn} 🥟 zlatých knedlíků <span>(celkem ${SAVE.kn})</span><div style="font-size:15px">${esc(h.name)}: +${hxpGain} XP hrdiny${lvA>lvB?` · <b style="color:#7dff8a">nová úroveň ${lvA}! Máš bod do dovedností 🌳</b>`:''}</div>`+(chNew.length?`<div class="unl">✅ Výzva splněna: ${chNew.map(esc).join(', ')}</div>`:'')+(fresh.length?`<div class="unl">🔓 Odemčeno: ${fresh.map(esc).join(', ')}</div>`:'');
   $('overName').value=myName();$('saveBtn').disabled=false;$('saveBtn').textContent='Uložit do žebříčku';$('saveMsg').textContent='';
   $('againBtn').classList.toggle('hidden',MODE==='client');$('againBtn').textContent=MODE==='host'?'Další kolo (stejná parta)':'Znovu';$('menuBtn').textContent=SOC.active?'Zpět do lobby':'Do menu';publishSocial();
+  typeof renderSummary==='function'&&renderSummary(st,tm,mode);typeof track==='function'&&track('run_end',{map:M.id,tier,hero:h.id,win:!!win,pvp:!!st.pv,mode,t:Math.floor(tm),k:st.k|0,l:st.l|0,s:st.s|0,b:st.b|0,ev:st.ev||[],it:st.it||[],wp:(st.sum&&st.sum.wp||[]).map(w=>w[0]+':'+w[1]+(w[2]?'e':'')),ps:st.sum&&st.sum.ps||{},dmg:Object.fromEntries(Object.entries(st.sum&&st.sum.dmg||{}).map(([k,v])=>[k,Math.round(v)])),pet:st.sum&&st.sum.pet||''});
   $('over').classList.remove('hidden');
 }
+const fmtN=v=>Math.round(v).toLocaleString('cs-CZ');
+function srcLabel(id,sum){if(id==='special')return'✨ '+(sum.sp||'Speciální schopnost');if(id==='pet')return(PETS[sum.pet]?.icon||'🐾')+' '+(PETS[sum.pet]?.name||'Mazlíček');
+  if(id==='item')return'🎁 Předměty a odrážení';if(WEAPONS[id]){const ev=(sum.wp||[]).find(w=>w[0]===id&&w[2]);return ev&&EVOS[id]?EVOS[id].icon+' '+EVOS[id].name:WEAPONS[id].icon+' '+WEAPONS[id].name;}return'❔ Ostatní';}
+function renderSummary(st,tm,mode){const el=$('oversum'),S=st&&st.sum;if(!S){el.innerHTML='';return;}
+  const rows=Object.entries(S.dmg||{}).filter(([,v])=>v>0).sort((a,b)=>b[1]-a[1]),tot=rows.reduce((a,[,v])=>a+v,0)||1,max=rows.length?rows[0][1]:1;
+  let h=`<h3>📊 Souhrn hry</h3><div class="sumgrid"><div>Celkové poškození<b>${fmtN(tot)}</b></div><div>Poškození za sekundu<b>${fmtN(tot/Math.max(1,tm))}</b></div><div>Největší zásah<b>${fmtN(S.big||0)}</b></div><div>Kritické zásahy<b>${fmtN(S.crit||0)} <small>(${S.hits?Math.round(S.crit/S.hits*100):0} %)</small></b></div>
+    <div>Obdržené poškození<b>${fmtN(S.taken||0)}</b></div><div>Štít pohltil<b>${fmtN(S.shield||0)}</b></div><div>Vyléčeno<b>${fmtN(S.healed||0)}</b></div><div>Vydělané bankovky<b>${fmtN(S.gold||0)} 💵</b></div></div>
+    <h4>Čím jsi dával poškození</h4><div class="dmgrows">`+rows.map(([id,v])=>`<div class="dr"><span class="dn">${esc(srcLabel(id,S))}</span><span class="db"><i style="width:${(v/max*100).toFixed(1)}%"></i></span><span class="dv">${fmtN(v)} <small>${Math.round(v/tot*100)} % · ${fmtN((S.kill||{})[id]||0)} zabití</small></span></div>`).join('')+`</div>`;
+  const wp=(S.wp||[]).map(([id,lv,ev])=>WEAPONS[id]?`<span class="chip${ev?' evo':''}">${ev&&EVOS[id]?EVOS[id].icon+' '+EVOS[id].name:WEAPONS[id].icon+' '+WEAPONS[id].name} <b>${ev?'EVO':'úr. '+lv}</b></span>`:'').join('');
+  const ps=Object.entries(S.ps||{}).map(([id,lv])=>PASSIVES[id]?`<span class="chip">${PASSIVES[id].icon} ${PASSIVES[id].name} <b>úr. ${lv}</b></span>`:'').join('');
+  const it=Object.entries(S.its||{}).map(([id,n])=>ITEMS[id]?`<span class="chip">${ITEMS[id].icon} ${ITEMS[id].name}${n>1?' <b>×'+n+'</b>':''}</span>`:'').join('');
+  h+=`<h4>Co sis vylepšil</h4><div class="chips">${wp}${ps}${it}</div>`;
+  const party=lastAllSt&&Object.values(lastAllSt).filter(x=>x.sum).length>1?Object.values(lastAllSt).filter(x=>x.sum):null;
+  if(party){const pt=party.map(x=>[x.sum.n,Object.values(x.sum.dmg||{}).reduce((a,b)=>a+b,0),x.k|0,x.sum.healed|0]).sort((a,b)=>b[1]-a[1]);
+    h+=`<h4>Parta</h4><div class="dmgrows">`+pt.map(([n,d,k,hl])=>`<div class="dr"><span class="dn">${esc(n)}</span><span class="db"><i style="width:${(d/(pt[0][1]||1)*100).toFixed(1)}%"></i></span><span class="dv">${fmtN(d)} <small>${k} zabití · vyléčeno ${fmtN(hl)}</small></span></div>`).join('')+`</div>`;}
+  el.innerHTML=h;}
 function togglePause(){
   if(state!=='play')return;
   resetInput();
@@ -3541,6 +3570,19 @@ async function submitScore(e){
 }
 /* výsledky, které se nepodařilo odeslat (offline), se pošlou při dalším připojení */
 const PEND_KEY='megaknedlik-pending';
+/* Anonymní statistiky (jen pro autora hry): náhodné ID zařízení, bez e-mailu a bez IP v datech.
+   Hráč je může vypnout v nastavení. Tabulka public.events má povolený jen zápis, číst ji může jen správce. */
+const ANON_KEY='megaknedlik-anon';
+const anonId=(()=>{try{let v=localStorage.getItem(ANON_KEY);if(!v){v=(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2));localStorage.setItem(ANON_KEY,v);}return v;}catch(e){return'x';}})();
+const SESSION=Math.random().toString(36).slice(2,10);const GAME_VER='0.18';let evQueue=[],evTimer=0;
+function track(type,data){if(SIM_RUNNING||!online()||SET.telemetry===false)return;
+  evQueue.push({anon_id:anonId,session:SESSION,type,ver:GAME_VER,name:(myName&&myName()||'').slice(0,16),data:data||{}});if(evQueue.length>30)evQueue=evQueue.slice(-30);clearTimeout(evTimer);evTimer=setTimeout(flushEvents,type==='run_end'?200:4000);}
+async function flushEvents(){if(!evQueue.length)return;const b=evQueue;evQueue=[];
+  try{const r=await fetch(SCORE_API.url.replace(/\/$/,'')+'/rest/v1/events',{method:'POST',keepalive:true,headers:{apikey:SCORE_API.key,Authorization:'Bearer '+SCORE_API.key,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(b)});
+    if(!r.ok&&r.status!==404&&r.status!==401&&r.status!==403)evQueue=b.concat(evQueue).slice(-30);}catch(e){evQueue=b.concat(evQueue).slice(-30);}}
+addEventListener('pagehide',()=>{if(evQueue.length)flushEvents();});
+window.__track={q:()=>evQueue,flush:()=>flushEvents()};
+setTimeout(()=>track('open',{touch:IS_TOUCH,w:innerWidth,h:innerHeight,lang:navigator.language||'',q:SET.quality,ref:document.referrer?new URL(document.referrer).hostname:'',games:SAVE.st.games|0,kn:SAVE.kn|0}),1500);
 function queueScore(e){try{const a=JSON.parse(localStorage.getItem(PEND_KEY)||'[]');a.push(e);localStorage.setItem(PEND_KEY,JSON.stringify(a.slice(-20)));}catch(err){}}
 let flushing=false;
 async function flushPending(){if(flushing||!online())return;flushing=true;try{let a=JSON.parse(localStorage.getItem(PEND_KEY)||'[]');const left=[];
@@ -3586,11 +3628,15 @@ addEventListener('keydown',e=>{
   if(k==='shift')doSlide(m);
 });
 addEventListener('keyup',e=>{keys[keyName(e)]=false;});
+/* pravé tlačítko: kontextové menu prohlížeče by „spolklo“ puštění klávesy a postava by běžela dál */
+addEventListener('contextmenu',e=>{if(editing(e.target))return;if(state==='play'||state==='lobby'||state==='over'){e.preventDefault();}resetInput();});
+addEventListener('mousedown',e=>{if(e.button!==0&&!editing(e.target)&&(state==='play'||state==='lobby'))e.preventDefault();});
+addEventListener('mouseleave',()=>{if(state==='play'&&MODE!=='solo')return;});
 addEventListener('blur',()=>{resetInput();if(state==='play'&&MODE==='solo'&&$('pause').classList.contains('hidden'))togglePause();});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){resetInput();if(state==='play'&&MODE==='solo'&&$('pause').classList.contains('hidden'))togglePause();}});
 addEventListener('pagehide',resetInput);
 document.addEventListener('focusin',e=>{if(editing(e.target))resetInput();});
-renderer.domElement.addEventListener('pointerdown',e=>{if(controlsBlocked()||drag)return;drag=true;dragId=e.pointerId;lastX=e.clientX;ensureAudio();});
+renderer.domElement.addEventListener('pointerdown',e=>{if(controlsBlocked()||drag||(e.pointerType==='mouse'&&e.button!==0))return;drag=true;dragId=e.pointerId;lastX=e.clientX;ensureAudio();});
 const endDrag=e=>{if(e.pointerId===dragId){drag=false;dragId=null;}};
 addEventListener('pointerup',endDrag);addEventListener('pointercancel',endDrag);renderer.domElement.addEventListener('lostpointercapture',endDrag);
 addEventListener('pointermove',e=>{if(drag&&e.pointerId===dragId){if(e.pointerType==='mouse'&&e.buttons===0){endDrag(e);return;}yaw-=(e.clientX-lastX)*(e.pointerType==='touch'?0.01:0.006)*SET.cam;lastX=e.clientX;}});
@@ -3671,7 +3717,7 @@ function frame(now){
       camT.x+=(p.x+Math.sin(f)*1.6*mv-camT.x)*k;camT.z+=(p.z+Math.cos(f)*1.6*mv-camT.z)*k;camT.y+=(p.y-camT.y)*ky;
       if(camT.fresh){camT.x=p.x;camT.z=p.z;camT.y=p.y;camT.fresh=false;}
       let cd=dist;for(const b of colliders){if(b.top!=null||b.hw<1.5||b.hd<1.5)continue;for(let t=1;t>0.25;t-=0.05){const cx=camT.x+Math.sin(yaw)*dist*t,cz=camT.z+Math.cos(yaw)*dist*t;
-        if(Math.abs(cx-b.x)<b.hw+0.8&&Math.abs(cz-b.z)<b.hd+0.8)cd=Math.min(cd,dist*(t-0.05));else break;}}
+        if(Math.abs(cx-b.x)<b.hw+2.2&&Math.abs(cz-b.z)<b.hd+2.2)cd=Math.min(cd,dist*(t-0.05));else break;}}
       camD+=(cd-camD)*(cd<camD?0.5:1-Math.exp(-dt*3));const dd=camD,hh=ht*(0.55+0.45*dd/dist);
       camera.position.set(camT.x+Math.sin(yaw)*dd,hh+camT.y*0.85+shakeY(),camT.z+Math.cos(yaw)*dd);camera.lookAt(camT.x,1.2+camT.y,camT.z);
       sun.position.set(camT.x+40,80,camT.z+25);sun.target.position.set(camT.x,0,camT.z);}
@@ -3723,14 +3769,14 @@ function renderStats(){
 }
 /* ---- nastavení ---- */
 function renderSettings(){
-  $('setAutoRes').checked=SET.autoRes!==false;$('setFps').checked=!!SET.fps;$('setShadows').checked=SET.shadows!==false;
+  $('setTele').checked=SET.telemetry!==false;$('setAutoRes').checked=SET.autoRes!==false;$('setFps').checked=!!SET.fps;$('setShadows').checked=SET.shadows!==false;
   $('setMusic').value=SET.music;$('setSfx').value=SET.sfx;$('setQuality').value=SET.quality;$('setCam').value=SET.cam;
   $('setDmg').checked=SET.dmgNums;$('setMini').checked=SET.minimap;$('setVoice').checked=SET.voice;$('setParts').checked=SET.particles;
 }
-function readSettings(){const oldQ=SET.quality;SET.autoRes=$('setAutoRes').checked;SET.fps=$('setFps').checked;SET.shadows=$('setShadows').checked;SET.music=+$('setMusic').value;SET.sfx=+$('setSfx').value;SET.quality=$('setQuality').value;SET.cam=+$('setCam').value;
+function readSettings(){const oldQ=SET.quality;SET.telemetry=$('setTele').checked;SET.autoRes=$('setAutoRes').checked;SET.fps=$('setFps').checked;SET.shadows=$('setShadows').checked;SET.music=+$('setMusic').value;SET.sfx=+$('setSfx').value;SET.quality=$('setQuality').value;SET.cam=+$('setCam').value;
   SET.dmgNums=$('setDmg').checked;SET.minimap=$('setMini').checked;SET.voice=$('setVoice').checked;SET.particles=$('setParts').checked;saveSet();renderer.setPixelRatio(qualityRatio());resize();setupShadows();for(const o of VP.values())o.sh.visible=!shadowsOn();
   if((oldQ==='low')!==(SET.quality==='low'))toast('Vyhlazování hran se změní po obnovení stránky.');}
-for(const id of['setMusic','setSfx','setQuality','setCam','setDmg','setMini','setVoice','setParts','setAutoRes','setFps','setShadows'])$(id).addEventListener('change',readSettings);
+for(const id of['setMusic','setSfx','setQuality','setCam','setDmg','setMini','setVoice','setParts','setAutoRes','setFps','setShadows','setTele'])$(id).addEventListener('change',readSettings);
 for(const id of['setMusic','setSfx'])$(id).addEventListener('input',readSettings);
 $('setBtn').onclick=$('pauseSetBtn').onclick=()=>{ensureAudio();renderSettings();$('settings').classList.remove('hidden');};
 $('setClose').onclick=()=>{$('settings').classList.add('hidden');};

@@ -27,6 +27,7 @@
 - [x] **v0.15**: Legendy českého sídliště – rework všech 21 hrdinů (nové identity, zbraně, evoluce, schopnosti a mechaniky), 588 simulací a vyvážení
 - [x] **v0.16**: optimalizace (mřížka kolizí, adaptivní rozlišení, FPS), plynulejší pohyb a kamera, stíny a nebe, stav databáze, automatická synchronizace postupu a fronta výsledků offline
 - [x] **v0.17**: propracovanější mapy – kopečky, textura trávy, tisíce trsů, lampy, lavičky, hřiště, balkony, pozadí s krajinou, sídlištěm, horami a mraky
+- [x] **v0.18**: souhrn na konci hry (poškození po zbraních, vylepšení, parta), anonymní statistiky pro autora, oprava pravého tlačítka myši, úprava kamery
 - [x] GitHub Pages: https://lyk89.github.io/megaknedlik/
 
 ## Další kroky
