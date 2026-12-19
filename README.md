@@ -6,6 +6,8 @@
 
 - [Audit a grafy síly hrdinů v0.10.1 (560 simulací)](audit/0.10.1/AUDIT.md)
 - [Kompletní herní katalog v0.10.1](audit/0.10.1/KATALOG.md)
+- [Změny a kontrolní simulace v0.11](audit/0.11/PATCH.md)
+- [Návrh nového hrdiny a pěti předmětů](audit/0.11/NAVRHY_OBSAHU.md)
 
 ## Jak hrát
 
@@ -16,7 +18,7 @@
 
 Ve verzi 0.9 používá společné lobby Supabase Realtime (Presence pro přítomnost, Broadcast pro chat a pozvánky). Využívá existující URL projektu a veřejný klíč, nevyžaduje novou SQL tabulku. Supabase musí povolovat veřejné Realtime kanály. Chat obsahuje posledních 70 zpráv přijatých během aktuálního připojení a neukládá se do databáze. Jde o veřejnou komunikaci pod zvolenou přezdívkou, nikoli ověřený účet či moderovaný chat. Pokud Realtime není dostupné, lze dál použít soukromé hry.
 
-Samotné zápasy běží přes WebRTC (PeerJS) mezi prohlížeči. Hostitel simuluje zápas; při jeho odpojení zápas nebo skupina končí a ostatní se vrátí do veřejného lobby, pokud v něm byli. Síťový protokol verze 0.9 zůstává beze změny i ve verzi 0.10; kvůli jednotnému vzhledu doporučujeme všem obnovit stránku na 0.10. GitHub Pages podporuje síťové spojení, některé náhledy v chatu ho mohou blokovat.
+Samotné zápasy běží přes WebRTC (PeerJS) mezi prohlížeči. Hostitel simuluje zápas; při jeho odpojení zápas nebo skupina končí a ostatní se vrátí do veřejného lobby, pokud v něm byli. Od verze 0.11 hostitel vypočítává pohyb všech hráčů, klient posílá pouze směr a požadavky na skok/skluz. Kvůli změně protokolu (PeerJS v3, oddělené veřejné lobby) musí všichni hráči obnovit stránku na 0.11; starší verze se nepřipojí. GitHub Pages podporuje síťové spojení, některé náhledy v chatu ho mohou blokovat.
 
 Otevři `index.html` v prohlížeči spolu se složkou `assets/`. Herní kód je v HTML, ilustrace hrdinů jsou v `assets/portraits.js` a 3D knihovna Three.js se načítá z internetu.
 
@@ -66,6 +68,16 @@ Každá karta hrdiny má ikonu hlavní role. Role pomáhá s výběrem a sestave
 - 💚 **Support:** Paní z jídelny, Hasič, Trenér
 - 🌀 **Kontrola:** Děda Libšo, Úřednice, Uklízečka, Třídní učitel, Rybář, Instalatér
 - 💰 **Ekonomika:** Ředitel, Paní z pošty, Prodavačka
+
+### Verze 0.11 – balanc, vysávání života a férovější multiplayer
+
+- Děda Libšo +20 % max. HP; Pan Vrchní +1 brnění; Kungfu Adam základ dosahu kopů 3,4 → 3,8; Paní s jezevčíkama základ kadence kostí 2,4 → 2,2 s; udice a Záběr rybáře přitahují nejvýše na 2,4 m. Ostatní hrdinové zachováni.
+- Nová statová karta **Vysávání života**: 1 / 1,6 / 2,4 / 3,5 % skutečného PvE poškození podle vzácnosti. Strop 10 %, průběžný rozpočet léčby 4 % max. HP/s s rezervou nejvýše 4 % max. HP; nepočítá přebytečné poškození, dekorace ani mrtvé útočníky. V PvP se nenabízí a nefunguje. Efekt zobrazen v HUD.
+- Energy drink má jeden odpočet, interval Ponožek a kousání Jezevčíků i Rohlíků respektuje rychlost útoku; upřesněny popisky Kopírky, Prokleté knihy a Druhé šance.
+- Nepřátelé se lokálně snaží obejít plné překážky po rozích. Původní dosažitelnost střech zůstává.
+- PvP: kontrola výšky a přímé viditelnosti, projektily už nevyčerpávají zásahy na vlastním hráči. Host simuluje pohyb, skoky, skluz i kolize; klientská pozice není přijímána. Protokol vyžaduje stejnou verzi hry.
+- Žebříček označen jako komunitní/neověřený. Připravená volitelná [SQL validace](backend/score-validation.sql) není nasazená; úplná ochrana skóre vyžaduje důvěryhodný server. Host v P2P nadále může podvádět; lokální postup klienta není ověřený.
+- Testy: `node tests/balance-0.11.cjs`, `node tests/roof-movement.cjs`, `node tests/input-events.cjs`. Historický audit 0.10.1 zůstává nezměněný.
 
 ### Verze 0.10.1 – opravy pohybu
 
@@ -264,7 +276,7 @@ grant select, insert on public.scores to anon;
 3. V **Project Settings → API** zkopíruj *Project URL* a veřejný klíč *anon public*.
 4. V `index.html` je vlož do řádku `const SCORE_API={url:'…',key:'…'};` (v této hře už je zapojený).
 
-Klíč `anon` je veřejný, smí být v kódu hry. Kdo umí trochu programovat, ale může poslat i vymyšlené skóre. Pořádnou ochranu přinese vlastní server (viz ROADMAP.md).
+Klíč `anon` je veřejný, smí být v kódu hry. Kdo umí trochu programovat, ale může poslat i vymyšlené skóre. Pořádnou ochranu přinese vlastní server. Připravená migrace [score-validation.sql](backend/score-validation.sql) omezuje neplatné hodnoty a úpravy cizích řádků, ale není důkazem pravosti. Vyžaduje samostatné spuštění správcem projektu Supabase.
 
 
 ## Kontrola lobby v Node.js
