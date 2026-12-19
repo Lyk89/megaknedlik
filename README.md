@@ -4,10 +4,11 @@
 
 ## Audit a herní katalog
 
+- [Aktuální katalog 0.12](audit/0.12/KATALOG.md) a [28 simulací s Jardou](audit/0.12/jarda.jsonl)
 - [Audit a grafy síly hrdinů v0.10.1 (560 simulací)](audit/0.10.1/AUDIT.md)
 - [Kompletní herní katalog v0.10.1](audit/0.10.1/KATALOG.md)
 - [Změny a kontrolní simulace v0.11](audit/0.11/PATCH.md)
-- [Návrh nového hrdiny a pěti předmětů](audit/0.11/NAVRHY_OBSAHU.md)
+- [Původní návrh Jardy a pěti předmětů](audit/0.11/NAVRHY_OBSAHU.md)
 
 ## Jak hrát
 
@@ -18,9 +19,9 @@
 
 Ve verzi 0.9 používá společné lobby Supabase Realtime (Presence pro přítomnost, Broadcast pro chat a pozvánky). Využívá existující URL projektu a veřejný klíč, nevyžaduje novou SQL tabulku. Supabase musí povolovat veřejné Realtime kanály. Chat obsahuje posledních 70 zpráv přijatých během aktuálního připojení a neukládá se do databáze. Jde o veřejnou komunikaci pod zvolenou přezdívkou, nikoli ověřený účet či moderovaný chat. Pokud Realtime není dostupné, lze dál použít soukromé hry.
 
-Samotné zápasy běží přes WebRTC (PeerJS) mezi prohlížeči. Hostitel simuluje zápas; při jeho odpojení zápas nebo skupina končí a ostatní se vrátí do veřejného lobby, pokud v něm byli. Od verze 0.11 hostitel vypočítává pohyb všech hráčů, klient posílá pouze směr a požadavky na skok/skluz. Kvůli změně protokolu (PeerJS v3, oddělené veřejné lobby) musí všichni hráči obnovit stránku na 0.11; starší verze se nepřipojí. GitHub Pages podporuje síťové spojení, některé náhledy v chatu ho mohou blokovat.
+Samotné zápasy běží přes WebRTC (PeerJS) mezi prohlížeči. Hostitel simuluje zápas; při jeho odpojení zápas nebo skupina končí a ostatní se vrátí do veřejného lobby, pokud v něm byli. Od verze 0.11 hostitel vypočítává pohyb všech hráčů, klient posílá pouze směr a požadavky na skok/skluz. Pro společné zápasy s Jardou obnovte hru na verzi 0.12. Používá vlastní místnosti PeerJS v4 a veřejné lobby v3, aby se nemísily verze s odlišným seznamem hrdinů, útoků a efektů. GitHub Pages podporuje síťové spojení, některé náhledy v chatu ho mohou blokovat.
 
-Otevři `index.html` v prohlížeči spolu se složkou `assets/`. Herní kód je v HTML, ilustrace hrdinů jsou v `assets/portraits.js` a 3D knihovna Three.js se načítá z internetu.
+Otevři `index.html` v prohlížeči spolu se složkou `assets/`. Herní kód je v HTML, ilustrace hrdinů jsou v `assets/portraits.js` a `assets/jarda.webp` a 3D knihovna Three.js se načítá z internetu.
 
 | Klávesa | Akce |
 |---|---|
@@ -58,6 +59,7 @@ Na začátku jsou odemčení 4 hrdinové, ostatní se odemykají výzvami nebo z
 | Rybář Pepa | udice, přitahuje nepřátele, „Záběr!“ | vyhraj Koupaliště |
 | Instalatér Mirek | hasák jako bumerang, při skluzu teče voda | odehraj 25 her |
 | Paní s jezevčíkama | jezevčíci Flek a Buřtík koušou a metají kosti | vyhraj Školní hřiště |
+| Kutil Jarda | montážní pěna a ochranný štít | vyhraj Sídliště na stupni 2 nebo 3 |
 
 ### Classy hrdinů
 
@@ -65,9 +67,28 @@ Každá karta hrdiny má ikonu hlavní role. Role pomáhá s výběrem a sestave
 
 - 🛡️ **Tank:** Sekuriťák, Babička, Míša
 - ⚔️ **DPS:** Pan Vrchní, Fílda, Kungfu Adam, Řidič autobusu, Paní s jezevčíkama
-- 💚 **Support:** Paní z jídelny, Hasič, Trenér
+- 💚 **Support:** Paní z jídelny, Hasič, Trenér, Kutil Jarda
 - 🌀 **Kontrola:** Děda Libšo, Úřednice, Uklízečka, Třídní učitel, Rybář, Instalatér
 - 💰 **Ekonomika:** Ředitel, Paní z pošty, Prodavačka
+
+### Verze 0.12 – Kutil Jarda a pět předmětů z truhel
+
+![Kutil Jarda v zelených montérkách se sprejem montážní pěny](assets/jarda.webp)
+
+- **Kutil Jarda** je 21. hrdina. Má 100 HP, +1 brnění a +10 % velikost útoků. Odemkneš ho výhrou na Sídlišti na stupni 2 nebo 3, případně za 250 🥟.
+- **Montážní pěna** na první úrovni vyhledá cíl do 14 m, zasáhne pětkrát za 2,5 s a zpomalí nepřátele o 35 %. Základní poloměr 2,5 m se Jardovi zvětší na 2,75 m. Kombinací pěny na úrovni 6 a Velké porce získáš evoluci **Pěnová apokalypsa** se zpomalením 45 %. V aréně se při překryvu pěn uplatní nejsilnější zpomalení.
+- **Domácí oprava** každých 16 s poskytne Jardovi i živým spoluhráčům do 7 m štít na 12 HP po dobu 5 s. Štíty se nesčítají. V PvP dostane Jarda osobní štít na 6 HP. Sleduj tyrkysovou bublinu a zbývající HP štítu v HUD.
+- Nové předměty se objevují ve stejných truhlách jako původní předměty. Sbírka nyní zahrnuje 23 předmětů a 26 evolucí.
+
+| Předmět | Vzácnost | Účinek |
+|---|---|---|
+| 🛍️ Igelitka plná igelitek | Běžný | Každá přidá 15 % k dosahu sbírání. Jednou za 20 s přitáhne korunky do 10 m. |
+| 🍫 Nouzová horská oplatka | Běžný | Když po zásahu zbývá méně než čtvrtina životů, vyléčí 12 HP. Další kus přidá 4 HP až do 24 HP. Obnova 30 s. Smrtelný zásah nezastaví. |
+| 🧾 Reklamace bez účtenky | Vzácný | Získáš jedno přehození a jeden zákaz karty. |
+| 🔩 Humpolecký hliník | Vzácný | Přidá 1 brnění a zvýší rychlost pohybu o 5 % až do stávajícího limitu. |
+| 🥛 Nerozbitná sklenička z NDR | Epický | Po brnění sníží zásah o 50 %, v PvP o 25 %. Obnova 20 s se s každou další kopií zkrátí o 2 s až na 12 s. Zbytek zásahu pohlcuje štít. |
+
+**Kontrola verze** probíhá přes `node tests/content-0.12.cjs`. [Bot na Sídlišti](audit/0.12/jarda.jsonl) dosáhl ve 20 běžných hrách průměru 208,35 s. Osmkrát dožil pětiminutového limitu. Štít průměrně pohltil 55,24 bodu poškození za běžnou hru. V osmi nesmrtelných hrách měl průměrně 1 168 zabití za 5 minut včetně dodatečných zbraní. Reprodukce z kořene projektu přes `node audit/0.10.1/simulate.cjs jarda 20 8`. Výsledky popisují pouze sólo na prvním stupni.
 
 ### Verze 0.11 – balanc, vysávání života a férovější multiplayer
 
@@ -158,7 +179,7 @@ Holub, revizor, turista, exekutor, kuna (rychlá), pes bez vodítka (skáče), d
 ## Roguelike prvky
 
 - **💵 Bankovky** padají z nepřátel, elit, bossů a popelnic. Platí se jimi **🧰 truhly** na mapě (každá další je dražší), automat a kiosek.
-- **Předměty z truhel** (14 kusů podle vzácnosti), např. Kreditka, Energy drink, Kaktus z okna, Teflonová pánev, Kanystr, Svatý obrázek, Zlatý knedlík.
+- **Předměty z truhel** (23 druhů podle vzácnosti), např. Kreditka, Energy drink, Kaktus z okna, Teflonová pánev, Kanystr, Svatý obrázek, Zlatý knedlík.
 - **🔆 Nabíjecí svatyně:** stůj v kruhu 6 s a vyber si 1 ze 3 vylepšení statů.
 - **Omezené sloty:** 3 zbraně a 3 předměty z level-upu; další sloty se kupují v obchodě.
 - **Evoluce zbraní:** zbraň na max. úrovni + správný předmět = legendární evoluce. Na kartě zbraně je napsáno, s čím se vyvíjí.

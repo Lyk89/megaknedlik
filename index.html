@@ -70,7 +70,7 @@ kbd{background:#000;border-radius:5px;padding:1px 6px;font:700 13px Rubik}
 <div id="menu">
   <h1>MEGAKNEDLÍK</h1>
   <div class="sub">Survivors po česku: přežij sídliště, chaty, nádraží, tržnici, školu i koupaliště.</div>
-  <div class="note">Verze 0.11 · vyber hrdinu a vstup do společného lobby</div>
+  <div class="note">Verze 0.12 · vyber hrdinu a vstup do společného lobby</div>
   <div id="bar">
     <label>Jméno <input id="nameIn" maxlength="16" placeholder="Tvoje jméno" autocomplete="nickname"></label>
     <span class="sel">Hrdina: <b id="selName"></b></span>
@@ -427,6 +427,7 @@ function roundedHeroBox(s){
   return g;
 }
 const FACE_STYLE={
+  jarda:{hair:0x60351f,glasses:0xffbd19,smile:true,brow:-.17},
   kotlar:{hair:0x493122,stache:0x493122,brow:-.24,beard:0x493122},frantisek:{hair:0xaeb0b6,stache:0xbdb9b6,glasses:0x27232a,brow:-.32,old:true},
   babicka:{hair:0xc9c5c6,old:true,smile:true},vrchni:{hair:0x282020,stache:0x2c201a,smile:true},libso:{hair:0xa7a4a0,stache:0xd9d3c7,old:true},
   urednice:{hair:0x69402c,glasses:0xb22639,brow:-.25},filda:{hair:0xe6b14f,smile:true},misa:{hair:0x372820,smile:true},
@@ -545,6 +546,20 @@ function human(o){
 
 /* ---------- HRDINOVÉ ---------- */
 const HERO_MODELS={
+  jarda:{pants:0x21533f,parts:human({noLegs:true,shirt:0xf07620,extra:[
+    // Montérky, kšandy, pracovní opasek a skládací metr.
+    B([.72,.45,.46],[0,1.04,0],0x275941),B([.75,.105,.48],[0,.94,0],0x653a24),
+    B([.18,.10,.045],[0,.94,.25],0xc79b53),B([.24,.23,.17],[-.34,.9,.20],0x986039),
+    ...[-1,1].flatMap(d=>[B([.095,.44,.47],[d*.225,1.405,0],0x295a40),
+      B([.064,.065,.028],[d*.225,1.35,.248],0xcab786),B([.085,.22,.115],[d*.219,1.83,.13],0x60351f)]),
+    ...[-1,0,1].map(n=>B([.039,.26,.042],[.1+n*.043,1.29,.251],0xffbc28,{rz:-.12})),
+    B([.34,.16,.05],[0,1.18,.265],0x347457),B([.48,.24,.14],[0,2.01,-.19],0x59311b),
+    B([.29,.11,.21],[-.06,2.115,-.04],0x70381c,{t:'s',rz:.21}),B([.037,.31,.037],[-.265,1.98,.04],0xffbf22,{rx:-.5}),
+    // Dóza s bílou tryskou a čerstvou pěnou.
+    B([.215,.57,.215],[.51,1.025,.168],0xc63224,{t:'c'}),B([.22,.055,.22],[.51,1.298,.168],0xe8e5d9,{t:'c'}),
+    B([.08,.12,.08],[.51,1.38,.168],0xfcf9df),B([.40,.035,.035],[.692,1.48,.168],0xfff9df,{rz:.32}),
+    B([.12,.13,.11],[.88,1.55,.168],0xffe6a3,{t:'s'}),B([.083,.084,.085],[.935,1.59,.18],0xfff6d5,{t:'s'})
+  ]})},
   kotlar:{pants:0x1d2533,parts:human({noLegs:true,shirt:0xffd400,arms:0x22324a,extra:[
     B([0.72,0.07,0.44],[0,1.0,0],0xdadada),B([0.72,0.07,0.44],[0,1.32,0],0xdadada),
     B([0.52,0.14,0.5],[0,2.15,0],0x111111),B([0.5,0.05,0.24],[0,2.1,0.3],0x111111),
@@ -708,6 +723,10 @@ HEROES.push(
    quotes:['Máte tu balík!','Podpis tady a tady.','Přijďte si pro něj na poštu.','Okénko číslo 3!','Doporučeně!'],mods:p=>{p.luck+=0.2;p.area+=0.1;}},
   {id:'prodavacka',name:'Prodavačka z večerky',role:'Večerka',weapon:'drobne',desc:'Střílí drobné jako brokovnice. +30 % bankovek, +5 % kritické zásahy.',
    quotes:['Máte drobné?','Ještě něco k tomu?','Tašku chcete?','Kartou, nebo hotově?','Zavíráme!'],mods:p=>{p.goldMult+=0.3;p.crit+=0.05;}});
+HEROES.push({id:'jarda',name:'Kutil Jarda',role:'Kutil',weapon:'pena',
+  desc:'Pěnou zpomaluje nepřátele. Každých 16 s dá sobě a spojencům do 7 m štít na 12 HP po dobu 5 s. V PvP chrání jen sebe za 6 HP. +1 brnění a +10 % velikost útoků.',
+  quotes:['To se spraví!','Tady stačí kousek pěny.','Zbytek dodělám o víkendu!','Metr sem, metr tam.'],
+  mods:p=>{p.armor+=1;p.area+=0.1;}});
 /* Role jsou orientační; nemění statistiky. Stabilní ID hrdinů zůstávají kvůli uloženému postupu. */
 const HERO_CLASSES={
   tank:{icon:'🛡️',label:'Tank'},dps:{icon:'⚔️',label:'DPS'},support:{icon:'💚',label:'Support'},
@@ -716,11 +735,12 @@ const HERO_CLASSES={
 const CLASS_BY_HERO={kotlar:'tank',frantisek:'economy',babicka:'tank',vrchni:'dps',libso:'control',
   urednice:'control',filda:'dps',misa:'tank',adam:'dps',jidelna:'support',hasic:'support',
   trener:'support',uklizecka:'control',ucitel:'control',rybar:'control',instalater:'control',
-  jezkova:'dps',ridic:'dps',postarka:'economy',prodavacka:'economy'};
+  jezkova:'dps',ridic:'dps',postarka:'economy',prodavacka:'economy',jarda:'support'};
 for(const h of HEROES)h.classId=CLASS_BY_HERO[h.id];
 function heroClassHtml(h){const c=HERO_CLASSES[h.classId];return c?`<span class="hero-class ${h.classId}"><span class="class-icon" aria-hidden="true">${c.icon}</span>${c.label}</span>`:'';}
 const START_HEROES=['kotlar','frantisek','babicka','uklizecka'];
 const UNLOCK={
+  jarda:{t:'Vyhraj Sídliště na stupni 2 nebo 3',ok:S=>(S.maps.sidliste|0)>=2},
   vrchni:{t:'Dosáhni úrovně 15',ok:S=>S.st.maxLevel>=15},
   libso:{t:'Přežij 5 minut',ok:S=>S.st.bestTime>=300},
   urednice:{t:'Zabij celkem 1 500 nepřátel',ok:S=>S.st.kills>=1500},
@@ -890,6 +910,7 @@ const WEAPONS={
   mobil:{name:'Zabavený mobil',icon:'📱',max:6,desc:'Hozený mobil letí, prorazí vše a vrátí se zpátky.'},
   razitko:{name:'Razítko',icon:'📋',max:6,desc:'Z nebe padá razítko ZAMÍTNUTO.'},
   rohliky:{name:'Rotující rohlíky',icon:'🥖',max:6,desc:'Rohlíky krouží kolem tebe a bijí vše, co se přiblíží.'},
+  pena:{name:'Montážní pěna',icon:'🫧',max:6,desc:'Hází lepkavou pěnu, která po dobu 2,5 s zpomaluje nepřátele o 35 % a zraňuje je každou půlsekundu.'},
   ponozky:{name:'Ponožky v sandálech',icon:'🧦',max:6,desc:'Smradlavá aura kolem tebe.'},
 };
 const PASSIVES={
@@ -907,6 +928,11 @@ const PASSIVES={
 };
 /* předměty s efekty: padají z truhel za bankovky */
 const ITEMS={
+  igelitka:{name:'Igelitka plná igelitek',icon:'🛍️',r:0,desc:'+15 % dosah sbírání za každou tašku. Každých 20 s přitáhne korunky do 10 m.',ap:p=>{p.magnet*=1.15;p.bagAt??=(G?.time||0)+20;}},
+  oplatka:{name:'Nouzová horská oplatka',icon:'🍫',r:0,desc:'Po zásahu pod 25 % životů vyléčí 12 HP, další kus +4 HP (max. 24 HP). Obnova 30 s.',ap:p=>{p.waferHeal=Math.min(24,(p.waferHeal||8)+4);}},
+  reklamace:{name:'Reklamace bez účtenky',icon:'🧾',r:1,desc:'Okamžitě získáš 1 přehození a 1 zákaz karty.',ap:p=>{p.rerolls++;p.bans++;}},
+  hlinik:{name:'Humpolecký hliník',icon:'🔩',r:1,desc:'+1 brnění a +5 % rychlost pohybu až do stropu.',ap:p=>{p.armor++;p.speed=Math.min(p.spdCap,p.speed*1.05);}},
+  sklenicka:{name:'Nerozbitná sklenička z NDR',icon:'🥛',r:2,desc:'První zásah sníží o 50 % (PvP 25 %). Obnova 20 s, další kus −2 s až na 12 s.',ap:p=>{p.glassCd=Math.max(12,(p.glassCd||22)-2);}},
   kreditka:{name:'Kreditka',icon:'💳',r:0,desc:'+15 % štěstí, truhly o 10 % levnější',ap:p=>{p.luck+=0.15;p.chestDisc+=0.1;}},
   energy:{name:'Energy drink',icon:'🥤',r:0,desc:'Po zabití 5% šance na +40 % rychlost na 3 s',ap:p=>{p.energy+=0.05;}},
   kaktus:{name:'Kaktus z okna',icon:'🌵',r:0,desc:'Kdo tě zasáhne, dostane 20 poškození',ap:p=>{p.thorns+=20;}},
@@ -970,6 +996,7 @@ const statText=st=>st.map(([id,m])=>STATS[id].icon+' '+STATS[id].label(m)).join(
 const applyStats=(P,st)=>{for(const[id,m]of st)if(STATS[id])STATS[id].apply(P,m);};
 
 const EVOS={
+  pena:{need:'porce',name:'Pěnová apokalypsa',icon:'🌊'},
   obusek:{need:'helma',name:'Teleskopický obušek',icon:'⚡'},poznamka:{need:'kopirka',name:'Třídní kniha',icon:'📚'},
   klavesnice:{need:'kafe',name:'RGB mechanická klávesnice',icon:'🌈'},knedlik:{need:'porce',name:'Knedlíková bomba',icon:'💣'},
   pivo:{need:'caj',name:'Sudové pivo',icon:'🛢️'},vyfuk:{need:'botasky',name:'Turbo výfuk',icon:'🔥'},
@@ -1348,8 +1375,8 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const cleanName=s=>(String(s||'').replace(/\s+/g,' ').trim().slice(0,16))||'Hráč';
 const EKEYS=Object.keys(ETYPES),EIDX=Object.fromEntries(EKEYS.map((k,i)=>[k,i]));
 const CKINDS=['coin','parek','chest','loot','gold'],CIDX={coin:0,parek:1,chest:2,loot:3,gold:4};
-const QTYPES=['note','kb','knedlik','pivo','stamp','polevka','ball','mobil','wave','petarda','doc','cleaver','spit','bus','balik','pellet','snow','hook','hasak','spine'],QIDX=Object.fromEntries(QTYPES.map((k,i)=>[k,i]));
-const ZKINDS=['pivo','smoke','polevka','voda','sliny'],ZIDX={pivo:0,smoke:1,polevka:2,voda:3,sliny:4};
+const QTYPES=['note','kb','knedlik','pivo','stamp','polevka','ball','mobil','wave','petarda','doc','cleaver','spit','bus','balik','pellet','snow','hook','hasak','spine','pena'],QIDX=Object.fromEntries(QTYPES.map((k,i)=>[k,i]));
+const ZKINDS=['pivo','smoke','polevka','voda','sliny','pena'],ZIDX=Object.fromEntries(ZKINDS.map((k,i)=>[k,i]));
 
 /* ================= ONLINE ŽEBŘÍČEK =================
    Supabase: vyplň URL projektu a veřejný "anon" klíč (návod v README.md).
@@ -1372,10 +1399,11 @@ function newPlayer(id,name,heroId,i,meta,skin){
     rageT:0,kick:0,rad:0.45,back:0.9,inv:0,slideT:0,slideCd:0,sdx:0,sdz:1,moving:false,specT:6,quoteT:rand(5,9),stinkT:0,xp:0,level:1,pending:0,chests:0,choices:null,
     weapons:[],passives:{},kills:0,dead:false,revive:0,rerolls:2,bans:1,banned:[],extraLives:0,legend:0,
     gold:0,goldMult:1,goldRemainder:0,chestDisc:0,energy:0,thorns:0,allowance:0,allowT:10,lvlHeal:0,dodge:0,boom:0,hasteT:0,items:{},opened:0,shr:0,wSlots:3,pSlots:3,
+    shield:0,shieldUntil:0,shieldAbsorbed:0,waferAt:0,glassLast:-Infinity,
     noHitT:0,maxNoHit:0,elites:0,kc:{},evos:[],choiceType:null,landed:false,goldWarn:0};
   h.mods(P);
   if(meta&&typeof meta==='object')for(const k in SHOP){const l=Math.min(SHOP[k].max,Math.max(0,meta[k]|0));if(l)SHOP[k].ap(P,l);}
-  P.specT={filda:12,jidelna:18,hasic:14,trener:10,uklizecka:12,ucitel:9,rybar:10,instalater:8,jezkova:12}[h.id]||6;
+  P.specT={filda:12,jidelna:18,hasic:14,trener:10,uklizecka:12,ucitel:9,rybar:10,instalater:8,jezkova:12,jarda:16}[h.id]||6;
   P.spdCap=P.speed*1.6;P.skin=SKINS[skin]?skin:'normal';
   P.weapons.push({id:h.weapon,lv:1,cd:0.3,t:0,evo:false});
   const pk=meta&&meta._perk;if(pk&&typeof pk==='object')for(const pd of PERKS){const r=Math.min(pd.max,Math.max(0,pk[pd.id]|0));if(r)pd.ap(P,r);}
@@ -1486,12 +1514,44 @@ function bossAbility(e,ab,T,dx,dz){
   else if(ab==='wave3'){const b=Math.atan2(dx,dz),k=e.p2?2:1;for(let i=-k;i<=k;i++){const a=b+i*0.3;G.eproj.push({id:G.nid++,type:'wave',x:e.x,y:1.6+(e.y||0),ey:e.y||0,z:e.z,vx:Math.sin(a)*10,vz:Math.cos(a)*10,life:3,dmg:dm*0.6,r:0.9});}}
   emit({k:'s',n:'whistle'});
 }
+function homeRepair(P){
+  for(const ally of G.players){
+    if(ally.dead||(G.pvp&&ally!==P)||(ally.x-P.x)**2+(ally.z-P.z)**2>49)continue;
+    ally.shield=Math.max(ally.shield,G.pvp?6:12);
+    ally.shieldUntil=G.time+5;
+  }
+  emit({k:'ring',x:r2(P.x),z:r2(P.z),y:r2(P.y),r:G.pvp?1.5:7,c:0x5effd7});
+  say(P,'Domácí oprava!');
+}
+function collectWithBag(P){
+  P.bagAt=G.time+20;
+  for(const c of G.pickups)if(c.kind==='coin'&&!c.dead&&!c.bagOwner&&(c.x-P.x)**2+(c.z-P.z)**2<=100){
+    c.mag=true;c.bagOwner=P.id;
+  }
+  emit({k:'ring',x:r2(P.x),z:r2(P.z),r:10,c:0xffdf63});
+}
 function damagePlayer(P,dmg,src){
   if(P.dead||P.inv>0)return;
   if(src&&P.thorns&&!src.def.reaper)hurtEnemy(src,P.thorns,0,0,0,P);
   if(P.dodge&&Math.random()<P.dodge){P.inv=0.3;say(P,'Vedle!');return;}
-  const taken=Math.max(1,dmg-P.armor);P.dmgTaken=(P.dmgTaken||0)+taken;P.inv=0.5;P.noHitT=0;emit({k:'hurt',p:P.id});if(SIM_RUNNING&&P.simImmortal)return;P.hp-=taken;
-  if(P.hp>0)return;
+  let taken=Math.max(1,dmg-P.armor);
+  if(P.glassCd&&G.time-P.glassLast>=P.glassCd){
+    taken*=G.pvp ? 0.75 : 0.5;P.glassLast=G.time;say(P,'Nerozbitná!');
+  }
+  P.inv=0.5;
+  if(P.shield>0&&G.time<P.shieldUntil){
+    const absorbed=Math.min(P.shield,taken);
+    P.shield-=absorbed;P.shieldAbsorbed+=absorbed;taken-=absorbed;
+    emit({k:'ring',x:r2(P.x),z:r2(P.z),y:r2(P.y),r:1.55,c:0x5effd7});
+    if(taken<=0)return;
+  }
+  P.dmgTaken=(P.dmgTaken||0)+taken;P.noHitT=0;emit({k:'hurt',p:P.id});if(SIM_RUNNING&&P.simImmortal)return;P.hp-=taken;
+  if(P.hp>0){
+    if(P.waferHeal&&P.hp<P.maxHp*.25&&G.time>=P.waferAt){
+      P.hp=Math.min(P.maxHp,P.hp+P.waferHeal);P.waferAt=G.time+30;say(P,'Nouzová oplatka!');
+    }
+    return;
+  }
   if(P.extraLives>0){P.extraLives--;P.hp=P.maxHp*0.5;P.inv=2.5;say(P,'Druhá šance!');emit({k:'ring',x:r2(P.x),z:r2(P.z),r:7,c:0xff6fae});
     const prevOwner=curOwner;curOwner=P;enemiesIn(P.x,P.z,7,e=>{const ex=e.x-P.x,ez=e.z-P.z,ed=Math.hypot(ex,ez)||1;hurtEnemy(e,30,ex/ed,ez/ed,18,P);});curOwner=prevOwner;return;}
   P.hp=0;P.dead=true;P.revive=0;
@@ -1540,6 +1600,17 @@ function updateWeapon(P,w,dt){
   case'pivo':{if(w.cd>0)break;const cnt=1+Math.floor(lv/4)+P.proj,used=new Set();
     for(let i=0;i<cnt;i++){const t=randomEnemyNear(P.x,P.z,16,used);if(!t)break;used.add(t);lob(P,'pivo',t.x,t.z,5+3*lv,(2.4+0.3*lv)*A,{life:3+0.4*lv});}
     w.cd=used.size?(3.2-0.18*Math.min(lv,6))*cdm:0.2;break;}
+  case'pena':{
+    if(w.cd>0)break;
+    const used=new Set(),range=14+lv-1;
+    for(let i=0;i<1+P.proj;i++){
+      const target=nearestEnemy(P.x,P.z,range,used);if(!target)break;
+      used.add(target);
+      lob(P,'pena',target.x,target.z,5+3*(lv-1),(2.5+.25*(lv-1))*A,{dur:.4,h:2.4,slow:w.evo ? .45 : .35});
+    }
+    w.cd=used.size?(2.8-.15*(Math.min(lv,6)-1))*cdm:.1;
+    if(used.size)emit({k:'s',n:'spray'});
+    break;}
   case'polevka':{if(w.cd>0)break;const cnt=1+Math.floor(lv/3)+P.proj,used=new Set();
     for(let i=0;i<cnt;i++){const t=randomEnemyNear(P.x,P.z,16,used);if(!t)break;used.add(t);lob(P,'polevka',t.x,t.z,4+3*lv,(2.4+0.3*lv)*A,{life:3+0.3*lv,heal:1+0.4*lv});}
     if(!used.size){const ally=G.players.find(q=>(!G.pvp||q===P)&&!q.dead&&q.hp<q.maxHp*0.7&&(q.x-P.x)**2+(q.z-P.z)**2<100);if(ally){lob(P,'polevka',ally.x,ally.z,4+3*lv,(2.4+0.3*lv)*A,{life:3+0.3*lv,heal:1+0.4*lv});used.add(ally);}}
@@ -1696,7 +1767,9 @@ function syncPvp(){
   for(const id in G.prox)if(!PL(id)){G.prox[id].dead=true;delete G.prox[id];}
 }
 function simUpdate(dt){
-  G.time+=dt;syncPvp();buildQG();G.qg=true;const n=G.players.length,M=G.map;
+  G.time+=dt;
+  for(const P of G.players)if(P.dead||G.time>=P.shieldUntil)P.shield=0;
+  syncPvp();buildQG();G.qg=true;const n=G.players.length,M=G.map;
   if(G.win){G.reaperT-=dt;if(G.reaperT<=0){G.reaperT=40;G.reapers++;const p=randomAlive(),a=rand(0,6.28);const e=spawnEnemy('smrtka',p.x+Math.sin(a)*30,p.z+Math.cos(a)*30);
     e.speed=5.5+G.reapers*0.8;emit({k:'ban',t:'☠ EXEKUTOR SMRTKA PŘICHÁZÍ!',d:3});emit({k:'s',n:'boss'});}}
   for(const b of G.booms){curOwner=b.P;enemiesIn(b.x,b.z,3,e=>hurtEnemy(e,25+b.P.level*2,0,0,0,b.P));emit({k:'ring',x:r2(b.x),z:r2(b.z),r:3,c:0xff7a1a});emit({k:'s',n:'boom'});}
@@ -1727,6 +1800,7 @@ function simUpdate(dt){
     P.hp=Math.min(P.maxHp,P.hp+P.regen*dt);P.leechBudget=Math.min(P.maxHp*LIFESTEAL_HEAL_RATE,(P.leechBudget||0)+P.maxHp*LIFESTEAL_HEAL_RATE*dt);P.hasteT=Math.max(0,P.hasteT-dt);P.noHitT+=dt;P.maxNoHit=Math.max(P.maxNoHit,P.noHitT);
     if(P.pet==='kocka'||P.pet==='holub'){P.petT-=dt;if(P.petT<=0){
       if(P.pet==='holub'){P.petT=8;P.gold+=1;}else{P.petT=1.1;const t=nearestEnemy(P.x,P.z,7);if(t){const ex=t.x-P.x,ez=t.z-P.z,ed=Math.hypot(ex,ez)||1;hurtEnemy(t,6+P.level*1.2,ex/ed,ez/ed,2,P);emit({k:'poof',x:r2(t.x),y:0.8,z:r2(t.z),s:0.5,c:0xffcc80});}}}}
+    if(P.bagAt!=null&&G.time>=P.bagAt)collectWithBag(P);
     if(P.allowance){P.allowT-=dt;if(P.allowT<=0){P.allowT=10;P.gold+=P.allowance;}}
     const h=P.hero.id;
     if(P.landed){P.landed=false;if(h==='misa'){slam(P,4.5*P.area,20+3*P.level,14);say(P,pick(['BUCH!','Teď to bouchne!']));}}
@@ -1734,7 +1808,8 @@ function simUpdate(dt){
     P.quoteT-=dt;if(P.quoteT<=0){P.quoteT=rand(11,17);say(P,pick(P.hero.quotes));}
     P.specT-=dt;
     if(P.specT<=0){
-      if(h==='kotlar'){P.specT=6;const R=5*P.area;enemiesIn(P.x,P.z,R,e=>{const ex=e.x-P.x,ez=e.z-P.z,ed=Math.hypot(ex,ez)||1;hurtEnemy(e,8+2*P.level,ex/ed,ez/ed,16,P);});
+      if(h==='jarda'){P.specT=16;homeRepair(P);}
+      else if(h==='kotlar'){P.specT=6;const R=5*P.area;enemiesIn(P.x,P.z,R,e=>{const ex=e.x-P.x,ez=e.z-P.z,ed=Math.hypot(ex,ez)||1;hurtEnemy(e,8+2*P.level,ex/ed,ez/ed,16,P);});
         emit({k:'ring',x:r2(P.x),z:r2(P.z),r:r2(R),c:0xffd400});say(P,'SEM NESMÍTE!');emit({k:'s',n:'bonk'});}
       else if(h==='filda'){P.specT=12;P.rageT=3;say(P,'RAGE QUIT!');emit({k:'s',n:'boss',p:P.id});}
       else if(h==='jidelna'){P.specT=18;for(const q of G.players)if((!G.pvp||q===P)&&!q.dead&&(q.x-P.x)**2+(q.z-P.z)**2<144)q.hp=Math.min(q.maxHp,q.hp+q.maxHp*0.25);
@@ -1798,11 +1873,15 @@ function simUpdate(dt){
       q.x+=q.vx*dt;q.z+=q.vz*dt;
       enemiesIn(q.x,q.z,0.6,e=>{if((q.hits.get(e)||0)>G.time)return;q.hits.set(e,G.time+0.4);const s=Math.hypot(q.vx,q.vz)||1;hurtEnemy(e,q.dmg,q.vx/s,q.vz/s,4,q.owner);});
       if(q.life<=0)q.dead=true;
-    }else if(q.type==='knedlik'||q.type==='pivo'||q.type==='polevka'||q.type==='spit'||q.type==='balik'){
+    }else if(q.type==='knedlik'||q.type==='pivo'||q.type==='polevka'||q.type==='spit'||q.type==='balik'||q.type==='pena'){
       q.t+=dt;const f=Math.min(1,q.t/q.dur);q.x=q.sx+(q.tx-q.sx)*f;q.y=1.4+q.h*4*f*(1-f)-1.2*f;q.z=q.sz+(q.tz-q.sz)*f;
       if(f>=1){q.dead=true;
         if(q.type==='knedlik'){enemiesIn(q.tx,q.tz,q.r,e=>{const ex=e.x-q.tx,ez=e.z-q.tz,ed=Math.hypot(ex,ez)||1;hurtEnemy(e,q.dmg,ex/ed,ez/ed,6,q.owner);});
           emit({k:'ring',x:r2(q.tx),z:r2(q.tz),r:r2(q.r),c:0xfff1c4});emit({k:'poof',x:r2(q.tx),y:0.5,z:r2(q.tz),s:r2(q.r*0.6),c:0xfff1c4});emit({k:'s',n:'boom'});}
+        else if(q.type==='pena'){
+          addZone(q.owner,'pena',q.tx,q.tz,q.r,2.5,.5,q.dmg,q.slow,.83,{ticksLeft:5});
+          emit({k:'poof',x:r2(q.tx),z:r2(q.tz),y:.3,s:r2(q.r*.5),c:0xfff1b3});
+        }
         else if(q.type==='pivo')addZone(q.owner,'pivo',q.tx,q.tz,q.r,q.life,0.4,q.dmg,0.45,.55);
         else if(q.type==='balik'){enemiesIn(q.tx,q.tz,q.r,e=>hurtEnemy(e,q.dmg,0,0,0,q.owner));emit({k:'ring',x:r2(q.tx),z:r2(q.tz),r:r2(q.r),c:0xc8a165});emit({k:'s',n:'boom'});
           for(let i=0;i<q.letters;i++){const a=i/q.letters*Math.PI*2;G.proj.push({id:G.nid++,type:'note',owner:q.owner,x:q.tx,y:1.3,z:q.tz,vx:Math.sin(a)*14,vz:Math.cos(a)*14,target:null,dmg:q.ldmg,pierce:0,life:1.8,hit:new Set()});}}
@@ -1826,10 +1905,20 @@ function simUpdate(dt){
   G.eproj=G.eproj.filter(q=>!q.dead);curOwner=null;
 
   /* zóny */
+  if(G.pvp)for(const p of G.players)p.foamSlow=0;
   for(const z of G.zones){curOwner=z.owner;z.life-=dt;z.tickT-=dt;
-    if(z.tickT<=0){z.tickT=z.tick;if(z.dmg)enemiesIn(z.x,z.z,z.r,e=>hurtEnemy(e,z.dmg,0,0,0,z.owner));
+    if(z.tickT<=0&&z.ticksLeft!==0){
+      if(z.ticksLeft!=null){z.ticksLeft--;z.tickT+=z.tick;}else z.tickT=z.tick;
+      if(z.dmg)enemiesIn(z.x,z.z,z.r,e=>hurtEnemy(e,z.dmg,0,0,0,z.owner));
       if(z.heal)for(const P of G.players)if((!G.pvp||P===z.owner)&&!P.dead&&(P.x-z.x)**2+(P.z-z.z)**2<z.r*z.r)P.hp=Math.min(P.maxHp,P.hp+z.heal);}
-    if(z.slow)enemiesIn(z.x,z.z,z.r,e=>{e.slow=Math.max(e.slow,z.slow);});}
+    if(z.slow)enemiesIn(z.x,z.z,z.r,e=>{
+      if(!e.def.pvp)e.slow=Math.max(e.slow,z.slow);
+      else if(z.kind==='pena'){
+        const target=PL(e.pvpOf);
+        if(target)target.foamSlow=Math.max(target.foamSlow,z.slow);
+      }
+    });
+  }
   G.zones=G.zones.filter(z=>z.life>0);
 
   /* nepřátelé */
@@ -1897,7 +1986,9 @@ function simUpdate(dt){
   /* sbírání */
   const coinMul=G.evt&&G.evt.k==='koruny'?2:1;
   for(const c of G.pickups){
-    const T=nearestPlayer(c.x,c.z);if(!T)continue;
+    const collector=c.bagOwner&&PL(c.bagOwner);
+    const T=collector&&!collector.dead?collector:nearestPlayer(c.x,c.z);if(!T)continue;
+    if(c.bagOwner&&T!==collector)c.bagOwner=null;
     const dx=T.x-c.x,dz=T.z-c.z,d=Math.hypot(dx,dz);
     if(d<T.magnet)c.mag=true;
     if(c.mag){c.ms+=dt*30;const s=Math.min(d,(16+c.ms)*dt);c.x+=dx/(d||1)*s;c.z+=dz/(d||1)*s;}
@@ -1932,7 +2023,7 @@ function snap(){
     pv:G.pvp?1:0,df:r2(G.diff),tr:G.tier,wn:G.win?1:0,rp:G.win?Math.ceil(G.reaperT):0};
   for(const p of G.players){let f=0;if(p.moving)f|=1;if(p.slideT>0)f|=2;if(p.inv>0)f|=4;if(p.dead)f|=8;if(p.rageT>0)f|=16;if(p.kick>0)f|=32;
     S.P.push([p.id,p.hero.id,r2(p.x),r2(p.y),r2(p.z),r2(p.face),Math.ceil(p.hp),Math.round(p.maxHp),p.level,Math.floor(p.xp),needXp(p.level),f,r2(p.area),p.proj,
-      p.weapons.map(w=>[w.id,w.lv,r2(w.t),w.evo?1:0]),p.passives,p.name,r2(Math.min(p.spdCap*1.15,p.speed*(p.hasteT>0?1.4:1))),p.kills,r2(p.revive),p.opened,p.gold,p.items,p.wSlots,p.pSlots,chestPrice(p),p.skin||'normal',p.pet||'',r2((p.lifesteal||0)*100)]);}
+      p.weapons.map(w=>[w.id,w.lv,r2(w.t),w.evo?1:0]),p.passives,p.name,r2(Math.min(p.spdCap*1.15,p.speed*(p.hasteT>0?1.4:1))),p.kills,r2(p.revive),p.opened,p.gold,p.items,p.wSlots,p.pSlots,chestPrice(p),p.skin||'normal',p.pet||'',r2((p.lifesteal||0)*100),Math.ceil(p.shield),p.shield>0?Math.ceil(p.shieldUntil-G.time):0]);}
   for(const e of G.enemies)if(!e.dead&&!e.def.pvp)S.E.push([e.id,EIDX[e.type],r2(e.x),r2(e.z),r2(e.rot),(e.flash>0?1:0)|(e.charging>0?2:0)|(e.elite?4:0)|(e.stun>0?8:0)|(e.fear>0?16:0),r2(e.y||0)]);
   for(const c of G.pickups)S.C.push([c.id,CIDX[c.kind],r2(c.x),r2(c.z)]);
   for(const q of G.proj)S.Q.push(q.type==='bus'?[q.id,QIDX[q.type],r2(q.x),r2(q.y),r2(q.z),q.s,q.rot]:[q.id,QIDX[q.type],r2(q.x),r2(q.y),r2(q.z),q.s||1]);
@@ -1976,7 +2067,7 @@ function advanceMover(m,dt,mx,mz,mv){
   m.moving=mv||m.slideT>0;m.slideCd-=dt;
   /* momentum: skluz zrychlí, ve vzduchu se rychlost drží (bunny hop) */
   m.mom=Math.min(2,Math.max(1,(m.mom||1)-dt*(m.onGround&&m.slideT<=0?2.5:0.8)));
-  const sp=Math.min(24,m.speed*m.mom*(m.hasteT>0?1.4:1))*(inPool(m.x,m.z)&&m.ay<0.3?0.6:1);
+  const sp=Math.min(24,m.speed*m.mom*(m.hasteT>0?1.4:1))*(1-(m.foamSlow||0))*(inPool(m.x,m.z)&&m.ay<0.3?0.6:1);
   if(m.slideT>0){m.x+=m.sdx*sp*dt;m.z+=m.sdz*sp*dt;}else{m.x+=mx*sp*dt;m.z+=mz*sp*dt;}
   collide(m,m.rad,m.ay);
   m.vy-=26*dt;m.ay+=m.vy*dt;
@@ -2019,7 +2110,7 @@ function advanceRemotePlayers(dt){
 }
 
 /* ================= SÍŤ (PeerJS) ================= */
-const PEER_PREFIX='megaknedlik-v3-',CODE_CH='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+const PEER_PREFIX='megaknedlik-v4-',CODE_CH='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 let lobbyPvp=false,selPvp=false,lobbyTier=1,lobbyMap='sidliste',peer=null,hostConn=null,roomCode='',lobby=[],pidSeq=1,CS=null,netOut=[],netT=0,sendT=0;
 const conns=new Map();let partyPublic=false,partyOnline=false,partyTimer=null;
 const makeCode=()=>Array.from({length:5},()=>CODE_CH[(Math.random()*CODE_CH.length)|0]).join('');
@@ -2118,7 +2209,7 @@ function clientOnData(d){
    Hra samotná stále běží přes PeerJS. Každá skupina má vlastní spojení.
 */
 const SOC={active:false,channel:null,client:null,id:'',connected:false,players:[],messages:[],lastSend:0,seen:new Map(),muted:new Set(),invite:null,lastInvite:0,epoch:0};
-const SOCIAL_TOPIC='megaknedlik-public-lobby-v2';
+const SOCIAL_TOPIC='megaknedlik-public-lobby-v3';
 const socialCode=v=>/^[A-Z0-9]{5}$/.test(String(v||''))?String(v):'';
 const hasParty=()=>!!roomCode&&(MODE==='host'||MODE==='client');
 function closeSocial(){
@@ -2258,6 +2349,19 @@ const balikGeo=buildModel([B([0.7,0.5,0.55],[0,0,0],0xc8a165),B([0.72,0.08,0.1],
 const pelletGeo=buildModel([B([0.22,0.22,0.05],[0,0,0],0xd4a017,{t:'c',rx:Math.PI/2})]);
 const snowGeo=buildModel([B([0.5,0.5,0.5],[0,0,0],0xffffff,{t:'s'})]);
 const cleaverGeo=buildModel([B([0.5,0.06,0.35],[0,0,0],0xcfd8dc),B([0.12,0.08,0.3],[0.3,0,0],0x5d4037)]);
+const foamGeo=buildModel([
+  B([.55,.52,.56],[0,0,0],0xffdf86,{t:'s'}),B([.32,.34,.31],[.18,.14,0],0xfff5ca,{t:'s'}),
+  B([.28,.31,.31],[-.2,.03,.13],0xffedb5,{t:'s'}),B([.18,.17,.18],[.05,.26,.09],0xffffff,{t:'s'})
+]);
+const foamTex=canvasTex(256,256,g=>{
+  const bubble=(x,y,r,c)=>{g.fillStyle=c;g.beginPath();g.arc(x,y,r,0,Math.PI*2);g.fill();};
+  bubble(128,128,112,'#efbd59');
+  for(let i=0;i<84;i++){
+    const a=2.4*i,r=107*Math.sqrt(i/84),x=128+r*Math.sin(a),y=128+r*Math.cos(a),s=10+(i*7%12);
+    bubble(x,y,s,'#dca143');bubble(x,y-2,s-1,'#ffe9a8');bubble(x-3,y-6,s*.38,'#fff9e2');
+  }
+});
+const repairMat=new THREE.MeshBasicMaterial({color:0x45ffcf,transparent:true,opacity:.22,depthWrite:false});
 const spitGeo=buildModel([B([0.35,0.35,0.35],[0,0,0],0xc5e1a5,{t:'s'})]);
 const soupGeo=buildModel([B([0.6,0.3,0.6],[0,0,0],0xeeeeee,{t:'c'}),B([0.5,0.06,0.5],[0,0.15,0],0xd68a3a,{t:'c'})]);
 const ballGeo=buildModel([B([0.32,0.32,0.32],[0,0,0],0xffffff,{t:'s'})]);
@@ -2373,6 +2477,14 @@ function updPlayerView(o,it,dt){
   o.walk+=dt*((f&1)?13:0);
   const legs=g.userData.legs;if(legs.length){legs[0].rotation.x=Math.sin(o.walk)*0.7*((f&1)?1:0);legs[1].rotation.x=-legs[0].rotation.x;}
   const dead=!!(f&8);
+  if(it[29]>0&&!o.shield){
+    o.shield=new THREE.Mesh(sphereGeo,repairMat);
+    o.shield.position.y=1.1;
+    if(o.hero==='libso')o.shield.scale.set(1.35,1.4,2.24);
+    else o.shield.scale.set(1.12,1.5,1.12);
+    g.add(o.shield);
+  }
+  if(o.shield)o.shield.visible=!dead&&it[29]>0;
   g.rotation.x=(f&2)&&o.hero!=='libso'&&!dead?-0.5:0;
   g.rotation.z=dead?Math.PI/2:(f&16)?Math.sin(vt*50)*0.08:o.hero==='libso'?Math.sin(vt*30)*0.015:0;
   if(dead)g.position.y=terrainH(g.position.x,g.position.z)+0.35;
@@ -2421,13 +2533,13 @@ function view(S,dt){
   coinInst.count=0;for(const o of VC.values()){if(o.kind!=='coin'||coinInst.count>=500)continue;o.mesh.updateMatrix();coinInst.setMatrixAt(coinInst.count++,o.mesh.matrix);}coinInst.instanceMatrix.needsUpdate=true;
   sync(VQ,S.Q,it=>{const tp=QTYPES[it[1]];if(!tp)return null;
       const mesh=tp==='note'?new THREE.Mesh(noteGeo,noteMat):tp==='doc'?new THREE.Mesh(noteGeo,docMat):tp==='wave'?new THREE.Mesh(waveGeo,waveMat):
-        new THREE.Mesh({hook:hookGeo,hasak:hasakGeo,spine:boneGeo,bus:busGeo,balik:balikGeo,pellet:pelletGeo,snow:snowGeo,cleaver:cleaverGeo,spit:spitGeo,kb:kbGeo,knedlik:knedlikGeo,pivo:mugGeo,stamp:stampGeo,polevka:soupGeo,ball:ballGeo,mobil:mobilGeo,petarda:petGeo}[tp],vcMat);
+        new THREE.Mesh({hook:hookGeo,hasak:hasakGeo,spine:boneGeo,bus:busGeo,balik:balikGeo,pellet:pelletGeo,snow:snowGeo,cleaver:cleaverGeo,pena:foamGeo,spit:spitGeo,kb:kbGeo,knedlik:knedlikGeo,pivo:mugGeo,stamp:stampGeo,polevka:soupGeo,ball:ballGeo,mobil:mobilGeo,petarda:petGeo}[tp],vcMat);
       if(tp==='stamp')mesh.scale.setScalar(it[5]);scene.add(mesh);return{mesh,tp};},
     (o,it)=>{const m=o.mesh,k=o.fresh?1:lk;m.position.x+=(it[2]-m.position.x)*k;m.position.y+=(it[3]+terrainH(it[2],it[4])-m.position.y)*k;m.position.z+=(it[4]-m.position.z)*k;
       if(o.tp==='bus'){m.rotation.y=it[6]||0;m.scale.setScalar(it[5]||1);}else if(o.tp==='note'||o.tp==='kb'||o.tp==='doc'||o.tp==='mobil'||o.tp==='cleaver'||o.tp==='pellet'||o.tp==='hasak')m.rotation.y+=dt*18;else if(o.tp==='wave')m.rotation.y+=dt*3;else if(o.tp!=='stamp'&&o.tp!=='ball')m.rotation.x+=dt*10;},
     o=>scene.remove(o.mesh));
   sync(VZ,S.Z,it=>{const kind=ZKINDS[it[1]];let mesh;
-      if(kind!=='smoke'){mesh=new THREE.Mesh(flatCircle,new THREE.MeshBasicMaterial({color:{pivo:0xf5c542,polevka:0xd68a3a,voda:0x8fd8ff,sliny:0x9ccc65}[kind],transparent:true,opacity:.5,depthWrite:false}));mesh.position.set(it[2],terrainH(it[2],it[3])+(kind==='voda'?0.035:0.04),it[3]);mesh.scale.setScalar(it[4]);}
+      if(kind!=='smoke'){mesh=new THREE.Mesh(flatCircle,new THREE.MeshBasicMaterial({map:kind==='pena'?foamTex:null,color:{pivo:0xf5c542,polevka:0xd68a3a,voda:0x8fd8ff,sliny:0x9ccc65,pena:0xffffff}[kind],transparent:true,opacity:.5,depthWrite:false}));mesh.position.set(it[2],terrainH(it[2],it[3])+(kind==='voda'?0.035:0.04),it[3]);mesh.scale.setScalar(it[4]);}
       else{mesh=new THREE.Mesh(sphereGeo,new THREE.MeshBasicMaterial({color:0x4a4a4a,transparent:true,opacity:.4,depthWrite:false}));mesh.position.set(it[2],terrainH(it[2],it[3])+0.4,it[3]);mesh.scale.set(it[4]*0.8,it[4]*0.45,it[4]*0.8);}
       scene.add(mesh);return{mesh,own:true};},
     (o,it)=>{o.mesh.material.opacity=it[5];},
@@ -2451,7 +2563,7 @@ function overlays(dt,run){
     if(s){o.bub.style.left=s[0]+'px';o.bub.style.top=(s[1]-(MODE==='solo'?0:22))+'px';}
     const it=o.data,showTag=MODE!=='solo'&&s;o.tag.style.display=showTag?'block':'none';
     if(showTag){o.tag.style.left=s[0]+'px';o.tag.style.top=s[1]+'px';const dead=it[11]&8;
-      o.tag.textContent=it[16]+(dead?(it[19]>0?' · oživuji '+Math.round(it[19]/3*100)+' %':' 💀'):'');o.tag.className='tag'+(it[0]===myId?' me':lastS&&lastS.pv?' rival':'')+(dead?' dead':'');}
+      o.tag.textContent=it[16]+(it[29]>0?' 🛡️'+it[29]:'')+(dead?(it[19]>0?' · oživuji '+Math.round(it[19]/3*100)+' %':' 💀'):'');o.tag.className='tag'+(it[0]===myId?' me':lastS&&lastS.pv?' rival':'')+(dead?' dead':'');}
   }
   const meP=lastS&&lastS.P.find(q=>q[0]===myId);
   for(const o of VO.values()){const s=toScreen(o.x,terrainH(o.x,o.z)+3.4,o.z);o.tag.style.display=s?'block':'none';
@@ -2502,7 +2614,7 @@ function hud(S){
     '<span class="slot emp">'+'▫'.repeat(Math.max(0,(me[23]|0)-me[14].length))+'</span>'+
     Object.entries(me[15]||{}).map(([id,n])=>PASSIVES[id]?`<span class="slot">${PASSIVES[id].icon} ${n|0}</span>`:'').join('')+'<span class="slot emp">'+'▫'.repeat(Math.max(0,(me[24]|0)-Object.keys(me[15]||{}).length))+'</span>'+
     '<br>'+Object.entries(me[22]||{}).map(([id,n])=>ITEMS[id]?`<span class="slot it" title="${ITEMS[id].name}: ${ITEMS[id].desc}">${ITEMS[id].icon}${n>1?' '+n:''}</span>`:'').join('');}
-  const stt=[];if(me[28]>0)stt.push('🩸 Vysávání '+Number(me[28].toFixed(2)).toLocaleString('cs-CZ')+' %'+(S.pv?' (mimo PvP)':''));if(S.pv)stt.push('⚔ PvP · zbývá '+S.P.filter(q=>!(q[11]&8)).length+' hráčů');if(S.tr>1)stt.push(TIERS[S.tr-1].name);if(S.df>1.001)stt.push('😈 Obtížnost +'+Math.round((S.df-1)*100)+' %');if(S.wn)stt.push(S.rp>0?'🏆 Vyhráno · Smrtka za '+S.rp+' s':'☠ Nekonečný režim');if(S.cu)stt.push('☠ Prokletí '+S.cu+' s');if(S.W){const k=EVKEYS[S.W[0]];stt.push({tma:'🌑 Výpadek proudu',lijak:'🌧️ Liják',koruny:'🪙 Dvojité koruny'}[k]+' '+Math.ceil(S.W[1])+' s');}
+  const stt=[];if(me[29]>0)stt.push('🛡️ Štít '+me[29]+' HP · '+me[30]+' s');if(me[28]>0)stt.push('🩸 Vysávání '+Number(me[28].toFixed(2)).toLocaleString('cs-CZ')+' %'+(S.pv?' (mimo PvP)':''));if(S.pv)stt.push('⚔ PvP · zbývá '+S.P.filter(q=>!(q[11]&8)).length+' hráčů');if(S.tr>1)stt.push(TIERS[S.tr-1].name);if(S.df>1.001)stt.push('😈 Obtížnost +'+Math.round((S.df-1)*100)+' %');if(S.wn)stt.push(S.rp>0?'🏆 Vyhráno · Smrtka za '+S.rp+' s':'☠ Nekonečný režim');if(S.cu)stt.push('☠ Prokletí '+S.cu+' s');if(S.W){const k=EVKEYS[S.W[0]];stt.push({tma:'🌑 Výpadek proudu',lijak:'🌧️ Liják',koruny:'🪙 Dvojité koruny'}[k]+' '+Math.ceil(S.W[1])+' s');}
   $('status').textContent=stt.join(' · ');
   $('bossbar').classList.toggle('hidden',!S.B);
   setMusic(S.B?'boss':S.pv?'pvp':(curMap?curMap.id:'sidliste'),true);
@@ -2805,7 +2917,8 @@ function portraits(){
   }catch(e){}
   return out;
 }
-const PORT=window.MK_PORTRAITS&&HEROES.every(h=>window.MK_PORTRAITS[h.id])?window.MK_PORTRAITS:portraits();
+const portraitsById={...window.MK_PORTRAITS,jarda:'assets/jarda.webp'};
+const PORT=HEROES.every(h=>portraitsById[h.id])?portraitsById:portraits();
 function renderMenu(){renderHeroes();renderMaps();renderPets();$('knCount').textContent=SAVE.kn;}
 function renderMaps(){
   $('maps').innerHTML=MAPS.map(m=>{const ok=mapUnlocked(m.id),prev=m.unlock&&MAP_BY_ID[m.unlock],won=SAVE.maps[m.id]|0,chs=CHALLENGES[m.id]||[],dn=SAVE.ch[m.id]||[];
@@ -2969,7 +3082,7 @@ function simRun(hero,map='sidliste',tier=1,maxT=300,bot='balanced',opts={}){
       moveLocal(dt);simUpdate(dt);G.ev=[];
     }
     result={hero,seed,strategy:typeof bot==='string'?bot:'custom',immortal:!!opts.immortal,t:Math.round(G.time),
-      kills:P.kills,lv:P.level,dead:!!P.dead,win:!!G.win,boss:G.bossKills,bossDamage:Math.round(P.bossDamage||0),dmgTaken:Math.round(P.dmgTaken||0)};
+      kills:P.kills,lv:P.level,dead:!!P.dead,win:!!G.win,boss:G.bossKills,bossDamage:Math.round(P.bossDamage||0),dmgTaken:Math.round(P.dmgTaken||0),shieldAbsorbed:r2(P.shieldAbsorbed)};
   }finally{Math.random=oldRandom;SIM_RUNNING=false;BOT=null;state='menu';G=null;LP=null;selMap=oldMap;selTier=oldTier;selHero=oldHero;buildWorld(selMap,4242);}
   return result;
 }

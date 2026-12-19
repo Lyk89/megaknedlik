@@ -1,0 +1,23 @@
+{
+  "kotlar": "Každých 6 s kruh 5A, 8 + 2×úroveň poškození, odhození 16.",
+  "frantisek": "Pasivně +25 % XP a +5 procentních bodů kritů; bez samostatného periodického útoku.",
+  "babicka": "Pasivně +40 % max. HP a 1 HP/s regenerace; bez samostatného periodického útoku.",
+  "vrchni": "Brnění +1, maximum životů ×1,15 a prodleva ×0,8.",
+  "libso": "Maximum životů ×1,2. Rychlost ×1,3; poloměr kouře jeho výfuku ×1,25; kolizní poloměr 0,65 a výfuk 2,1 jednotky za vozidlem.",
+  "urednice": "Aura do 7 jednotek: rychlost nepřátel ×0,65.",
+  "filda": "Každých 12 s RAGE QUIT na 3 s: prodleva zbraní ×0,5.",
+  "misa": "Po dopadu ze skoku s dobou letu >0,25 s: kruh 4,5A, poškození 20 + 3×úroveň, odhození 14.",
+  "adam": "Pasivně rychlost ×1,15 a +8 procentních bodů kritů; prodloužený dosah zbraně Kopy, bez periodického útoku.",
+  "jidelna": "Každých 18 s léčí sebe/spojence do 12 jednotek za 25 % jejich max. HP; v PvP jen sebe.",
+  "hasic": "Každých 14 s kruh 6A, 10 + 2×úroveň, odhození 18 a slow 50 % na 2 s.",
+  "trener": "Každých 10 s omráčení v kruhu 8A na 1,5 s (boss 0,5 s).",
+  "uklizecka": "Každých 12 s voda 6A na 5 s, tick 0,5 s, 3 + 0,5×úroveň, slow 60 %; smrad každých 0,6 s v 2,3A za 3 + 0,5×úroveň.",
+  "ucitel": "Každých 9 s kruh 9A, 6 + úroveň poškození; strach na 2,2 s mimo bosse a popeláře.",
+  "rybar": "Každých 10 s kruh 10A; běžným nepřátelům ubere 60 % vzdálenosti nad 2,4, stun 1,3 s a 6 + úroveň poškození; bossové, statické objekty a hráči v PvP vynecháni.",
+  "instalater": "Při skluzu každých 0,12 s voda 1,6A na 3 s, 2 + 0,3×úroveň/tick 0,5 s a slow 50 %; každých 8 s kruh 4,5A, 12 + 2×úroveň, odhození 14, další voda na 4 s.",
+  "jezkova": "Každých 12 s vyšle 18 kostí do 360°, rychlost 18, poškození 10 + 2×úroveň, průraz 3, životnost 0,9 s.",
+  "ridic": "Pasivně +1 brnění a +10 % max. HP; bez samostatného periodického útoku.",
+  "postarka": "Pasivně +20 % štěstí a +10 % velikost útoků; bez samostatného periodického útoku.",
+  "prodavacka": "Pasivně +30 % bankovek a +5 procentních bodů kritů; bez samostatného periodického útoku.",
+  "jarda": "Každých 16 s poskytne sobě a spojencům do 7 m štít na 12 HP na 5 s. V PvP chrání jen sebe za 6 HP. Další štít obnoví trvání, síla se nesčítá."
+}
