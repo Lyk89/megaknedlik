@@ -2,6 +2,14 @@
 
 3D akční roguelike hra do prohlížeče ve stylu Megabonk a Vampire Survivors, s českou memovou tematikou. Běháš po sídlišti, útoky se spouští samy a přežíváš vlny holubů, revizorů, turistů a exekutorů. Vydrž, dokud nepřijde Pan Domácí.
 
+## Verze 0.17 – propracovanější mapy
+
+- **Terén:** na Sídlišti, Školním hřišti, Tržnici, Koupališti a Vánočních trzích jsou mírné kopečky mezi chodníky. Tráva má podrobnější texturu se skvrnami, květinkami a velkými barevnými přechody, takže mapa nevypadá jako placka.
+- **Objekty:** lampy a obrubníky podél chodníků, lavičky, koše, keře, záhonky, dětská hřiště, sušáky na prádlo, stojany na kola, hromady dřeva, stoly, lehátka, bedny a kameny podle mapy. Na trávě rostou tisíce trsů. Paneláky mají balkony s květináči, sokl, vchod se stříškou a strojovnu výtahu na střeše. Dekorace nemají kolize, takže nemění hratelnost.
+- **Pozadí:** za okrajem mapy pokračuje zvlněná krajina s lesy, vzdáleným panelákovým sídlištěm, komíny teplárny, kostelem nebo továrnami podle mapy, na obzoru hory v oparu a nad nimi plují mraky. Hranici mapy tvoří živý plot (u chat dřevěný plot). Při střední a vysoké kvalitě je vidět dál.
+- Kamera je o kousek níž, takže je vidět víc krajiny, a když by vjela do paneláku, přiblíží se k hráči.
+- Při nízké kvalitě se vynechá tráva, balkony a mraky, aby hra běžela i na slabších počítačích.
+
 ## Verze 0.16 – výkon, pohyb, grafika a databáze
 
 - **Výkon:** kolize s budovami se hledají přes prostorovou mřížku (stejné výsledky, výrazně méně výpočtů). Hra sama sníží rozlišení, když FPS klesne pod 42, a vrátí ho, když je výkonu dost. Nízká kvalita vypíná vyhlazování hran. V nastavení jde zapnout počítadlo FPS.
