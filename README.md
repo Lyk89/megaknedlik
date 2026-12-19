@@ -2,6 +2,27 @@
 
 3D akční roguelike hra do prohlížeče ve stylu Megabonk a Vampire Survivors, s českou memovou tematikou. Běháš po sídlišti, útoky se spouští samy a přežíváš vlny holubů, revizorů, turistů a exekutorů. Vydrž, dokud nepřijde Pan Domácí.
 
+## Verze 0.19 – moderace, hlášení chyb
+
+- **Moderace veřejného chatu:** filtr sprostých slov (čeština i angličtina, pozná i „k.u.r.v.a“ a náhrady znaků jako 0→o) se dá zapnout a vypnout v ⚙️ nastavení. Zpráva se sprostým slovem se při zapnutém filtru vůbec neodešle a cizí zprávy i jména se zahvězdičkují. Každou zprávu jde nahlásit (⚑), nahlášený hráč se ti hned ztlumí. Autor hry může hráči zablokovat psaní do chatu. Stejnou zprávu nejde poslat znovu do 15 s.
+- **🐞 Nahlásit chybu** v menu i v pauze: typ hlášení, popis a volitelně technické údaje (verze, prohlížeč, obrazovka, FPS, poslední chyby).
+- **Automatické hlášení pádů:** když ve hře nastane chyba skriptu, odešle se autorovi (nejvýš 5 za návštěvu, vypne se spolu se statistikami). Konec hry nově posílá i průměrné FPS.
+- Becherovka přejmenována na **Babiččin bylinný sirup** 🍯 (uložený postup zůstává).
+
+### Moderace a hlášení (pro autora)
+
+Jednou spusť v Supabase SQL Editoru [`backend/moderation.sql`](backend/moderation.sql). Pak:
+
+```sql
+select * from stats.bugs;        -- hlášení chyb od hráčů
+select * from stats.errors;      -- automaticky zachycené pády, seskupené
+select * from stats.reports;     -- nahlášené zprávy z chatu
+select * from stats.performance; -- FPS podle kvality grafiky
+-- zablokovat chat na 7 dní (anon_id ze stats.reports):
+insert into public.chat_bans (anon_id, reason, until) values ('ID', 'sprosté zprávy', now() + interval '7 days');
+delete from public.chat_bans where anon_id = 'ID';   -- odblokovat
+```
+
 ## Verze 0.18 – souhrn hry, statistiky a opravy
 
 - **Souhrn na konci hry:** celkové poškození, poškození za sekundu, největší zásah, kritické zásahy, obdržené poškození, štít, léčení a vydělané bankovky. Graf ukazuje, kolik poškození a zabití dala každá zbraň, speciální schopnost, mazlíček i předměty. Pod ním je seznam všech vylepšení (zbraně s úrovní a evolucí, pasivky, předměty). V co-opu je navíc srovnání celé party.

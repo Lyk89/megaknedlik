@@ -24,6 +24,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .dmgrows{display:grid;gap:4px}.dr{display:grid;grid-template-columns:190px 1fr 150px;gap:8px;align-items:center;font-size:13px}.dn{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.db{height:12px;background:rgba(255,255,255,.08);border-radius:6px;overflow:hidden}.db i{display:block;height:100%;background:linear-gradient(90deg,#ffd400,#ff7a1a)}.dv{font-weight:700;text-align:right}.dv small{display:block;font-weight:400;font-size:11px;opacity:.75}
 .chips{display:flex;flex-wrap:wrap;gap:6px}.chip{background:rgba(255,255,255,.09);border-radius:999px;padding:3px 10px;font-size:13px}.chip.evo{background:rgba(255,212,0,.25)}
 @media(max-width:640px){.sumgrid{grid-template-columns:repeat(2,1fr)}.dr{grid-template-columns:110px 1fr 100px}}
+.chat-line .rep{background:none;border:0;color:#ff8a80;cursor:pointer;font-size:12px;padding:0 4px;opacity:.55;min-height:0}.chat-line .rep:hover{opacity:1}
 </style>
 </head>
 <body>
@@ -77,7 +78,7 @@ kbd{background:#000;border-radius:5px;padding:1px 6px;font:700 13px Rubik}
 <div id="menu">
   <h1>MEGAKNEDLÍK</h1>
   <div class="sub">Survivors po česku: přežij sídliště, chaty, nádraží, tržnici, školu i koupaliště.</div>
-  <div class="note">Verze 0.18 · Legendy českého sídliště</div><div id="netStatus" class="net wait">⏳ Připojuji databázi…</div><div class="note">Knedlíkov nad Labem: slavnost obřího knedlíku skončila katastrofou. Holubi rostou, ulicemi vládne Pan Domácí. Sejděte se na náměstí a zachraňte město.</div>
+  <div class="note">Verze 0.19 · Legendy českého sídliště</div><div id="netStatus" class="net wait">⏳ Připojuji databázi…</div><div class="note">Knedlíkov nad Labem: slavnost obřího knedlíku skončila katastrofou. Holubi rostou, ulicemi vládne Pan Domácí. Sejděte se na náměstí a zachraňte město.</div>
   <div id="bar">
     <label>Jméno <input id="nameIn" maxlength="16" placeholder="Tvoje jméno" autocomplete="nickname"></label>
     <span class="sel">Hrdina: <b id="selName"></b></span>
@@ -88,6 +89,7 @@ kbd{background:#000;border-radius:5px;padding:1px 6px;font:700 13px Rubik}
     <button id="cloudBtn" class="btn2">☁️ Uložení</button>
     <button id="setBtn" class="btn2">⚙️</button>
     <button id="helpBtn" class="btn2">❓ Jak hrát</button>
+    <button id="bugBtn" class="btn2">🐞 Nahlásit chybu</button>
     <button id="shopBtn" class="btn2">🛒 Obchod · <span id="knCount">0</span> 🥟</button>
   </div>
   <div id="pets"></div>
@@ -219,7 +221,7 @@ tr.me td{background:rgba(255,212,0,.18)}
 .stats b{display:block;font:400 26px 'Lilita One',sans-serif;color:var(--yel)}
 </style>
 <div id="levelup" class="modal hidden"><div class="box"><h2 id="lvtitle">LEVEL UP!</h2><div id="lvsub" style="opacity:.8;font-size:14px">Vyber si vylepšení (klávesy 1–3)</div><div id="cards"></div><div id="lvfoot"><button id="rerollBtn" class="btn2">🔄 Přehodit</button><span id="banInfo"></span></div></div></div>
-<div id="pause" class="modal hidden"><div class="box" style="max-width:460px"><h2>PAUZA</h2><p id="pausetext">Babička zatím ohřívá knedlíky.</p><p style="font-size:13px;opacity:.8">„Ukončit hru“ ukončí kolo a započítá body. Po porážce finálního bosse se tak vybírá výhra.</p><div class="row"><button id="resumeBtn">Pokračovat</button><button id="pauseSetBtn" style="background:#fff">⚙️ Nastavení</button><button id="quitBtn" style="background:#fff">Ukončit hru</button></div></div></div>
+<div id="pause" class="modal hidden"><div class="box" style="max-width:460px"><h2>PAUZA</h2><p id="pausetext">Babička zatím ohřívá knedlíky.</p><p style="font-size:13px;opacity:.8">„Ukončit hru“ ukončí kolo a započítá body. Po porážce finálního bosse se tak vybírá výhra.</p><div class="row"><button id="resumeBtn">Pokračovat</button><button id="pauseSetBtn" style="background:#fff">⚙️ Nastavení</button><button id="pauseBugBtn" style="background:#fff">🐞 Nahlásit chybu</button><button id="quitBtn" style="background:#fff">Ukončit hru</button></div></div></div>
 <div id="over" class="modal hidden"><div class="box" style="max-width:720px;max-height:92vh;overflow:auto"><h2 id="overtitle">KONEC SMĚNY</h2><p id="overtext"></p><div class="stats" id="overstats"></div><div id="oversum"></div>
   <div id="overkn"></div>
   <div class="save"><input id="overName" maxlength="16" placeholder="Tvoje jméno" aria-label="Jméno do žebříčku"><button id="saveBtn" class="btn3">Uložit do žebříčku</button></div>
@@ -323,6 +325,7 @@ tr.me td{background:rgba(255,212,0,.18)}
   <label><input type="checkbox" id="setShadows"> 🌗 Skutečné stíny (při vysoké kvalitě)</label>
   <label><input type="checkbox" id="setAutoRes"> ⚡ Automaticky snížit rozlišení, když hra laguje</label>
   <label><input type="checkbox" id="setFps"> 📈 Zobrazit FPS</label>
+  <label><input type="checkbox" id="setFilter"> 🧼 Filtr sprostých slov (chat a jména)</label>
   <label><input type="checkbox" id="setTele"> 📮 Posílat autorovi anonymní statistiky hraní (co se hraje, bez osobních údajů)</label>
   <label>🎥 Citlivost kamery <input id="setCam" type="range" min="0.3" max="2.5" step="0.1"></label>
   <label>✨ Částice <input id="setParts" type="checkbox"></label>
@@ -331,6 +334,13 @@ tr.me td{background:rgba(255,212,0,.18)}
   <label>🗣️ Hlášky nahlas (čte prohlížeč) <input id="setVoice" type="checkbox"></label>
   <div class="row" style="margin-top:14px"><button id="setClose">Hotovo</button></div></div></div>
 <div id="tut" class="modal hidden"><div class="box" style="max-width:560px"><div id="tutBody"></div><div class="row"><button id="tutNext">Další →</button><button id="tutSkip" class="btn2">Přeskočit</button></div></div></div>
+<div id="bug" class="modal hidden"><div class="box" style="max-width:560px"><h2>🐞 NAHLÁSIT CHYBU</h2>
+  <p style="font-size:14px">Napiš, co se stalo a co jsi zrovna dělal. Hlášení dostane jen autor hry.</p>
+  <label style="display:block;margin:6px 0">Typ: <select id="bugKind"><option value="bug">Chyba ve hře</option><option value="lag">Hra se seká</option><option value="online">Problém s online hrou</option><option value="balance">Hrdina nebo zbraň je moc silná / slabá</option><option value="idea">Nápad na vylepšení</option></select></label>
+  <textarea id="bugText" maxlength="1500" rows="6" style="width:100%;box-sizing:border-box;border-radius:10px;padding:8px;font:15px Rubik,sans-serif" placeholder="Např.: Na mapě Tržnice jsem se zasekl u stánku a nešlo se pohnout…"></textarea>
+  <label style="display:block;margin:6px 0;font-size:13px"><input type="checkbox" id="bugTech" checked> Přiložit technické údaje (verze hry, prohlížeč, velikost obrazovky, FPS, poslední chyby)</label>
+  <div id="bugMsg" style="min-height:20px;font-weight:700"></div>
+  <div class="row"><button id="bugSend">Odeslat</button><button id="bugClose" class="btn2">Zavřít</button></div></div></div>
 <div id="cloud" class="modal hidden"><div class="box" style="max-width:600px"><h2>☁️ ONLINE ULOŽENÍ</h2>
   <p>Postup (knedlíky, odemčení, skíny, sbírka) se může ukládat online pod tajným kódem. S kódem si ho načteš na jiném počítači. Kód nikomu neposílej, kdo ho zná, může tvůj postup přepsat.</p>
   <div style="font-weight:700">Tvůj kód</div><div id="cloudCode">—</div>
@@ -361,7 +371,7 @@ const fmt=t=>String(Math.floor(t/60)).padStart(2,'0')+':'+String(Math.floor(t%60
 /* ================= ZVUK ================= */
 let AC=null,muted=false,sfxBus=null,musBus=null;
 const SET_KEY='megaknedlik-settings';
-const SET=Object.assign({music:0.5,sfx:0.8,quality:'mid',cam:1,dmgNums:true,minimap:true,voice:false,particles:true,autoRes:true,fps:false,shadows:true,camDist:14,telemetry:true},(()=>{try{return JSON.parse(localStorage.getItem(SET_KEY)||'{}')||{};}catch(e){return{};}})());
+const SET=Object.assign({music:0.5,sfx:0.8,quality:'mid',cam:1,dmgNums:true,minimap:true,voice:false,particles:true,autoRes:true,fps:false,shadows:true,camDist:14,telemetry:true,chatFilter:true},(()=>{try{return JSON.parse(localStorage.getItem(SET_KEY)||'{}')||{};}catch(e){return{};}})());
 function saveSet(){try{localStorage.setItem(SET_KEY,JSON.stringify(SET));}catch(e){}applyVolumes();}
 function applyVolumes(){if(sfxBus)sfxBus.gain.value=muted?0:SET.sfx;if(musBus)musBus.gain.value=muted?0:SET.music*0.35;}
 function ensureAudio(){if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)();sfxBus=AC.createGain();musBus=AC.createGain();sfxBus.connect(AC.destination);musBus.connect(AC.destination);applyVolumes();}catch(e){}}
@@ -1233,7 +1243,7 @@ const WEAPONS={
   ponozky:{name:'Ponožky v sandálech',icon:'🧦',max:6,desc:'Smradlavá aura kolem tebe.'},
 };
 const PASSIVES={
-  becherovka:{name:'Becherovka',icon:'🍾',max:5,desc:m=>`+${Math.round(20*m)} max. životů`,apply:(p,m)=>{p.maxHp+=20*m;p.hp+=20*m;}},
+  becherovka:{name:'Babiččin bylinný sirup',icon:'🍯',max:5,desc:m=>`+${Math.round(20*m)} max. životů`,apply:(p,m)=>{p.maxHp+=20*m;p.hp+=20*m;}},
   rizek:{name:'Řízek',icon:'🍖',max:5,desc:m=>`+${Math.round(15*m)} % poškození`,apply:(p,m)=>{p.dmgMult+=0.15*m;}},
   kafe:{name:'Turek',icon:'☕',max:5,desc:m=>`+${Math.round(10*m)} % rychlost útoků`,apply:(p,m)=>{p.cdMult=Math.max(0.4,p.cdMult*(1-0.1*m));}},
   botasky:{name:'Botasky',icon:'👟',max:5,desc:m=>`+${Math.round(10*m)} % rychlost pohybu`,apply:(p,m)=>{p.speed*=1+0.1*m;}},
@@ -1907,6 +1917,14 @@ const shadowMat=new THREE.MeshBasicMaterial({color:0x000000,transparent:true,opa
 const kbGeo=buildModel([B([0.9,0.08,0.32],[0,0,0],0x222222),B([0.8,0.04,0.24],[0,0.05,0],0x8a2be2),B([0.3,0.06,0.2],[0.75,0,0],0x111111,{t:'s'})]);
 const r2=v=>Math.round(v*100)/100;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* filtr sprostých slov: porovnává bez diakritiky a s častými náhradami znaků (0→o, 1→i, @→a…) */
+const BAD=['kurv','kurev','pic','picu','pica','pice','pici','picus','picovin','picovi','curak','curac','kokot','zmrd','mrdat','mrdk','mrdan','sukat','sukan','kunda','kundi','hovn','sracka','sracky','srat','posra','vysra','prdel','debil','kretén','kreten','idiot','blbec','buzna','buzerant','negr','cigos','cikanisko','deve','devka','fuck','fck','shit','bitch','cunt','dick','pussy','nigg','fag','whore','slut','asshole','bastard','hitler','nazi','retard','jebat','jeb','zkurv','vyjeb','dojeb','huj','chcip','sukinsyn','pizd','blyat','suka'];
+const BADW=['sra','pic','picu','pica','pice','pici','pico','picko','picus','jeb','deve','huj','suka','fag','dick','nazi'];/* krátké kořeny jen jako samostatné slovo */
+const normTxt=t=>String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[0@4]/g,c=>({'0':'o','@':'a','4':'a'}[c])).replace(/[1!|]/g,'i').replace(/3/g,'e').replace(/[$5]/g,'s').replace(/7/g,'t');
+const BAD_RE=new RegExp(BAD.filter(w=>!BADW.includes(w)).map(w=>normTxt(w)).join('|'));
+function hasBad(t){const n=normTxt(t);if(BAD_RE.test(n))return true;if(/(\b[a-z][^a-z]+){3,}/.test(n)&&BAD_RE.test(n.replace(/[^a-z]/g,'')))return true;return n.split(/[^a-z]+/).some(w=>BADW.includes(w));}
+function censor(t){if(SET.chatFilter===false)return t;return String(t).split(/(\s+)/).map(w=>/\s/.test(w)||!hasBad(w)?w:w[0]+'*'.repeat(Math.max(2,w.length-1))).join('').replace(/^.*$/,x=>hasBad(x)&&!/\*/.test(x)?x.replace(/[^\s]/g,'*'):x);}
+const showName=n=>SET.chatFilter===false?n:(hasBad(n)?'Hráč ***':n);
 const cleanName=s=>(String(s||'').replace(/\s+/g,' ').trim().slice(0,16))||'Hráč';
 const EKEYS=Object.keys(ETYPES),EIDX=Object.fromEntries(EKEYS.map((k,i)=>[k,i]));
 const CKINDS=['coin','parek','chest','loot','gold'],CIDX={coin:0,parek:1,chest:2,loot:3,gold:4};
@@ -2869,7 +2887,7 @@ function retrySocial(){
   if(!SOC.active||SOC.connected)return;const ch=SOC.channel,client=SOC.client;SOC.epoch++;SOC.channel=null;SOC.client=null;SOC.players=[];SOC.poses.clear();SOC.emotes.clear();if(ch&&client)try{Promise.resolve(client.removeChannel(ch)).catch(()=>{});}catch(e){}connectSocial();
 }
 function connectSocial(){
-  if(!SOC.active||SOC.channel)return;
+  if(!SOC.active||SOC.channel)return;loadBans();
   if(!window.supabase?.createClient){lobbyStatus('Náměstí offline. Sólo funguje bez připojení.');renderSocial();return;}
   const epoch=SOC.epoch;
   try{
@@ -2881,7 +2899,8 @@ function connectSocial(){
       SOC.players=Object.entries(ch.presenceState()).flatMap(([id,entries])=>{
         const p=Array.isArray(entries)?entries[entries.length-1]:null;
         if(!p||id.length>100||!HERO_BY_ID[p.hero])return [];
-        return [{id,name:cleanName(p.name),hero:p.hero,skin:SKINS[p.skin]?p.skin:'normal',pose:hubPose(p.pose),room:socialCode(p.room),host:!!p.host,public:!!p.public,
+        if(typeof p.a==='string'&&BANNED.has(p.a)&&id!==SOC.id){}
+        return [{id,a:typeof p.a==='string'?p.a.slice(0,64):'',name:cleanName(p.name),hero:p.hero,skin:SKINS[p.skin]?p.skin:'normal',pose:hubPose(p.pose),room:socialCode(p.room),host:!!p.host,public:!!p.public,
           playing:!!p.playing,ready:!!p.ready,count:clamp(p.count|0,0,4),map:MAP_BY_ID[p.map]?p.map:'sidliste',tier:clamp(p.tier|0||1,1,3),pvp:!!p.pvp}];
       });for(const id of SOC.poses.keys())if(!SOC.players.some(q=>q.id===id&&!q.playing))SOC.poses.delete(id);for(const id of SOC.emotes.keys())if(!SOC.players.some(q=>q.id===id))SOC.emotes.delete(id);renderSocial();
     });
@@ -2905,29 +2924,45 @@ function publishSocial(){
   if(!SOC.active||!SOC.connected||!SOC.channel)return;
   const member=lobby.find(p=>p.id===myId),joined=hasParty()&&partyOnline;
   const data={name:myName(),hero:selHero,skin:mySkin(),pose:localHubPose(),room:joined?roomCode:'',host:joined&&MODE==='host',public:joined&&partyPublic,
-    playing:state==='play'||state==='over',ready:!!member?.ready,count:joined&&MODE==='host'?lobby.length:0,
+    a:myAnon(),playing:state==='play'||state==='over',ready:!!member?.ready,count:joined&&MODE==='host'?lobby.length:0,
     map:MODE==='client'?lobbyMap:selMap,tier:MODE==='client'?lobbyTier:selTier,pvp:MODE==='client'?lobbyPvp:selPvp};
   try{Promise.resolve(SOC.channel.track(data)).catch(()=>{});}catch(e){}
 }
 function receiveSocialChat(p){
   if(!p||typeof p.id!=='string'||p.id.length>100||typeof p.text!=='string')return;
-  const text=p.text.trim().slice(0,140);if(!text||SOC.muted.has(p.id))return;
+  const text=p.text.trim().slice(0,140);if(!text||SOC.muted.has(p.id)||(typeof p.a==='string'&&BANNED.has(p.a)))return;
   const now=Date.now(),prev=SOC.seen.get(p.id)||0;if(now-prev<650)return;
   if(SOC.seen.size>512)SOC.seen.clear();SOC.seen.set(p.id,now);
   const known=SOC.players.find(x=>x.id===p.id);if(!known&&p.id!==SOC.id)return;
   if(['👋','👍','😂','🥟','🔥'].includes(text))SOC.emotes.set(p.id,{text,until:Date.now()+2400});
-  SOC.messages.push({name:p.id===SOC.id?myName():known.name,text,time:new Date().toLocaleTimeString('cs-CZ',{hour:'2-digit',minute:'2-digit'})});
+  SOC.messages.push({name:p.id===SOC.id?myName():known.name,text,a:typeof p.a==='string'?p.a.slice(0,64):'',pid:p.id,mine:p.id===SOC.id,time:new Date().toLocaleTimeString('cs-CZ',{hour:'2-digit',minute:'2-digit'})});
   if(SOC.messages.length>70)SOC.messages.shift();renderSocialChat();
 }
+/* moderace: seznam zablokovaných (tabulka chat_bans v Supabase, spravuje autor hry) */
+const BANNED=new Set();let chatBanned=false,bansAt=0;
+const fName=n=>typeof showName==='function'?showName(n):n,fText=t=>typeof censor==='function'?censor(t):t,fBad=t=>typeof hasBad==='function'&&SET.chatFilter!==false&&hasBad(t);
+function myAnon(){try{return typeof anonId==='string'?anonId:'';}catch(e){return'';}}
+async function loadBans(){if(typeof online!=='function'||!online()||typeof fetch!=='function'||Date.now()-bansAt<120000)return;bansAt=Date.now();
+  try{const r=await fetch(SCORE_API.url.replace(/\/$/,'')+'/rest/v1/chat_bans?select=anon_id,until',{headers:{apikey:SCORE_API.key,Authorization:'Bearer '+SCORE_API.key}});if(!r.ok)return;
+    const now=Date.now();BANNED.clear();for(const b of await r.json())if(!b.until||Date.parse(b.until)>now)BANNED.add(b.anon_id);chatBanned=BANNED.has(myAnon());
+    const inp=$('chatInput');if(inp){inp.disabled=chatBanned;inp.placeholder=chatBanned?'Chat máš zablokovaný moderátorem.':'Napiš zprávu…';}}catch(e){}}
+setInterval(()=>{if(SOC.active)loadBans();},130000);
+{const cl=$('chatLog');if(cl&&cl.addEventListener)cl.addEventListener('click',e=>{const b=e.target.closest('button[data-rep]');if(!b)return;const m=SOC.messages[+b.dataset.rep];if(!m||m.reported)return;
+  if(!confirm('Nahlásit zprávu od „'+m.name+'“ moderátorovi?\n\n„'+m.text+'“'))return;m.reported=true;
+  sendReport('report',{reported_anon:m.a,reported_name:m.name,text:m.text,recent:SOC.messages.filter(x=>x.pid===m.pid).slice(-5).map(x=>x.text)},true);
+  SOC.muted.add(m.pid);toast('Díky! Zprávu jsme nahlásili a hráče jsme ti ztlumili.');renderSocial();renderSocialChat();});}
 function renderSocialChat(){
   const el=$('chatLog');if(!SOC.active)return;const bottom=el.scrollHeight-el.scrollTop-el.clientHeight<45;
-  el.innerHTML=SOC.messages.length?SOC.messages.map(m=>`<div class="chat-line"><time>${esc(m.time)}</time><b>${esc(m.name)}:</b> ${esc(m.text)}</div>`).join(''):'<div class="lobby-muted">Pozdrav ostatní hráče 👋</div>';
+  el.innerHTML=SOC.messages.length?SOC.messages.map((m,i)=>`<div class="chat-line"><time>${esc(m.time)}</time><b>${esc(fName(m.name))}:</b> ${esc(fText(m.text))}${m.mine?'':`<button class="rep" data-rep="${i}" title="Nahlásit zprávu moderátorovi">⚑</button>`}</div>`).join(''):'<div class="lobby-muted">Pozdrav ostatní hráče 👋</div>';
   if(bottom||SOC.messages.length===1)el.scrollTop=el.scrollHeight;
 }
 async function sendSocialChat(text){
   text=String(text||'').trim().slice(0,140);if(!text||!SOC.active||!SOC.connected||!SOC.channel)return false;
   const now=Date.now();if(now-SOC.lastSend<1000){toast('Chvilku počkej, než pošleš další zprávu.');return false;}SOC.lastSend=now;
-  const p={id:SOC.id,text};const ch=SOC.channel;
+  if(chatBanned){toast('Psaní do chatu máš zablokované moderátorem.');return false;}
+  if(fBad(text)){toast('Zpráva obsahuje sprosté slovo, uprav ji prosím.');return false;}
+  if(text===SOC.lastText&&now-(SOC.lastTextAt||0)<15000){toast('Stejnou zprávu jsi už poslal.');return false;}SOC.lastText=text;SOC.lastTextAt=now;
+  const p={id:SOC.id,text,a:myAnon()};const ch=SOC.channel;
   try{const status=await ch.send({type:'broadcast',event:'chat',payload:p});if(status==='ok'&&SOC.channel===ch){receiveSocialChat(p);return true;}toast('Zprávu se nepodařilo odeslat.');}catch(e){toast('Zprávu se nepodařilo odeslat.');}return false;
 }
 function renderSocial(){
@@ -2940,11 +2975,11 @@ function renderSocial(){
   const groups=players.filter(p=>p.host&&p.public&&p.room&&!p.playing&&p.count>0);
   $('groupCount').textContent=groups.length+' skupin';
   $('publicGroups').innerHTML=groups.length?groups.map(p=>{const m=MAP_BY_ID[p.map];const own=p.id===SOC.id,disabled=hasParty()||p.count>=4||!live;
-    return `<div class="party-card"><div><b>${esc(p.name)} · ${p.pvp?'⚔️ PvP':'🤝 Co-op'}</b><small>${m.icon} ${esc(m.name)} · stupeň ${p.tier} · ${p.count}/4</small></div><button class="btn3" data-room="${esc(p.room)}" ${disabled?'disabled':''}>${own?'Tvoje':p.count>=4?'Plná':'Připojit'}</button></div>`;
+    return `<div class="party-card"><div><b>${esc(fName(p.name))} · ${p.pvp?'⚔️ PvP':'🤝 Co-op'}</b><small>${m.icon} ${esc(m.name)} · stupeň ${p.tier} · ${p.count}/4</small></div><button class="btn3" data-room="${esc(p.room)}" ${disabled?'disabled':''}>${own?'Tvoje':p.count>=4?'Plná':'Připojit'}</button></div>`;
   }).join(''):'<p class="lobby-muted">Zatím žádné otevřené skupiny. Založ první!</p>';
   $('onlinePlayers').innerHTML=players.length?players.map(p=>{const h=HERO_BY_ID[p.hero],self=p.id===SOC.id,status=p.playing?'Ve hře':p.room?(p.ready?'Připraven':'Ve skupině'):'Hledá hru';
     const canInvite=live&&MODE==='host'&&partyOnline&&partyPublic&&state==='lobby'&&lobby.length<4&&!self&&!p.room&&!p.playing;
-    return `<div class="lp"><img alt="" src="${PORT[h.id]||''}"><div><b>${esc(p.name)}${self?' (ty)':''}</b><div class="player-sub">${esc(h.name)} · ${status}</div>${heroClassHtml(h)}</div>${canInvite?`<button class="btn2" data-invite="${esc(p.id)}">Pozvat</button>`:''}${!self?`<button class="btn2" data-mute="${esc(p.id)}" title="${SOC.muted.has(p.id)?'Zrušit ztlumení':'Ztlumit chat hráče'}" aria-label="${SOC.muted.has(p.id)?'Zrušit ztlumení':'Ztlumit chat hráče'}">${SOC.muted.has(p.id)?'🔊':'🔇'}</button>`:''}</div>`;
+    return `<div class="lp"><img alt="" src="${PORT[h.id]||''}"><div><b>${esc(fName(p.name))}${self?' (ty)':''}</b><div class="player-sub">${esc(h.name)} · ${status}</div>${heroClassHtml(h)}</div>${canInvite?`<button class="btn2" data-invite="${esc(p.id)}">Pozvat</button>`:''}${!self?`<button class="btn2" data-mute="${esc(p.id)}" title="${SOC.muted.has(p.id)?'Zrušit ztlumení':'Ztlumit chat hráče'}" aria-label="${SOC.muted.has(p.id)?'Zrušit ztlumení':'Ztlumit chat hráče'}">${SOC.muted.has(p.id)?'🔊':'🔇'}</button>`:''}</div>`;
   }).join(''):'<p class="lobby-muted">'+(live?'Čekáme na online hráče…':'Čekáme na připojení…')+'</p>';
   const inv=SOC.invite&&Date.now()-SOC.invite.at<30000&&!hasParty()?SOC.invite:null;
   $('inviteBox').classList.toggle('hidden',!inv);
@@ -3493,7 +3528,7 @@ function showOver(win,tm,st,mode){
   $('overkn').innerHTML=`+${kn} 🥟 zlatých knedlíků <span>(celkem ${SAVE.kn})</span><div style="font-size:15px">${esc(h.name)}: +${hxpGain} XP hrdiny${lvA>lvB?` · <b style="color:#7dff8a">nová úroveň ${lvA}! Máš bod do dovedností 🌳</b>`:''}</div>`+(chNew.length?`<div class="unl">✅ Výzva splněna: ${chNew.map(esc).join(', ')}</div>`:'')+(fresh.length?`<div class="unl">🔓 Odemčeno: ${fresh.map(esc).join(', ')}</div>`:'');
   $('overName').value=myName();$('saveBtn').disabled=false;$('saveBtn').textContent='Uložit do žebříčku';$('saveMsg').textContent='';
   $('againBtn').classList.toggle('hidden',MODE==='client');$('againBtn').textContent=MODE==='host'?'Další kolo (stejná parta)':'Znovu';$('menuBtn').textContent=SOC.active?'Zpět do lobby':'Do menu';publishSocial();
-  typeof renderSummary==='function'&&renderSummary(st,tm,mode);typeof track==='function'&&track('run_end',{map:M.id,tier,hero:h.id,win:!!win,pvp:!!st.pv,mode,t:Math.floor(tm),k:st.k|0,l:st.l|0,s:st.s|0,b:st.b|0,ev:st.ev||[],it:st.it||[],wp:(st.sum&&st.sum.wp||[]).map(w=>w[0]+':'+w[1]+(w[2]?'e':'')),ps:st.sum&&st.sum.ps||{},dmg:Object.fromEntries(Object.entries(st.sum&&st.sum.dmg||{}).map(([k,v])=>[k,Math.round(v)])),pet:st.sum&&st.sum.pet||''});
+  typeof renderSummary==='function'&&renderSummary(st,tm,mode);typeof track==='function'&&track('run_end',{map:M.id,tier,hero:h.id,win:!!win,pvp:!!st.pv,mode,t:Math.floor(tm),k:st.k|0,l:st.l|0,s:st.s|0,b:st.b|0,ev:st.ev||[],it:st.it||[],wp:(st.sum&&st.sum.wp||[]).map(w=>w[0]+':'+w[1]+(w[2]?'e':'')),ps:st.sum&&st.sum.ps||{},dmg:Object.fromEntries(Object.entries(st.sum&&st.sum.dmg||{}).map(([k,v])=>[k,Math.round(v)])),pet:st.sum&&st.sum.pet||'',fps:fpsCnt?Math.round(fpsSum/fpsCnt):0,res:Math.round(resScale*100),q:SET.quality});fpsSum=0;fpsCnt=0;
   $('over').classList.remove('hidden');
 }
 const fmtN=v=>Math.round(v).toLocaleString('cs-CZ');
@@ -3574,13 +3609,27 @@ const PEND_KEY='megaknedlik-pending';
    Hráč je může vypnout v nastavení. Tabulka public.events má povolený jen zápis, číst ji může jen správce. */
 const ANON_KEY='megaknedlik-anon';
 const anonId=(()=>{try{let v=localStorage.getItem(ANON_KEY);if(!v){v=(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2));localStorage.setItem(ANON_KEY,v);}return v;}catch(e){return'x';}})();
-const SESSION=Math.random().toString(36).slice(2,10);const GAME_VER='0.18';let evQueue=[],evTimer=0;
+const SESSION=Math.random().toString(36).slice(2,10);const GAME_VER='0.19';let evQueue=[],evTimer=0;
 function track(type,data){if(SIM_RUNNING||!online()||SET.telemetry===false)return;
   evQueue.push({anon_id:anonId,session:SESSION,type,ver:GAME_VER,name:(myName&&myName()||'').slice(0,16),data:data||{}});if(evQueue.length>30)evQueue=evQueue.slice(-30);clearTimeout(evTimer);evTimer=setTimeout(flushEvents,type==='run_end'?200:4000);}
 async function flushEvents(){if(!evQueue.length)return;const b=evQueue;evQueue=[];
   try{const r=await fetch(SCORE_API.url.replace(/\/$/,'')+'/rest/v1/events',{method:'POST',keepalive:true,headers:{apikey:SCORE_API.key,Authorization:'Bearer '+SCORE_API.key,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(b)});
     if(!r.ok&&r.status!==404&&r.status!==401&&r.status!==403)evQueue=b.concat(evQueue).slice(-30);}catch(e){evQueue=b.concat(evQueue).slice(-30);}}
 addEventListener('pagehide',()=>{if(evQueue.length)flushEvents();});
+/* hlášení chyb: ruční (tlačítko) a automatické při pádu skriptu */
+function techInfo(){return{ver:GAME_VER,state,mode:MODE,map:G?G.map.id:selMap,hero:selHero,t:G?Math.round(G.time):0,ua:navigator.userAgent.slice(0,160),w:innerWidth,h:innerHeight,dpr:devicePixelRatio,q:SET.quality,fps:lastFps,touch:IS_TOUCH,errs:ERRS.slice(-3)};}
+async function sendReport(type,data,force){if(!online())return false;const row={anon_id:anonId,session:SESSION,type,ver:GAME_VER,name:(myName()||'').slice(0,16),data:data.withTech===false?Object.assign({},data):Object.assign({},data,{tech:techInfo()})};
+  try{const r=await fetch(SCORE_API.url.replace(/\/$/,'')+'/rest/v1/events',{method:'POST',keepalive:true,headers:{apikey:SCORE_API.key,Authorization:'Bearer '+SCORE_API.key,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify([row])});return r.ok;}catch(e){return false;}}
+const ERRS=[];let errSent=0;
+function onCrash(msg,src,line,col,stack){const key=String(msg).slice(0,120)+'@'+line;if(ERRS.some(e=>e.k===key))return;ERRS.push({k:key,msg:String(msg).slice(0,300),at:String(src||'').split('/').pop()+':'+line+':'+col,stack:String(stack||'').slice(0,800)});
+  if(SET.telemetry===false||errSent>=5||SIM_RUNNING)return;errSent++;sendReport('error',ERRS[ERRS.length-1]);}
+addEventListener('error',e=>{if(e&&e.message)onCrash(e.message,e.filename,e.lineno,e.colno,e.error&&e.error.stack);});
+addEventListener('unhandledrejection',e=>{const r=e&&e.reason;onCrash('Promise: '+(r&&r.message||r),'',0,0,r&&r.stack);});
+function openBug(){$('bugText').value='';$('bugMsg').textContent='';$('bugTech').checked=true;$('bug').classList.remove('hidden');setTimeout(()=>$('bugText').focus(),50);}
+$('bugBtn').onclick=openBug;$('pauseBugBtn').onclick=openBug;$('bugClose').onclick=()=>$('bug').classList.add('hidden');
+$('bugSend').onclick=async()=>{const t=$('bugText').value.trim();if(t.length<5){$('bugMsg').textContent='Napiš prosím aspoň pár slov, co se stalo.';return;}
+  $('bugSend').disabled=true;$('bugMsg').textContent='Odesílám…';const ok=await sendReport('bug',{text:t.slice(0,1500),kind:$('bugKind').value,withTech:$('bugTech').checked});
+  $('bugSend').disabled=false;$('bugMsg').textContent=ok?'Díky! Hlášení dorazilo autorovi hry. 🙏':'Odeslání se nepovedlo. Zkus to prosím později.';if(ok)setTimeout(()=>$('bug').classList.add('hidden'),1600);};
 window.__track={q:()=>evQueue,flush:()=>flushEvents()};
 setTimeout(()=>track('open',{touch:IS_TOUCH,w:innerWidth,h:innerHeight,lang:navigator.language||'',q:SET.quality,ref:document.referrer?new URL(document.referrer).hostname:'',games:SAVE.st.games|0,kn:SAVE.kn|0}),1500);
 function queueScore(e){try{const a=JSON.parse(localStorage.getItem(PEND_KEY)||'[]');a.push(e);localStorage.setItem(PEND_KEY,JSON.stringify(a.slice(-20)));}catch(err){}}
@@ -3602,7 +3651,7 @@ async function showBoard(hl){
   const{list,src}=await fetchScores();
   $('boardNote').textContent=src==='online'?'Nejlepších 25 hráčů online · komunitní, výsledky nejsou ověřené serverem.':src==='fail'?'Online žebříček se nepodařilo načíst, zobrazuji skóre z tohoto prohlížeče.':'Online žebříček zatím není zapojený, zobrazuji skóre z tohoto prohlížeče.';
   $('boardBody').innerHTML=list.length?list.map((e,i)=>{const me=hl&&e.name===hl.name&&e.score===hl.score;
-    return`<tr${me?' class="me"':''}><td>${i+1}.</td><td>${esc(e.name)}${e.mode==='coop'?' <span class="co">co-op</span>':''}</td><td>${esc(e.hero)}</td><td>${fmt(+e.time_s||0)}</td><td>${(+e.score||0).toLocaleString('cs-CZ')}</td></tr>`;}).join('')
+    return`<tr${me?' class="me"':''}><td>${i+1}.</td><td>${esc(showName(e.name))}${e.mode==='coop'?' <span class="co">co-op</span>':''}</td><td>${esc(e.hero)}</td><td>${fmt(+e.time_s||0)}</td><td>${(+e.score||0).toLocaleString('cs-CZ')}</td></tr>`;}).join('')
     :'<tr><td colspan="5">Zatím tu nikdo není. Buď první!</td></tr>';
 }
 
@@ -3697,7 +3746,8 @@ setInterval(()=>{if(state!=='play'||MODE==='solo')return;const now=performance.n
   while(el>0.0001){const d=Math.min(0.05,el);tick(d);el-=d;}},100);
 const camT={x:0,y:0,z:0,fresh:true};let camD=14;let shake=0;const shakeY=()=>shake>0?Math.sin(performance.now()*0.09)*shake*0.25:0;
 let fpsAcc=0,fpsN=0,fpsShow=0,lowT=0,highT=0;
-function adaptRes(dt){fpsAcc+=dt;fpsN++;if(fpsAcc<1)return;const fps=fpsN/fpsAcc;fpsAcc=0;fpsN=0;
+let lastFps=0,fpsSum=0,fpsCnt=0;
+function adaptRes(dt){fpsAcc+=dt;fpsN++;if(fpsAcc<1)return;const fps=fpsN/fpsAcc;fpsAcc=0;fpsN=0;lastFps=Math.round(fps);if(state==='play'){fpsSum+=fps;fpsCnt++;}
   if(SET.fps){const el=$('fpsBox');el.style.display='block';el.textContent=Math.round(fps)+' FPS · '+Math.round(resScale*100)+' %';}else $('fpsBox').style.display='none';
   if(!SET.autoRes||state!=='play'||document.hidden){if(!SET.autoRes&&resScale!==1){resScale=1;renderer.setPixelRatio(qualityRatio());resize();}return;}
   if(fps<42){lowT++;highT=0;if(lowT>=2&&resScale>0.55){resScale=Math.max(0.55,resScale-0.1);renderer.setPixelRatio(qualityRatio());resize();lowT=0;}}
@@ -3769,14 +3819,14 @@ function renderStats(){
 }
 /* ---- nastavení ---- */
 function renderSettings(){
-  $('setTele').checked=SET.telemetry!==false;$('setAutoRes').checked=SET.autoRes!==false;$('setFps').checked=!!SET.fps;$('setShadows').checked=SET.shadows!==false;
+  $('setTele').checked=SET.telemetry!==false;$('setFilter').checked=SET.chatFilter!==false;$('setAutoRes').checked=SET.autoRes!==false;$('setFps').checked=!!SET.fps;$('setShadows').checked=SET.shadows!==false;
   $('setMusic').value=SET.music;$('setSfx').value=SET.sfx;$('setQuality').value=SET.quality;$('setCam').value=SET.cam;
   $('setDmg').checked=SET.dmgNums;$('setMini').checked=SET.minimap;$('setVoice').checked=SET.voice;$('setParts').checked=SET.particles;
 }
-function readSettings(){const oldQ=SET.quality;SET.telemetry=$('setTele').checked;SET.autoRes=$('setAutoRes').checked;SET.fps=$('setFps').checked;SET.shadows=$('setShadows').checked;SET.music=+$('setMusic').value;SET.sfx=+$('setSfx').value;SET.quality=$('setQuality').value;SET.cam=+$('setCam').value;
+function readSettings(){const oldQ=SET.quality;SET.telemetry=$('setTele').checked;SET.chatFilter=$('setFilter').checked;if(typeof renderSocialChat==='function')renderSocialChat();SET.autoRes=$('setAutoRes').checked;SET.fps=$('setFps').checked;SET.shadows=$('setShadows').checked;SET.music=+$('setMusic').value;SET.sfx=+$('setSfx').value;SET.quality=$('setQuality').value;SET.cam=+$('setCam').value;
   SET.dmgNums=$('setDmg').checked;SET.minimap=$('setMini').checked;SET.voice=$('setVoice').checked;SET.particles=$('setParts').checked;saveSet();renderer.setPixelRatio(qualityRatio());resize();setupShadows();for(const o of VP.values())o.sh.visible=!shadowsOn();
   if((oldQ==='low')!==(SET.quality==='low'))toast('Vyhlazování hran se změní po obnovení stránky.');}
-for(const id of['setMusic','setSfx','setQuality','setCam','setDmg','setMini','setVoice','setParts','setAutoRes','setFps','setShadows','setTele'])$(id).addEventListener('change',readSettings);
+for(const id of['setMusic','setSfx','setQuality','setCam','setDmg','setMini','setVoice','setParts','setAutoRes','setFps','setShadows','setTele','setFilter'])$(id).addEventListener('change',readSettings);
 for(const id of['setMusic','setSfx'])$(id).addEventListener('input',readSettings);
 $('setBtn').onclick=$('pauseSetBtn').onclick=()=>{ensureAudio();renderSettings();$('settings').classList.remove('hidden');};
 $('setClose').onclick=()=>{$('settings').classList.add('hidden');};

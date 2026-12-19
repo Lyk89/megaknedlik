@@ -28,6 +28,7 @@
 - [x] **v0.16**: optimalizace (mřížka kolizí, adaptivní rozlišení, FPS), plynulejší pohyb a kamera, stíny a nebe, stav databáze, automatická synchronizace postupu a fronta výsledků offline
 - [x] **v0.17**: propracovanější mapy – kopečky, textura trávy, tisíce trsů, lampy, lavičky, hřiště, balkony, pozadí s krajinou, sídlištěm, horami a mraky
 - [x] **v0.18**: souhrn na konci hry (poškození po zbraních, vylepšení, parta), anonymní statistiky pro autora, oprava pravého tlačítka myši, úprava kamery
+- [x] **v0.19**: filtr sprostých slov, nahlašování a blokování v chatu, tlačítko Nahlásit chybu, automatické hlášení pádů, FPS ve statistikách
 - [x] GitHub Pages: https://lyk89.github.io/megaknedlik/
 
 ## Další kroky
@@ -38,6 +39,10 @@
 - [ ] Žebříček uložený na serveru (SQLite) s kontrolou skóre proti podvádění
 - [ ] Přesměrování portu na routeru, HTTPS (Let's Encrypt), běh jako služba (systemd)
 - [ ] Seznam veřejných místností
+
+### Před veřejnou betou
+- [ ] Okno se souhlasem se statistikami při prvním spuštění a stránka o soukromí
+- [ ] Záložní TURN server pro online hru přes mobilní data a školní sítě
 
 ### Hratelnost
 - [ ] Nový portrét Třídního učitele s křídou místo mobilu
