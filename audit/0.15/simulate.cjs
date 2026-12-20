@@ -6,7 +6,7 @@ const stub=`
 const SAVE={};let selMap='sidliste',selTier=1,selHero='kotlar';const SET={cam:1},window={};
 function sfx(){}function baseEnv(){}
 class Dummy{constructor(){this.userData={};this.position=this.rotation=this.scale=this.repeat=this;this.attributes={position:{count:0}};}set(){}setScalar(){}rotateX(){}rotateY(){}rotateZ(){}translate(){}computeVertexNormals(){}add(){}remove(){}traverse(){}dispose(){}clone(){return new Dummy();}}
-const THREE=new Proxy({},{get:()=>Dummy}),scene=new Dummy(),vcMat=new Dummy();
+const THREE=new Proxy({},{get:()=>Dummy}),scene=new Dummy(),vcMat=new Dummy(),flatCircle=new Dummy();
 const B=(s,p,c,x={})=>({s,p,c,...x}),buildModel=()=>new Dummy(),canvasTex=()=>new Dummy();
 `;
 // Fast collision broad-phase for simulation only. All candidates are kept in

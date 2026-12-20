@@ -32,6 +32,7 @@
 - [x] **v0.20**: sezónní hrdina Čert Bertík (jen o Vánocích za výhru na Vánočních trzích)
 - [x] **v0.21**: Čerta Bertíka nahradil Ježíšek (podpora, zvoneček, hlášky od autora)
 - [x] **v0.22** – výhradní zbraň a nový portrét Ježíška, 2 až 4 zbraně, nové ceny a odměny, vzhled Český granát
+- [x] **v0.23** – oprava zásahů Udice, viditelný vlasec, přitahování, plošná Vlečná síť, návnada, zpomalení a statistiky pasivních schopností
 - [x] GitHub Pages: https://lyk89.github.io/megaknedlik/
 
 ## Další kroky

@@ -2,6 +2,15 @@
 
 3D akční roguelike hra do prohlížeče ve stylu Megabonk a Vampire Survivors, s českou memovou tematikou. Běháš po sídlišti, útoky se spouští samy a přežíváš vlny holubů, revizorů, turistů a exekutorů. Vydrž, dokud nepřijde Pan Domácí.
 
+## Verze 0.23 – Rybář Pepa a Vlečná síť
+
+- **Udice** má viditelný vlasec. Háček správně zasáhne i malý cíl při nízké snímkové frekvenci. Když cíl zemře během letu, háček se pokusí najít jiného protivníka v dosahu.
+- Při přitažení se běžný nepřítel zastaví před překážkou nebo nejblíž 3,2 m od hráče či jeho spoluhráče. Na 2,5 s zpomalí o 45 %. Bossové zpomalí o 20 %, v PvP háček pouze zraní. Zpomalení funguje i na popelářské auto a jednotlivé účinky vyprší nezávisle.
+- **Nahazování** každých 10 s přitáhne skupinu k návnadě alespoň 6 m od Pepy. Pokud nemá koho chytit, zopakuje pokus za sekundu.
+- **Vlečná síť** vznikne z Udice na šesté úrovni a Magnetu. Vyšle až čtyři háčky před bonusy. První zásah rozvine jednu síť, která místo přitažení na 1,25 s znehybní okolní běžné nepřátele. Další síť je může zachytit nejdřív 2,5 s po první.
+- Souhrn poškození správně připisuje zásahy Domovnice a dopady Stěhováka jejich pasivním schopnostem. Počet míst na zbraně zůstává 2 až 4 včetně startovní zbraně.
+- Před společnou hrou všichni obnovte stránku. Testy udice a statistik spustíš příkazem `node tests/fishing-0.23.cjs`.
+
 ## Verze 0.22 – Ježíškův zvoneček a obchod
 
 - Ježíšek má nový malovaný portrét. Jen on může získat a používat Zvoneček a jeho evoluci Vánoční zvony. Spojenci nadále dostávají léčení.
@@ -125,7 +134,7 @@ Knedlíkov nad Labem pořádal Knedlíkovou slavnost, na které se příprava re
 
 Ve verzi 0.9 používá společné lobby Supabase Realtime (Presence pro přítomnost, Broadcast pro chat a pozvánky). Využívá existující URL projektu a veřejný klíč, nevyžaduje novou SQL tabulku. Supabase musí povolovat veřejné Realtime kanály. Chat obsahuje posledních 70 zpráv přijatých během aktuálního připojení a neukládá se do databáze. Jde o veřejnou komunikaci pod zvolenou přezdívkou, nikoli ověřený účet či moderovaný chat. Pokud Realtime není dostupné, lze dál použít soukromé hry.
 
-Samotné zápasy běží přes WebRTC (PeerJS) mezi prohlížeči. Hostitel simuluje zápas; při jeho odpojení zápas nebo skupina končí a ostatní se vrátí do veřejného lobby, pokud v něm byli. Od verze 0.11 hostitel vypočítává pohyb všech hráčů, klient posílá pouze směr a požadavky na skok/skluz. Pro společné 3D náměstí všichni obnovte hru na verzi 0.22. Používá vlastní místnosti PeerJS v9 a veřejné lobby v8, aby se nemísily verze s odlišným síťovým protokolem. GitHub Pages podporuje síťové spojení, některé náhledy v chatu ho mohou blokovat.
+Samotné zápasy běží přes WebRTC (PeerJS) mezi prohlížeči. Hostitel simuluje zápas; při jeho odpojení zápas nebo skupina končí a ostatní se vrátí do veřejného lobby, pokud v něm byli. Od verze 0.11 hostitel vypočítává pohyb všech hráčů, klient posílá pouze směr a požadavky na skok/skluz. Pro společné 3D náměstí všichni obnovte hru na verzi 0.23. Používá vlastní místnosti PeerJS v10 a veřejné lobby v9, aby se nemísily verze s odlišným síťovým protokolem. GitHub Pages podporuje síťové spojení, některé náhledy v chatu ho mohou blokovat.
 
 Otevři `index.html` v prohlížeči spolu se složkou `assets/`. Herní kód je v HTML, aktuální ilustrace hrdinů jsou v samostatných WebP souborech ve složce `assets/portraits-v0141/` a 3D knihovna Three.js se načítá z internetu.
 
