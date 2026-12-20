@@ -68,5 +68,5 @@ function page(name,hero='kotlar'){
  assert.equal(D.lobby.find(p=>p.name==='Eva').pose.x,9);
  D.hub.x=-8;D.sendHubPose(.25);await tick();assert.equal(E.lobby.find(p=>p.name==='Dana').pose.x,-8);
  E.leaveNet();D.leaveNet();
- console.log('PASS: 3 clients in one lobby; presence, escaped chat, invite, joining, ready, map reset, PvP start, independent second party, host disconnect and return to shared lobby.');
+ console.log('PASS: 3 clients in one lobby; presence, escaped chat, invite, joining, ready, map reset, PvP start, independent second party, host disconnect and return to shared lobby.');process.exit(0);
 })().catch(e=>{console.error(e);process.exit(1)});
