@@ -2,6 +2,14 @@
 
 3D akční roguelike hra do prohlížeče ve stylu Megabonk a Vampire Survivors, s českou memovou tematikou. Běháš po sídlišti, útoky se spouští samy a přežíváš vlny holubů, revizorů, turistů a exekutorů. Vydrž, dokud nepřijde Pan Domácí.
 
+## Verze 0.24 – osobní talenty a synergie
+
+- Každý z 22 hrdinů má vlastní sadu pěti talentů. Získané XP zůstávají a dříve přidělené body se převádějí podle pozice talentu. Přerozdělení je zdarma.
+- V sólu a kooperaci můžeš objevit 30 kombinací zbraní, předmětů a schopností. Zapojí se všech 33 zbraní. Karta se symbolem 🔗 předem ukáže, co nová zbraň odemkne. Synergie zachováš i po evoluci a nezabírají místo. V aréně jsou vypnuté.
+- Aktivní kombinace uvidíš v pauze. Objevené kombinace najdeš po zápase ve Statistikách. Bonusové zásahy mají vlastní řádek v souhrnu poškození.
+- [Přehled 110 talentů a 30 synergií](docs/TALENTY-A-SYNERGIE-0.24.md) · [Testy této verze](tests/synergies-0.24.cjs) spustíš příkazem `node tests/synergies-0.24.cjs`.
+- Před společnou hrou všichni obnovte stránku. Hostitel kontroluje stropy a rozpočet talentů podle XP, které hráčův prohlížeč pošle. Server pravost uloženého postupu neověřuje.
+
 ## Verze 0.23 – Rybář Pepa a Vlečná síť
 
 - **Udice** má viditelný vlasec. Háček správně zasáhne i malý cíl při nízké snímkové frekvenci. Když cíl zemře během letu, háček se pokusí najít jiného protivníka v dosahu.
@@ -134,7 +142,7 @@ Knedlíkov nad Labem pořádal Knedlíkovou slavnost, na které se příprava re
 
 Ve verzi 0.9 používá společné lobby Supabase Realtime (Presence pro přítomnost, Broadcast pro chat a pozvánky). Využívá existující URL projektu a veřejný klíč, nevyžaduje novou SQL tabulku. Supabase musí povolovat veřejné Realtime kanály. Chat obsahuje posledních 70 zpráv přijatých během aktuálního připojení a neukládá se do databáze. Jde o veřejnou komunikaci pod zvolenou přezdívkou, nikoli ověřený účet či moderovaný chat. Pokud Realtime není dostupné, lze dál použít soukromé hry.
 
-Samotné zápasy běží přes WebRTC (PeerJS) mezi prohlížeči. Hostitel simuluje zápas; při jeho odpojení zápas nebo skupina končí a ostatní se vrátí do veřejného lobby, pokud v něm byli. Od verze 0.11 hostitel vypočítává pohyb všech hráčů, klient posílá pouze směr a požadavky na skok/skluz. Pro společné 3D náměstí všichni obnovte hru na verzi 0.23. Používá vlastní místnosti PeerJS v10 a veřejné lobby v9, aby se nemísily verze s odlišným síťovým protokolem. GitHub Pages podporuje síťové spojení, některé náhledy v chatu ho mohou blokovat.
+Samotné zápasy běží přes WebRTC (PeerJS) mezi prohlížeči. Hostitel simuluje zápas; při jeho odpojení zápas nebo skupina končí a ostatní se vrátí do veřejného lobby, pokud v něm byli. Od verze 0.11 hostitel vypočítává pohyb všech hráčů, klient posílá pouze směr a požadavky na skok/skluz. Pro společné 3D náměstí všichni obnovte hru na verzi 0.24. Používá vlastní místnosti PeerJS v11 a veřejné lobby v10, aby se nemísily verze s odlišným síťovým protokolem. GitHub Pages podporuje síťové spojení, některé náhledy v chatu ho mohou blokovat.
 
 Otevři `index.html` v prohlížeči spolu se složkou `assets/`. Herní kód je v HTML, aktuální ilustrace hrdinů jsou v samostatných WebP souborech ve složce `assets/portraits-v0141/` a 3D knihovna Three.js se načítá z internetu.
 
@@ -265,8 +273,9 @@ await __game.simBatch({heroes:['adam','libso','misa','vrchni'], runs:3, seed:42}
 
 Strategie: `defensive`, `aggressive`, `balanced`. Pro měření útoku lze zvolit `immortal: true`. Stejné seedy slouží pro opakované porovnání verzí; výsledky zahrnují čas, zabití, úroveň, výhru, poškození bossům a utrpěné poškození. Dlouhé dávky mohou zatížit prohlížeč, nejprve zkus krátké testy. Jde o orientační burndown simulaci, ne náhradu lidských playtestů.
 
-### Strom dovedností
-Každý hrdina sbírá za hry XP hrdiny (za zabití, čas a výhru) a postupuje až na úroveň 10. Za každou úroveň dostane bod do dovedností: Síla, Výdrž, Tempo, Štěstí a Mistr zbraně (startovní zbraň začíná o úroveň výš). Strom otevřeš tlačítkem 🌳 na kartě hrdiny a body jdou kdykoliv vrátit.
+### Talenty hrdinů
+
+Za zabití, přežitý čas a výhru získává konkrétní hrdina XP. Na úroveň N potřebuješ celkem 40 × N² XP. V nabídce 🌳 Talenty na kartě hrdiny rozdělíš až deset bodů mezi pět talentů. První čtyři mají po třech stupních, poslední má dva. Pod talenty najdeš kombinace pro startovní zbraň hrdiny.
 
 ### Mazlíčci
 Pes Alík (větší dosah sbírání, od začátku), Kočka Micka (škrábe nepřátele, 10 her), Křeček Pepík (štěstí a zkušenosti, 20 truhel), Ochočený holub (nosí bankovky, 2 000 holubů). Vybírají se v menu pod mapami.

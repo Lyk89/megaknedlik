@@ -33,6 +33,7 @@
 - [x] **v0.21**: Čerta Bertíka nahradil Ježíšek (podpora, zvoneček, hlášky od autora)
 - [x] **v0.22** – výhradní zbraň a nový portrét Ježíška, 2 až 4 zbraně, nové ceny a odměny, vzhled Český granát
 - [x] **v0.23** – oprava zásahů Udice, viditelný vlasec, přitahování, plošná Vlečná síť, návnada, zpomalení a statistiky pasivních schopností
+- [x] **v0.24** – [110 osobních talentů pro 22 hrdinů a 30 synergií](docs/TALENTY-A-SYNERGIE-0.24.md), nápověda na kartách a sbírka kombinací
 - [x] GitHub Pages: https://lyk89.github.io/megaknedlik/
 
 ## Další kroky
@@ -52,7 +53,6 @@
 - [ ] Nový portrét Třídního učitele s křídou místo mobilu
 - [ ] Delší simulace na vyšších stupních obtížnosti a na ostatních mapách
 - [ ] Ozvučené hlášky hrdinů (nahrané hlasy)
-- [ ] Synergie zbraní (evoluce jako ve Vampire Survivors)
 
 ### Online co-op (peer-to-peer)
 - [ ] Předání role hostitele, když hostitel odejde
