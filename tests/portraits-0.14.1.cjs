@@ -4,7 +4,7 @@ const path = require('node:path');
 const crypto = require('node:crypto');
 const root = path.join(__dirname, '..');
 const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
-const heroes = JSON.parse(fs.readFileSync(path.join(root, 'audit/0.14.1/catalog.json'), 'utf8')).heroes.concat([{id:'bertik'}]); // 0.20: sezónní Čert Bertík
+const heroes = JSON.parse(fs.readFileSync(path.join(root, 'audit/0.14.1/catalog.json'), 'utf8')).heroes.concat([{id:'jezisek'}]); // sezónní Ježíšek
 const dir = path.join(root, 'assets/portraits-v0141');
 assert.equal(heroes.length,22);
 assert.deepEqual(fs.readdirSync(dir).sort(), heroes.map(h=>h.id+'.webp').sort());
