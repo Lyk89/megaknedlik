@@ -2,6 +2,14 @@
 
 3D akční roguelike hra do prohlížeče ve stylu Megabonk a Vampire Survivors, s českou memovou tematikou. Běháš po sídlišti, útoky se spouští samy a přežíváš vlny holubů, revizorů, turistů a exekutorů. Vydrž, dokud nepřijde Pan Domácí.
 
+## Verze 0.26 – Místní výtečníci
+
+Od 0:40 se ve vlnách objevují Koloběžkář, Vosa od limonády nebo Stánkař s párky. V 5:00 čeká na nádraží Posunovač, na školním hřišti Školník s klíči a na koupališti Král bomby. Sleduj odpočet pod životy bosse a uhni z vyznačené plochy.
+
+- [Bestiář a taktika pro všech šest nových protivníků](docs/BESTIAR-0.26.md) jsou dostupné také ve hře pod **Statistiky → Bestiář → Místní výtečníci**.
+- Sólo a parta mají nové vlny při stejném tempu. PvP si ponechává původní protivníky. Všech sedm map má stejné finální bossy a podmínky výhry jako dřív.
+- Před společnou hrou si všichni obnovte stránku. [Testy protivníků](tests/enemies-0.26.cjs) spustíš příkazem `node tests/enemies-0.26.cjs`.
+
 ## Verze 0.25 – Mistrovství hrdinů
 
 Na kartě hrdiny otevři **🏅 Mistrovství**. Každý z 22 hrdinů má 30 úrovní, dvě volitelné úpravy hlavní zbraně, alternativní speciální schopnost a vlastní titul. Na úrovních 5 a 30 získáš nové vzhledy. Na poslední úrovni navíc dostaneš zlatý portrét.
@@ -161,7 +169,7 @@ Knedlíkov nad Labem pořádal Knedlíkovou slavnost, na které se příprava re
 
 Ve verzi 0.9 používá společné lobby Supabase Realtime (Presence pro přítomnost, Broadcast pro chat a pozvánky). Využívá existující URL projektu a veřejný klíč, nevyžaduje novou SQL tabulku. Supabase musí povolovat veřejné Realtime kanály. Chat obsahuje posledních 70 zpráv přijatých během aktuálního připojení a neukládá se do databáze. Jde o veřejnou komunikaci pod zvolenou přezdívkou, nikoli ověřený účet či moderovaný chat. Pokud Realtime není dostupné, lze dál použít soukromé hry.
 
-Samotné zápasy běží přes WebRTC (PeerJS) mezi prohlížeči. Hostitel simuluje zápas; při jeho odpojení zápas nebo skupina končí a ostatní se vrátí do veřejného lobby, pokud v něm byli. Od verze 0.11 hostitel vypočítává pohyb všech hráčů, klient posílá pouze směr a požadavky na skok/skluz. Pro společné 3D náměstí všichni obnovte hru na verzi 0.25. Používá vlastní místnosti PeerJS v12 a veřejné lobby v11, aby se nemísily verze s odlišným síťovým protokolem. GitHub Pages podporuje síťové spojení, některé náhledy v chatu ho mohou blokovat.
+Samotné zápasy běží přes WebRTC (PeerJS) mezi prohlížeči. Hostitel simuluje zápas; při jeho odpojení zápas nebo skupina končí a ostatní se vrátí do veřejného lobby, pokud v něm byli. Od verze 0.11 hostitel vypočítává pohyb všech hráčů, klient posílá pouze směr a požadavky na skok/skluz. Pro společné 3D náměstí všichni obnovte hru na verzi 0.26. Používá vlastní místnosti PeerJS v13 a veřejné lobby v12, aby se nemísily verze s odlišným síťovým protokolem. GitHub Pages podporuje síťové spojení, některé náhledy v chatu ho mohou blokovat.
 
 Otevři `index.html` v prohlížeči spolu se složkou `assets/`. Herní kód je v HTML, aktuální ilustrace hrdinů jsou v samostatných WebP souborech ve složce `assets/portraits-v0141/` a 3D knihovna Three.js se načítá z internetu.
 

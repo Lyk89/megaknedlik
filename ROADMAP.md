@@ -37,9 +37,17 @@
 - [x] **v0.24.1** – Král laviček má devět českých hlášek, vlastní hlasitost a přehrávač v nastavení
 - [x] **v0.24.2** – český dabing všech 22 hrdinů a výběr ze 198 hlášek v nastavení
 - [x] **v0.25** – [Mistrovství hrdinů](docs/MISTROVSTVI-0.25.md), 30 úrovní, 44 voleb úprav zbraní, 22 alternativních schopností, tituly, vzhledy Vltava a Koruna sídliště, zlaté portréty
+- [x] **v0.26** – [Místní výtečníci](docs/BESTIAR-0.26.md), tři noví běžní protivníci, tři mapoví bossové, odpočet plošných útoků a rady v bestiáři
 - [x] GitHub Pages: https://lyk89.github.io/megaknedlik/
 
 ## Další kroky
+
+Předběžný plán verzí
+
+- [ ] **v0.27** – rozšíření výzev
+- [ ] **v0.28** – mapa českého nákupního centra
+- [ ] **v0.29** – vlastní server pro multiplayer
+- [ ] **v0.30** – veřejná beta
 
 ### Varianta 3: vlastní server na Orange Pi
 - [ ] Node.js server s WebSockety (svět počítá server, ne prohlížeč hostitele)
