@@ -61,6 +61,10 @@ input{font:600 16px Rubik,sans-serif;min-height:44px;padding:8px 12px;border-rad
 .tag.rival{color:#ff6b6b}
 .skins{display:flex;gap:6px;flex-wrap:wrap}.skb{min-height:34px;min-width:40px;padding:4px 8px;background:#11152e;color:#fff;border:2px solid #000;font-size:16px}
 .skb.sel{background:var(--yel)}.skb.lk{opacity:.45}
+#settings{align-items:flex-start}#settings .box{margin-block:auto}
+#dubPanel{background:#242d50;border:1px solid #495581;border-radius:12px;padding:4px 12px 12px;margin:6px 0}
+#dubPanel>div{display:flex;align-items:center;gap:8px;margin-top:8px}
+#dubPanel select{flex:1;min-width:0;width:0}#dubPanel button{font-size:15px;padding:8px 12px;min-height:40px}
 #settings label{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.12);text-align:left;font-weight:600}
 #settings input[type=range]{width:min(220px,45vw);min-height:30px;padding:0}#settings input[type=checkbox]{width:24px;height:24px;min-height:0}
 #settings select{font:600 16px Rubik;min-height:40px;border-radius:10px;border:3px solid #000;padding:4px 8px}
@@ -78,7 +82,7 @@ kbd{background:#000;border-radius:5px;padding:1px 6px;font:700 13px Rubik}
 <div id="menu">
   <h1>MEGAKNEDLÍK</h1>
   <div class="sub">Survivors po česku: přežij sídliště, chaty, nádraží, tržnici, školu i koupaliště.</div>
-  <div class="note">Verze 0.24 · Legendy českého sídliště</div><div id="netStatus" class="net wait">⏳ Připojuji databázi…</div><div class="note">Knedlíkov nad Labem: slavnost obřího knedlíku skončila katastrofou. Holubi rostou, ulicemi vládne Pan Domácí. Sejděte se na náměstí a zachraňte město.</div>
+  <div class="note">Verze 0.24.1 · Legendy českého sídliště</div><div id="netStatus" class="net wait">⏳ Připojuji databázi…</div><div class="note">Knedlíkov nad Labem: slavnost obřího knedlíku skončila katastrofou. Holubi rostou, ulicemi vládne Pan Domácí. Sejděte se na náměstí a zachraňte město.</div>
   <div id="bar">
     <label>Jméno <input id="nameIn" maxlength="16" placeholder="Tvoje jméno" autocomplete="nickname"></label>
     <span class="sel">Hrdina: <b id="selName"></b></span>
@@ -356,6 +360,8 @@ tr.me td{background:rgba(255,212,0,.18)}
 <div id="settings" class="modal hidden"><div class="box" style="max-width:520px"><h2>⚙️ NASTAVENÍ</h2>
   <label>🎵 Hudba <input id="setMusic" type="range" min="0" max="1" step="0.05"></label>
   <label>🔊 Zvuky <input id="setSfx" type="range" min="0" max="1" step="0.05"></label>
+  <div id="dubPanel"><label>🎙️ Dabing Krále laviček <input id="setDub" type="range" min="0" max="1" step="0.05"></label>
+    <div><select id="dubLine" aria-label="Hláška Krále laviček"></select><button id="dubTest" type="button">▶ Přehrát</button></div></div>
   <label>🖥️ Kvalita grafiky <select id="setQuality"><option value="low">Nízká (rychlejší)</option><option value="mid">Střední</option><option value="high">Vysoká</option></select></label>
   <label><input type="checkbox" id="setShadows"> 🌗 Skutečné stíny (při vysoké kvalitě)</label>
   <label><input type="checkbox" id="setAutoRes"> ⚡ Automaticky snížit rozlišení, když hra laguje</label>
@@ -366,7 +372,7 @@ tr.me td{background:rgba(255,212,0,.18)}
   <label>✨ Částice <input id="setParts" type="checkbox"></label>
   <label>💥 Čísla poškození <input id="setDmg" type="checkbox"></label>
   <label>🗺️ Minimapa <input id="setMini" type="checkbox"></label>
-  <label>🗣️ Hlášky nahlas (čte prohlížeč) <input id="setVoice" type="checkbox"></label>
+  <label>🗣️ Ostatní hrdinové (čte prohlížeč) <input id="setVoice" type="checkbox"></label>
   <div class="row" style="margin-top:14px"><button id="setClose">Hotovo</button></div></div></div>
 <div id="tut" class="modal hidden"><div class="box" style="max-width:560px"><div id="tutBody"></div><div class="row"><button id="tutNext">Další →</button><button id="tutSkip" class="btn2">Přeskočit</button></div></div></div>
 <div id="bug" class="modal hidden"><div class="box" style="max-width:560px"><h2>🐞 NAHLÁSIT CHYBU</h2>
@@ -407,11 +413,127 @@ const fmt=t=>String(Math.floor(t/60)).padStart(2,'0')+':'+String(Math.floor(t%60
 /* ================= ZVUK ================= */
 let AC=null,muted=false,sfxBus=null,musBus=null;
 const SET_KEY='megaknedlik-settings';
-const SET=Object.assign({music:0.5,sfx:0.8,quality:'mid',cam:1,dmgNums:true,minimap:true,voice:false,particles:true,autoRes:true,fps:false,shadows:true,camDist:14,telemetry:true,chatFilter:true},(()=>{try{return JSON.parse(localStorage.getItem(SET_KEY)||'{}')||{};}catch(e){return{};}})());
+const SET=Object.assign({music:0.5,sfx:0.8,dub:0.8,quality:'mid',cam:1,dmgNums:true,minimap:true,voice:false,particles:true,autoRes:true,fps:false,shadows:true,camDist:14,telemetry:true,chatFilter:true},(()=>{try{return JSON.parse(localStorage.getItem(SET_KEY)||'{}')||{};}catch(e){return{};}})());
 function saveSet(){try{localStorage.setItem(SET_KEY,JSON.stringify(SET));}catch(e){}applyVolumes();}
-function applyVolumes(){if(sfxBus)sfxBus.gain.value=muted?0:SET.sfx;if(musBus)musBus.gain.value=muted?0:SET.music*0.35;}
+function applyVolumes(){if(sfxBus)sfxBus.gain.value=muted?0:SET.sfx;kingDub.sync();}
 function ensureAudio(){if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)();sfxBus=AC.createGain();musBus=AC.createGain();sfxBus.connect(AC.destination);musBus.connect(AC.destination);applyVolumes();}catch(e){}}
   if(AC&&AC.state==='suspended')AC.resume().catch(()=>{});}
+/* Král laviček · one decoded local MP3, nine cuts in the pauses between lines.
+   Speech is a local presentation effect. No timers or files enter the simulation. */
+const KING_LINES={
+  start:[0,2.20,'Já tu nespím. Já držím místo.'],
+  bench:[2.20,3.72,'Tahle lavička je moje!'],
+  find:[3.84,5.08,'To se ještě bude hodit!'],
+  change:[5.08,6.24,'Nemáš pár drobnejch?'],
+  hurt:[6.24,8.65,'Bacha na ty flašky! Ty jsou vratný!'],
+  cart:[8.65,11.35,'Vozík je můj! Mám v něm desetikorunu!'],
+  boss:[11.35,13.93,'Takovej velkej chlap… a taky nemá kam jít.'],
+  lobby:[13.93,18.14,'Klidně si sedni. Ale tu igelitku nech. Ta tu bydlí dýl než ty.'],
+  win:[18.14,20.23,'Tak. A teď bych si konečně sednul.']
+};
+const kingDub=(()=>{
+  let bank=null,bus=null,source=null,request=0,pending=false,quietUntil=0,retryAt=0;
+  let previous=null,won=false,active=null;
+  const repeats=new Map();
+  function volume(){
+    if(bus)bus.gain.value=muted?0:SET.dub*1.65;
+    if(musBus)musBus.gain.value=muted?0:SET.music*(source ? .17 : .35);
+  }
+  function stop(){
+    ++request;pending=false;active=null;
+    if(source){
+      source.onended=null;
+      try{source.stop();}catch{}
+      source.disconnect();source=null;
+    }
+    volume();
+  }
+  function reset(){
+    stop();quietUntil=0;repeats.clear();previous=null;won=false;
+  }
+  function load(){
+    if(!bank)bank=fetch('assets/voice/kral-lavicek-cs.mp3').then(r=>{
+      if(!r.ok)throw Error('Dabing '+r.status);
+      return r.arrayBuffer();
+    }).then(bytes=>AC.decodeAudioData(bytes)).then(buf=>{
+      if(buf.duration<KING_LINES.win[1])throw Error('Neúplná nahrávka');
+      return buf;
+    }).catch(err=>{bank=null;retryAt=performance.now()+30000;throw err;});
+    return bank;
+  }
+  function show(id){
+    const o=VP.get(myId);
+    if(state!=='play'||o?.hero!=='kotlar')return;
+    const [from,to,text]=KING_LINES[id];
+    o.bub.textContent=text;o.bub.style.opacity=1;o.bubT=Math.max(2.4,to-from);
+  }
+  async function play(id,preview=false){
+    const [from,to]=KING_LINES[id],now=performance.now();
+    const priority=preview||id==='win'||id==='boss';
+    if(document.hidden)return;
+    if(!priority&&(pending||source||now<quietUntil||now<(repeats.get(id)||0)))return;
+    if(muted||!SET.dub){
+      if(preview)toast(muted?'Nejdřív zapni zvuk klávesou M.':'Zvyš hlasitost dabingu.');
+      return;
+    }
+    if(!preview&&now<retryAt)return;
+    stop();
+    const ticket=request;pending=true;active=id;
+    try{
+      ensureAudio();
+      if(!AC)throw Error('AudioContext');
+      if(!bus){bus=AC.createGain();bus.connect(AC.destination);}
+      const [buffer]=await Promise.all([load(),AC.state==='suspended'?AC.resume():null]);
+      if(ticket!==request)return;
+      pending=false;
+      if(document.hidden||muted||!SET.dub||AC.state!=='running'||(!preview&&performance.now()-now>4500))return;
+      const node=AC.createBufferSource();
+      node.buffer=buffer;node.connect(bus);source=node;volume();
+      node.onended=()=>{
+        node.disconnect();
+        if(source===node){source=null;active=null;volume();}
+      };
+      node.start(0,from,to-from);
+      if(!preview){
+        const t=performance.now();
+        quietUntil=t+5000;
+        repeats.set(id,t+({cart:26000,hurt:36000,find:22000,bench:30000,change:30000}[id]||0));
+        show(id);
+      }
+    }catch{
+      if(ticket!==request)return;
+      stop();
+      if(preview)toast('Nahrávku se nepodařilo přehrát. Zkus obnovit stránku.');
+    }
+  }
+  function speech(text){
+    const id=(text===KING_LINES.cart[2]||text==='Vozík je můj!')?'cart':text===KING_LINES.bench[2]?'bench':text===KING_LINES.change[2]?'change':null;
+    if(id)play(id);
+  }
+  function update(me,S){
+    if(me[1]!=='kotlar')return;
+    const last=previous;
+    previous={hp:me[6],chests:me[20],boss:S.B?.[0]};
+    if(me[11]&8){if(!last||last.hp>0)stop();return;}
+    if(S.wn&&!won){won=true;play('win');}
+    else if(S.B&&S.B[0]!==last?.boss)play('boss');
+    else if(!last)play('start');
+    else if(me[20]>last.chests)play('find');
+    else if(me[6]<last.hp)play('hurt');
+  }
+  function end(hero,victory){
+    if(hero==='kotlar'&&victory){
+      if(!won){won=true;play('win');}
+      else if(active!=='win')stop();
+    }else stop();
+  }
+  function sync(){
+    if(muted||!SET.dub)stop();else volume();
+  }
+  return {play,speech,update,reset,stop,sync,end};
+})();
+document.addEventListener('visibilitychange',()=>{if(document.hidden)kingDub.stop();});
+
 /* Originální instrumentální rock: power akordy, baskytara, bicí a střídající se riffy.
    Osminky jsou děleny na dvě šestnáctiny. Hudba nezávisí na herní simulaci. */
 const NOTE=n=>440*Math.pow(2,(n-69)/12);
@@ -903,7 +1025,7 @@ function makeHeroMesh(id,skin){
 
 const HEROES=[
   {id:'kotlar',name:'Král laviček',role:'Sídliště',weapon:'tezka_taska',desc:'Tři vrstvy oblečení: +4 brnění, +25 % životů. Každých 10 s vyšle vozík k nejbližšímu nepříteli.',
-   quotes:['To se ještě bude hodit!','Tahle lavička je moje!','Nemáš pár drobnejch?','Vozík je můj, mám v něm desetikorunu!'],mods:p=>{p.armor+=4;p.maxHp*=1.25;p.hp=p.maxHp;}},
+   quotes:['Tahle lavička je moje!','Nemáš pár drobnejch?'],mods:p=>{p.armor+=4;p.maxHp*=1.25;p.hp=p.maxHp;}},
   {id:'frantisek',name:'Předseda SVJ',role:'SVJ',weapon:'zapis',desc:'Všechno vidí, všechno ví. +25 % zkušeností a +5 % kritických zásahů.',
    quotes:['Svolávám mimořádnou schůzi!','To půjde z fondu oprav.','Bod čtyři: různé.','Kdo je pro? Kdo je proti?','Zapište to do zápisu!'],mods:p=>{p.goldMult+=0.25;p.allowance+=1;p.crit+=0.05;p.maxHp*=1.2;p.hp=p.maxHp;p.armor+=1;}},
   {id:'babicka',name:'Babička Knedlíková',role:'Babička',weapon:'valecek',desc:'Nikoho nenechá odejít hladového. +40 % životů a regenerace 1 HP/s.',
@@ -2902,7 +3024,7 @@ function simUpdate(dt){
           enemiesIn((P.x+tx)/2,(P.z+tz)/2,L/2+1.5,e=>{const ex=e.x-P.x,ez=e.z-P.z,al=ex*ux+ez*uz,pe=Math.abs(ex*uz-ez*ux);if(al>-0.5&&al<L+1&&pe<1.4+e.r)hurtEnemy(e,12+2*P.level,ux,uz,6,P);});
           enemiesIn(tx,tz,3.5*P.area,e=>{const ex=e.x-tx,ez=e.z-tz,ed=Math.hypot(ex,ez)||1;hurtEnemy(e,18+3*P.level,ex/ed,ez/ed,12,P);});
           emit({k:'jet',x:r2(P.x),z:r2(P.z),dx:r2(ux),dz:r2(uz),l:r2(L),w:2.4});emit({k:'ring',x:r2(tx),z:r2(tz),r:r2(3.5*P.area),c:0xe8c169});say(P,'Sokolský výpad!');emit({k:'s',n:'bonk'});}else P.specT=1;}
-      else if(h==='kotlar'){P.specT=10;aimedVehicle(P,'cart');say(P,'Vozík je můj!');emit({k:'s',n:'horn'});}
+      else if(h==='kotlar'){P.specT=10;aimedVehicle(P,'cart');say(P,'Vozík je můj! Mám v něm desetikorunu!');emit({k:'s',n:'horn'});}
       else if(h==='jarda'){P.specT=16;homeRepair(P);}
       else if(h==='frantisek'){P.specT=30;nearAllies(P,9,q=>q.reportUntil=Math.max(q.reportUntil||0,G.time+8+(talent.meeting||0)));if(P.rerolls<3)P.rerolls++;say(P,'Mimořádná schůze!');emit({k:'ring',x:r2(P.x),z:r2(P.z),r:9,c:0xe9db95});}
       else if(h==='babicka'){P.specT=20;const R=5*P.area+(talent.table||0);if(talent.lunchShield)nearAllies(P,R,q=>grantShield(q,talent.lunchShield,6));addZone(P,'obed',P.x,P.z,R,6+(talent.lunch||0),0.5,0,0,.4,{heal:P.maxHp*(G.pvp?.01:.02)});say(P,'Nedělní oběd!');emit({k:'ring',x:r2(P.x),z:r2(P.z),r:r2(R),c:0x95e3a8});}
@@ -3641,7 +3763,9 @@ function itemPop(it){const rr=RAR[it.r]||RAR[0],el=$('loot');el.style.setPropert
 function lootPop(r,t){const rr=RAR[r]||RAR[0],el=$('loot');el.style.setProperty('--rc',rr.color);el.querySelector('b').textContent=rr.name.toUpperCase()+' VYLEPŠENÍ';el.querySelector('span').textContent=t;el.style.opacity=1;lootT=r>=2?3.2:2.2;}
 function banner(t,dur){const b=$('banner');b.textContent=t;b.style.opacity=1;bannerT=dur||3;}
 function sayView(pid,t){const o=VP.get(pid);if(!o)return;
-  if(SET.voice&&pid===myId&&window.speechSynthesis){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='cs-CZ';u.rate=1.1;speechSynthesis.speak(u);}catch(e){}}o.bub.textContent=t;o.bub.style.opacity=1;o.bubT=2.4;}
+  if(o.hero==='kotlar'){
+    if(pid===myId)kingDub.speech(t);
+  }else if(SET.voice&&!muted&&pid===myId&&window.speechSynthesis){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='cs-CZ';u.rate=1.1;speechSynthesis.speak(u);}catch(e){}}o.bub.textContent=t;o.bub.style.opacity=1;o.bubT=2.4;}
 /* částice: jiskry při zásahu a kousky při smrti */
 const PN=700,partPos=new Float32Array(PN*3),partCol=new Float32Array(PN*3),partVel=new Float32Array(PN*3),partLife=new Float32Array(PN);let partI=0;
 const partGeo=new THREE.BufferGeometry();partGeo.setAttribute('position',new THREE.BufferAttribute(partPos,3));partGeo.setAttribute('color',new THREE.BufferAttribute(partCol,3));
@@ -3845,6 +3969,7 @@ function drawMinimap(S,dt){
 let invKey='';
 function hud(S){
   const me=S.P.find(q=>q[0]===myId);if(!me)return;
+  kingDub.update(me,S);
   $('timer').textContent=fmt(S.tm);$('kills').textContent='💀 '+S.k;$('gold').textContent='💵 '+(me[21]|0);
   $('hpfill').style.width=(me[6]/me[7]*100)+'%';$('hptext').textContent=me[6]+' / '+me[7]+((me[11]&8)?' · padl jsi, čekej na oživení':'');
   $('xpfill').style.width=Math.min(100,me[9]/me[10]*100)+'%';$('lvtext').textContent='Úroveň '+me[8];
@@ -3868,7 +3993,7 @@ function dropHubAvatar(o){scene.remove(o.g);scene.remove(o.sh);o.tag.remove();o.
 function clearHub(){for(const o of hubViews.values())dropHubAvatar(o);hubViews.clear();hub.near=null;hub.lastSent=null;$('touchUI').classList.remove('hub');$('hubPrompt').classList.add('hidden');}
 function initHub(){
   if(curMap?.id!=='hub'){
-    clearHub();buildWorld('hub',4242);applyEnv(null,1);rain.visible=false;
+    clearHub();buildWorld('hub',4242);if(selHero==='kotlar')kingDub.play('lobby');applyEnv(null,1);rain.visible=false;
     const a=rand(0,Math.PI*2);hub.x=Math.sin(a)*1.8;hub.z=12+Math.cos(a)*1.8;hub.y=hub.vy=0;hub.face=Math.PI;hub.moving=false;hub.sendIn=0;yaw=0;
   }
 }
@@ -3958,12 +4083,12 @@ function tickHub(dt){hubMovement(dt);sendHubPose(dt);updateHubAvatars(dt);}
 let selHero='kotlar',selMap='sidliste',selTier=1,lastChoices=null;
 const myName=()=>cleanName($('nameIn').value);
 function toast(m){const t=$('toast');t.textContent=m;t.classList.remove('hidden');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.add('hidden'),5000);}
-function hideAll(){resetInput();inputFrozen=false;['menu','lobby','levelup','pause','over','board','hud','shop','statsM','settings','tut','cloud','perkM'].forEach(i=>$(i).classList.add('hidden'));uiChoice=false;paused=false;}
+function hideAll(){kingDub.reset();resetInput();inputFrozen=false;['menu','lobby','levelup','pause','over','board','hud','shop','statsM','settings','tut','cloud','perkM'].forEach(i=>$(i).classList.add('hidden'));uiChoice=false;paused=false;}
 function enterPlay(){camT.fresh=true;hideAll();clearView();clearHub();invKey='';$('touchUI').classList.toggle('hidden',!IS_TOUCH);ensureAudio();setMusic(curMap?curMap.id:'sidliste',true);$('hud').classList.remove('hidden');$('help').textContent=MODE==='solo'?'Mezerník 2× = dvojskok · P pauza · M zvuk':'Mezerník 2× = dvojskok · při výběru vylepšení se hra všem zastaví · stůj u padlého kámoše 3 s a oživíš ho · M zvuk';}
 function toMenu(){clearHub();G=null;LP=null;MODE='solo';myId='p0';state='menu';$('touchUI').classList.add('hidden');setMusic('sidliste',false);hideAll();clearView();applyEnv(null,1);buildWorld(selMap,4242);renderMenu();$('menu').classList.remove('hidden');}
 function startSolo(hero){if(!SIM_RUNNING)setTimeout(()=>typeof track==='function'&&track('run_start',{map:selMap,tier:selTier,hero:selHero,mode:'solo',pet:SAVE.petSel}),0);if(hero)selHero=hero;if(!heroUnlocked(selHero))selHero='kotlar';if(!MAP_BY_ID[selMap]||!mapUnlocked(selMap))selMap='sidliste';if(SOC.active)leavePartyNet();else leaveNet();MODE='solo';myId='p0';
   if(!tierUnlocked(selMap,selTier))selTier=1;buildWorld(selMap,(Math.random()*1e9)|0);newGame([{id:'p0',name:myName(),hero:selHero,meta:myMeta(),skin:mySkin()}],selMap,selTier);state='play';enterPlay();publishSocial();
-  emit({k:'ban',t:'PŘEŽIJ: '+MAP_BY_ID[selMap].name.toUpperCase()+'!',d:2});say(G.players[0],G.players[0].hero.quotes[0]);}
+  emit({k:'ban',t:'PŘEŽIJ: '+MAP_BY_ID[selMap].name.toUpperCase()+'!',d:2});if(selHero!=='kotlar')say(G.players[0],G.players[0].hero.quotes[0]);}
 function partyCanStart(){
   return MODE==='host'&&partyOnline&&state==='lobby'&&lobby.length>=(selPvp||partyPublic?2:1)&&lobby.every(q=>q.ready);
 }
@@ -4070,6 +4195,7 @@ $('rerollBtn').onclick=reroll;
 let lastOver=null;
 let lastAllSt=null;
 function showOver(win,tm,st,mode){
+  kingDub.end(st.h,st.pv?st.pw:win);
   $('touchUI').classList.add('hidden');
   setMusic('sidliste',false);
   resetInput();state='over';uiChoice=false;['hud','levelup','pause'].forEach(i=>$(i).classList.add('hidden'));
@@ -4178,7 +4304,7 @@ const PEND_KEY='megaknedlik-pending';
    Hráč je může vypnout v nastavení. Tabulka public.events má povolený jen zápis, číst ji může jen správce. */
 const ANON_KEY='megaknedlik-anon';
 const anonId=(()=>{try{let v=localStorage.getItem(ANON_KEY);if(!v){v=(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2));localStorage.setItem(ANON_KEY,v);}return v;}catch(e){return'x';}})();
-const SESSION=Math.random().toString(36).slice(2,10);const GAME_VER='0.24';let evQueue=[],evTimer=0;
+const SESSION=Math.random().toString(36).slice(2,10);const GAME_VER='0.24.1';let evQueue=[],evTimer=0;
 function track(type,data){if(SIM_RUNNING||!online()||SET.telemetry===false)return;
   evQueue.push({anon_id:anonId,session:SESSION,type,ver:GAME_VER,name:(myName&&myName()||'').slice(0,16),data:data||{}});if(evQueue.length>30)evQueue=evQueue.slice(-30);clearTimeout(evTimer);evTimer=setTimeout(flushEvents,type==='run_end'?200:4000);}
 async function flushEvents(){if(!evQueue.length)return;const b=evQueue;evQueue=[];
@@ -4437,7 +4563,11 @@ function renderStats(){
   <h3>Výhry hrdinů</h3><div class="grid">${HEROES.map(h=>`<div>${esc(h.name)}<b>${SAVE.hw[h.id]|0}</b></div>`).join('')}</div>`;
 }
 /* ---- nastavení ---- */
+for(const [id,line] of Object.entries(KING_LINES))$('dubLine').add(new Option(line[2],id));
+$('dubTest').onclick=()=>kingDub.play($('dubLine').value,true);
+$('setDub').oninput=()=>{SET.dub=+$('setDub').value;saveSet();};
 function renderSettings(){
+  $('setDub').value=SET.dub;
   $('setTele').checked=SET.telemetry!==false;$('setFilter').checked=SET.chatFilter!==false;$('setAutoRes').checked=SET.autoRes!==false;$('setFps').checked=!!SET.fps;$('setShadows').checked=SET.shadows!==false;
   $('setMusic').value=SET.music;$('setSfx').value=SET.sfx;$('setQuality').value=SET.quality;$('setCam').value=SET.cam;
   $('setDmg').checked=SET.dmgNums;$('setMini').checked=SET.minimap;$('setVoice').checked=SET.voice;$('setParts').checked=SET.particles;
@@ -4448,7 +4578,7 @@ function readSettings(){const oldQ=SET.quality;SET.telemetry=$('setTele').checke
 for(const id of['setMusic','setSfx','setQuality','setCam','setDmg','setMini','setVoice','setParts','setAutoRes','setFps','setShadows','setTele','setFilter'])$(id).addEventListener('change',readSettings);
 for(const id of['setMusic','setSfx'])$(id).addEventListener('input',readSettings);
 $('setBtn').onclick=$('pauseSetBtn').onclick=()=>{ensureAudio();renderSettings();$('settings').classList.remove('hidden');};
-$('setClose').onclick=()=>{$('settings').classList.add('hidden');};
+$('setClose').onclick=()=>{kingDub.stop();$('settings').classList.add('hidden');};
 /* ---- návod ---- */
 const TUT=[
   ['🏃','Pohyb','<b>WASD</b> nebo šipky. <b>Mezerník</b> = skok, zmáčkni 2× pro dvojskok. <b>Shift</b> = skluz. Kameru otáčíš tahem myši nebo <b>Q/E</b>.'],
