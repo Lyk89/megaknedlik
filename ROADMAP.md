@@ -36,6 +36,7 @@
 - [x] **v0.24** – [110 osobních talentů pro 22 hrdinů a 30 synergií](docs/TALENTY-A-SYNERGIE-0.24.md), nápověda na kartách a sbírka kombinací
 - [x] **v0.24.1** – Král laviček má devět českých hlášek, vlastní hlasitost a přehrávač v nastavení
 - [x] **v0.24.2** – český dabing všech 22 hrdinů a výběr ze 198 hlášek v nastavení
+- [x] **v0.25** – [Mistrovství hrdinů](docs/MISTROVSTVI-0.25.md), 30 úrovní, 44 voleb úprav zbraní, 22 alternativních schopností, tituly, vzhledy Vltava a Koruna sídliště, zlaté portréty
 - [x] GitHub Pages: https://lyk89.github.io/megaknedlik/
 
 ## Další kroky
