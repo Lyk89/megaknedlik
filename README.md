@@ -2,6 +2,13 @@
 
 3D akční roguelike hra do prohlížeče ve stylu Megabonk a Vampire Survivors, s českou memovou tematikou. Běháš po sídlišti, útoky se spouští samy a přežíváš vlny holubů, revizorů, turistů a exekutorů. Vydrž, dokud nepřijde Pan Domácí.
 
+## Verze 0.22 – Ježíškův zvoneček a obchod
+
+- Ježíšek má nový malovaný portrét. Jen on může získat a používat Zvoneček a jeho evoluci Vánoční zvony. Spojenci nadále dostávají léčení.
+- Každý hrdina začíná se dvěma místy na zbraně. První zabírá jeho startovní zbraň. Třetí místo stojí 600 🥟, čtvrté 1 800 🥟. Nákup platí pro všechny postavy. Dosavadní úrovně vylepšení a peníze zůstávají.
+- Trvalá vylepšení stojí celkem 15 955 🥟. Po jejich dokončení se v obchodě zpřístupní vzhled Český granát pro vybraného hrdinu za 3 000 🥟.
+- Před společnou hrou obnovte stránku u všech hráčů. Kontrolu zbraní, nákupů a odměn spustíš příkazem `node tests/progression-0.22.cjs`.
+
 ## Verze 0.21 – sezónní hrdina Ježíšek 🎄
 
 - **Ježíšek** (podpora) nahrazuje Čerta Bertíka. Je to malý andílek se zvonečkem.
@@ -118,7 +125,7 @@ Knedlíkov nad Labem pořádal Knedlíkovou slavnost, na které se příprava re
 
 Ve verzi 0.9 používá společné lobby Supabase Realtime (Presence pro přítomnost, Broadcast pro chat a pozvánky). Využívá existující URL projektu a veřejný klíč, nevyžaduje novou SQL tabulku. Supabase musí povolovat veřejné Realtime kanály. Chat obsahuje posledních 70 zpráv přijatých během aktuálního připojení a neukládá se do databáze. Jde o veřejnou komunikaci pod zvolenou přezdívkou, nikoli ověřený účet či moderovaný chat. Pokud Realtime není dostupné, lze dál použít soukromé hry.
 
-Samotné zápasy běží přes WebRTC (PeerJS) mezi prohlížeči. Hostitel simuluje zápas; při jeho odpojení zápas nebo skupina končí a ostatní se vrátí do veřejného lobby, pokud v něm byli. Od verze 0.11 hostitel vypočítává pohyb všech hráčů, klient posílá pouze směr a požadavky na skok/skluz. Pro společné 3D náměstí všichni obnovte hru na verzi 0.14.1. Používá vlastní místnosti PeerJS v7 a veřejné lobby v6, aby se nemísily verze s odlišným síťovým protokolem. GitHub Pages podporuje síťové spojení, některé náhledy v chatu ho mohou blokovat.
+Samotné zápasy běží přes WebRTC (PeerJS) mezi prohlížeči. Hostitel simuluje zápas; při jeho odpojení zápas nebo skupina končí a ostatní se vrátí do veřejného lobby, pokud v něm byli. Od verze 0.11 hostitel vypočítává pohyb všech hráčů, klient posílá pouze směr a požadavky na skok/skluz. Pro společné 3D náměstí všichni obnovte hru na verzi 0.22. Používá vlastní místnosti PeerJS v9 a veřejné lobby v8, aby se nemísily verze s odlišným síťovým protokolem. GitHub Pages podporuje síťové spojení, některé náhledy v chatu ho mohou blokovat.
 
 Otevři `index.html` v prohlížeči spolu se složkou `assets/`. Herní kód je v HTML, aktuální ilustrace hrdinů jsou v samostatných WebP souborech ve složce `assets/portraits-v0141/` a 3D knihovna Three.js se načítá z internetu.
 
@@ -134,7 +141,7 @@ Otevři `index.html` v prohlížeči spolu se složkou `assets/`. Herní kód je
 
 ## Hrdinové
 
-Na začátku jsou odemčení 4 hrdinové, ostatní se odemykají výzvami nebo za 250 🥟 zlatých knedlíků.
+Čtyři hrdinové jsou dostupní od začátku. Další odemkneš výzvami nebo za 250 🥟. Sezónního Ježíška lze získat jen výhrou na Vánočních trzích v prosinci nebo lednu.
 
 | Hrdina | Class | Zbraň | Odemčení |
 |---|---|---|---|
@@ -294,7 +301,7 @@ Holub, revizor, turista, exekutor, kuna (rychlá), pes bez vodítka (skáče), d
 - **💵 Bankovky** padají z nepřátel, elit, bossů a popelnic. Platí se jimi **🧰 truhly** na mapě (každá další je dražší), automat a kiosek.
 - **Předměty z truhel** (23 druhů podle vzácnosti), např. Kreditka, Energy drink, Kaktus z okna, Teflonová pánev, Kanystr, Svatý obrázek, Zlatý knedlík.
 - **🔆 Nabíjecí svatyně:** stůj v kruhu 6 s a vyber si 1 ze 3 vylepšení statů.
-- **Omezené sloty:** 3 zbraně a 3 předměty z level-upu; další sloty se kupují v obchodě.
+- **Kapacita výbavy** je 2 až 4 zbraně včetně startovní a 3 až 5 pasivních předmětů. Evoluce nové místo nezabírá.
 - **Evoluce zbraní:** zbraň na max. úrovni + správný předmět = legendární evoluce. Na kartě zbraně je napsáno, s čím se vyvíjí.
 - **Přehodit / zakázat kartu** (klávesa R, tlačítko 🚫).
 - **Objekty a události:** 🎰 automat, 🪑 prokletá lavička, 🏪 kiosek; výpadek proudu, liják, holubi z nebe, dvojité koruny.
@@ -318,7 +325,9 @@ Každá mapa má 3 výzvy (např. vydrž 90 s bez zásahu, otevři 4 truhly, por
 
 ## Mezi hrami: obchod
 
-Za každou hru dostaneš 🥟 zlaté knedlíky (podle bodů, bossů a výhry). V obchodě za ně koupíš trvalá vylepšení: síla, zdraví, tempo, rychlé nohy, brnění, štěstí, magnet, přehození, zákaz, druhá šance spořitelna, slot na zbraň a slot na předmět. Postup se ukládá v prohlížeči.
+První úrovně zdraví a magnetu stojí 15 🥟, první síla 20 🥟. Další úrovně zdražují. Obchod ukazuje počet otevřených míst i zbývající cenu všech trvalých vylepšení. Po vykoupení si vyber hrdinu a v obchodě potvrď nákup jeho vzhledu **Český granát**. Každý hrdina má vlastní vzhled za 3 000 🥟. Barvy nemění statistiky.
+
+Za body dostaneš `32 × log₂(1 + body / (6 000 × bodový násobitel stupně))` knedlíků. Přičti 8 za každého bosse a 20 za výhru. Součet vynásob koeficientem stupně (1 / 1,5 / 2,2) a bonusem Spořitelny (+10 % za úroveň, nejvýš +50 %). Výsledek se zaokrouhlí a pak se přičtou jednorázové odměny za nové výzvy. Skóre do žebříčku zůstává stejné.
 
 ## Hraní online přes GitHub Pages
 

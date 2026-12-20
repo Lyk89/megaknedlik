@@ -78,7 +78,7 @@ kbd{background:#000;border-radius:5px;padding:1px 6px;font:700 13px Rubik}
 <div id="menu">
   <h1>MEGAKNEDLÍK</h1>
   <div class="sub">Survivors po česku: přežij sídliště, chaty, nádraží, tržnici, školu i koupaliště.</div>
-  <div class="note">Verze 0.21 · Legendy českého sídliště</div><div id="netStatus" class="net wait">⏳ Připojuji databázi…</div><div class="note">Knedlíkov nad Labem: slavnost obřího knedlíku skončila katastrofou. Holubi rostou, ulicemi vládne Pan Domácí. Sejděte se na náměstí a zachraňte město.</div>
+  <div class="note">Verze 0.22 · Legendy českého sídliště</div><div id="netStatus" class="net wait">⏳ Připojuji databázi…</div><div class="note">Knedlíkov nad Labem: slavnost obřího knedlíku skončila katastrofou. Holubi rostou, ulicemi vládne Pan Domácí. Sejděte se na náměstí a zachraňte město.</div>
   <div id="bar">
     <label>Jméno <input id="nameIn" maxlength="16" placeholder="Tvoje jméno" autocomplete="nickname"></label>
     <span class="sel">Hrdina: <b id="selName"></b></span>
@@ -192,6 +192,12 @@ body.touch #game canvas{touch-action:none}
 #rerollBtn:disabled{opacity:.5}
 #overkn{font:700 18px Rubik;color:var(--yel);margin-bottom:10px}#overkn span{color:var(--ink);font-size:14px;opacity:.8}
 .unl{color:#7dff8a;margin-top:6px}
+#shop .box{margin-block:auto;min-width:0}
+#shopProgress{color:var(--yel);font-weight:700}
+#shopList .granat{border-color:#b64763;background:linear-gradient(125deg,#571531,#231627)}
+#shopList .si>div{min-width:0;overflow-wrap:anywhere}
+#shopList .si button{max-width:112px;padding:9px}
+@media(max-width:440px){#shop .box{padding:12px}#shopList .si{display:grid;grid-template-columns:30px 1fr}#shopList .si button{grid-column:1/-1;max-width:none}}
 #shopList{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px;margin-top:12px;text-align:left}
 .si{display:flex;gap:10px;align-items:center;background:var(--panel);border:3px solid #000;border-radius:12px;padding:10px}
 .si .ic{font-size:30px}.si>div{flex:1}.si .lvl{color:var(--yel);font-weight:700}.si .ds{font-size:13px;opacity:.85}.si button{min-width:86px}.si button:disabled{opacity:.45}
@@ -314,7 +320,8 @@ tr.me td{background:rgba(255,212,0,.18)}
     </div>
   </div>
 </div></div>
-<div id="shop" class="modal hidden"><div class="box" style="max-width:900px"><h2>🛒 OBCHOD</h2><p>Trvalá vylepšení platí pro všechny hrdiny a hry. Máš <b id="shopKn">0</b> 🥟 zlatých knedlíků.<br><span style="font-size:13px;opacity:.8">Knedlíky dostaneš za každou hru podle bodů a poražených bossů. Ukládají se v tomto prohlížeči.</span></p>
+<div id="shop" class="modal hidden"><div class="box" style="max-width:900px"><h2>🛒 OBCHOD</h2><p>Trvalá vylepšení platí pro všechny hrdiny. Máš <b id="shopKn">0</b> 🥟 zlatých knedlíků.<br><span style="font-size:13px;opacity:.8">Za body, bosse a výhru získáš knedlíky. Vyšší obtížnost odměnu zvýší. Bonusy za výzvy získáš jednou.</span></p>
+  <div id="shopProgress" aria-live="polite"></div>
   <div id="shopList"></div><div class="row" style="margin-top:14px"><button id="shopClose">Zavřít</button></div></div></div>
 <div id="statsM" class="modal hidden"><div class="box" style="max-width:980px"><h2>📊 STATISTIKY A SBÍRKA</h2><div id="statsBody"></div>
   <div class="row" style="margin-top:14px"><button id="statsClose">Zavřít</button></div></div></div>
@@ -836,6 +843,7 @@ const SKINS={
   gold:{name:'Zlatý',icon:'🥇',how:'Vyhraj za tohoto hrdinu'},
   mistr:{name:'Legenda sídliště',icon:'⭐',how:'Splň osobní výzvu hrdiny'},
   night:{name:'Noční',icon:'🌙',price:120},
+  granat:{name:'Český granát',icon:'💎',shopPrice:3000,how:'V obchodě po dokončení všech vylepšení'},
   retro:{name:'Retro',icon:'🕹️',price:120},
   xmas:{name:'Vánoční',icon:'🎄',how:'Zdarma během Vánoc',event:true},
 };
@@ -843,6 +851,11 @@ const _sc=new THREE.Color(),_gold=new THREE.Color(0xffc93c),_navy=new THREE.Colo
 function skinColor(c,skin){if(!skin||skin==='normal'||SKIN_TONES.has(c))return c;_sc.set(c);
   if(skin==='mistr')_sc.lerp(_gold,.25).lerp(new THREE.Color(0x397d91),.22);else if(skin==='gold')_sc.lerp(_gold,0.7);else if(skin==='night'){_sc.multiplyScalar(0.45).lerp(_navy,0.35);}
   else if(skin==='xmas'){const h={};_sc.getHSL(h);_sc.setHSL(h.l>0.6?0:0.99,h.l>0.6?0:0.75,h.l>0.6?0.95:Math.max(0.3,h.l));}
+  else if(skin==='granat'){
+    const h={};_sc.getHSL(h);
+    if(h.l>.7)_sc.setHSL(.116,.91,.50+.24*h.l);
+    else _sc.setHSL(.966,.82,.075+.50*h.l);
+  }
   else if(skin==='retro'){const h={};_sc.getHSL(h);_sc.setHSL((h.h+0.5)%1,Math.min(1,h.s*1.2),h.l);}
   return _sc.getHex();}
 const skinParts=(parts,skin)=>parts.map(q=>Object.assign({},q,{c:skinColor(q.c,skin)}));
@@ -1064,7 +1077,7 @@ const HERO_LORE={
  "jezisek": {
   "name": "Ježíšek",
   "story": "Každý rok nosí dárky do všech bytů na sídlišti. Letos ale pod stromečky našel holuby a exekutory – a došla mu trpělivost.",
-  "desc": "Zvoneček rozezní vlnu, která zraní a na 1,5 s zpomalí nepřátele kolem a spojencům v ní přidá trochu životů. Nadílka: spojenci do 9 m si obnovují 0,6 HP/s, on sám také. +5 % rychlost. Každých 18 s Štědrý večer!: blízká parta si obnoví 15 % životů a 5 s útočí o 15 % rychleji, záře na 1 s omráčí okolní nepřátele a kolem se objeví tři porce jídla. Sezónní hrdina: odemyká se jen o Vánocích výhrou na Vánočních trzích.",
+  "desc": "Zvoneček a jeho evoluci Vánoční zvony může používat jen Ježíšek. Zvonění zraní a na 1,5 s zpomalí okolní nepřátele. Blízké spojence léčí. Nadílka: spojenci do 9 m si obnovují 0,6 HP/s, on sám také. +5 % rychlost. Každých 18 s Štědrý večer!: blízká parta si obnoví 15 % životů a 5 s útočí o 15 % rychleji, záře na 1 s omráčí okolní nepřátele a kolem se objeví tři porce jídla. Sezónní hrdina: odemyká se jen o Vánocích výhrou na Vánočních trzích.",
   "special": "Štědrý večer!"
  }
 };
@@ -1230,7 +1243,7 @@ const ETYPES={
 /* ---------- ZBRANĚ A PASIVY ---------- */
 const WEAPONS={
   tezka_taska:{name:'Narvaná igelitka',icon:'🛍️',max:6,desc:'Rozmach taškou plnou vratných lahví: silně odhazuje nepřátele v širokém oblouku.'},
-  zvonecek:{name:'Zvoneček',icon:'🔔',max:6,desc:'Vlna zvonění zraní a zpomalí nepřátele kolem a spojencům přidá trochu životů.'},
+  zvonecek:{owner:'jezisek',name:'Zvoneček',icon:'🔔',max:6,desc:'Vlna zvonění zraní a zpomalí nepřátele kolem a spojencům přidá trochu životů.'},
   valecek:{name:'Váleček na těsto',icon:'🥖',max:6,desc:'Kutálí se přímo davem a zasáhne každého v cestě.'},
   lednice:{name:'Stěhovaná lednice',icon:'🧊',max:6,desc:'Rozmach lednicí dokola: silně zasáhne a odhodí všechny kolem.'},
   krida:{name:'Létající křídy',icon:'🖍️',max:6,desc:'Rychlé křídy prorážejí nepřátele a označí je: dostávají o 15 % víc poškození.'},
@@ -1389,21 +1402,31 @@ MAPS.push(
    bosses:[{t:120,type:'obriKuna'},{t:300,type:'inspektor'},{t:480,type:'plavcik'}],horde:'kacenka',
    pool:[[40,{kacenka:60,holub:40}],[120,{kacenka:40,turista:25,opalovac:15,holub:20}],[240,{kacenka:28,turista:20,opalovac:18,zak:14,puberta:10,exekutor:10}],[1e9,{kacenka:24,turista:18,opalovac:20,zak:14,puberta:10,exekutor:14}]]});
 const MAP_BY_ID=Object.fromEntries(MAPS.map(m=>[m.id,m]));
+const BASE_WEAPON_SLOTS=2;
+function weaponSlots(rank){return BASE_WEAPON_SLOTS+clamp(rank|0,0,SHOP.slotZ.max);}
+// Keep the first rank accessible. Later ranks cost progressively more, rounded to 5.
+const upgradePrice=(start,step)=>rank=>5*Math.round((start+step*rank)*(1+rank/2)/5);
 const SHOP={
-  sila:{name:'Síla',icon:'💪',max:10,cost:l=>20+l*15,desc:'+5 % poškození za úroveň',ap:(p,l)=>{p.dmgMult+=0.05*l;}},
-  zdravi:{name:'Zdraví',icon:'❤️',max:10,cost:l=>15+l*12,desc:'+10 max. životů za úroveň',ap:(p,l)=>{p.maxHp+=10*l;p.hp=p.maxHp;}},
-  tempo:{name:'Tempo',icon:'⚡',max:5,cost:l=>30+l*25,desc:'+3 % rychlost útoků za úroveň',ap:(p,l)=>{p.cdMult*=1-0.03*l;}},
-  nohy:{name:'Rychlé nohy',icon:'👟',max:5,cost:l=>20+l*20,desc:'+3 % rychlost pohybu za úroveň',ap:(p,l)=>{p.speed*=1+0.03*l;}},
-  brneni:{name:'Brnění',icon:'🛡️',max:3,cost:l=>50+l*50,desc:'+1 brnění za úroveň',ap:(p,l)=>{p.armor+=l;}},
-  stesti:{name:'Štěstí',icon:'🍀',max:5,cost:l=>30+l*25,desc:'+8 % štěstí (lepší vzácnost)',ap:(p,l)=>{p.luck+=0.08*l;}},
-  magnet:{name:'Magnet',icon:'🧲',max:5,cost:l=>15+l*15,desc:'+10 % dosah sbírání za úroveň',ap:(p,l)=>{p.magnet*=1+0.1*l;}},
-  prehozeni:{name:'Přehození',icon:'🔄',max:5,cost:l=>25+l*25,desc:'+1 přehození karet za hru',ap:(p,l)=>{p.rerolls+=l;}},
-  zakaz:{name:'Zákaz',icon:'🚫',max:3,cost:l=>40+l*40,desc:'+1 zákaz karty za hru',ap:(p,l)=>{p.bans+=l;}},
-  slotZ:{name:'Slot na zbraň',icon:'🗡️',max:2,cost:l=>120+l*180,desc:'+1 místo pro zbraň (začínáš se 3)',ap:(p,l)=>{p.wSlots+=l;}},
-  slotP:{name:'Slot na předmět',icon:'🎒',max:2,cost:l=>100+l*150,desc:'+1 místo pro předmět z level-upu (začínáš se 3)',ap:(p,l)=>{p.pSlots+=l;}},
-  sance:{name:'Druhá šance',icon:'💖',max:2,cost:l=>150+l*150,desc:'Každá úroveň přidá jedno oživení s polovinou životů (max. 2)',ap:(p,l)=>{p.extraLives=l;}},
-  sporitelna:{name:'Spořitelna',icon:'🐷',max:5,cost:l=>40+l*40,desc:'+10 % zlatých knedlíků za hru',ap:()=>{}},
+  sila:{name:'Síla',icon:'💪',max:10,cost:upgradePrice(20,15),desc:'+5 % poškození za úroveň',ap:(p,l)=>{p.dmgMult+=0.05*l;}},
+  zdravi:{name:'Zdraví',icon:'❤️',max:10,cost:upgradePrice(15,12),desc:'+10 max. životů za úroveň',ap:(p,l)=>{p.maxHp+=10*l;p.hp=p.maxHp;}},
+  tempo:{name:'Tempo',icon:'⚡',max:5,cost:upgradePrice(30,25),desc:'+3 % rychlost útoků za úroveň',ap:(p,l)=>{p.cdMult*=1-0.03*l;}},
+  nohy:{name:'Rychlé nohy',icon:'👟',max:5,cost:upgradePrice(20,20),desc:'+3 % rychlost pohybu za úroveň',ap:(p,l)=>{p.speed*=1+0.03*l;}},
+  brneni:{name:'Brnění',icon:'🛡️',max:3,cost:upgradePrice(50,50),desc:'+1 brnění za úroveň',ap:(p,l)=>{p.armor+=l;}},
+  stesti:{name:'Štěstí',icon:'🍀',max:5,cost:upgradePrice(30,25),desc:'+8 % štěstí (lepší vzácnost)',ap:(p,l)=>{p.luck+=0.08*l;}},
+  magnet:{name:'Magnet',icon:'🧲',max:5,cost:upgradePrice(15,15),desc:'+10 % dosah sbírání za úroveň',ap:(p,l)=>{p.magnet*=1+0.1*l;}},
+  prehozeni:{name:'Přehození',icon:'🔄',max:5,cost:upgradePrice(25,25),desc:'+1 přehození karet za hru',ap:(p,l)=>{p.rerolls+=l;}},
+  zakaz:{name:'Zákaz',icon:'🚫',max:3,cost:upgradePrice(40,40),desc:'+1 zákaz karty za hru',ap:(p,l)=>{p.bans+=l;}},
+  slotZ:{name:'Místo na zbraň',icon:'🗡️',max:2,cost:l=>l===0?600:1800,desc:'Začínáš se 2 místy včetně startovní zbraně. Odemkni třetí a čtvrté pro všechny hrdiny.',ap:(p,l)=>{p.wSlots=weaponSlots(l);}},
+  slotP:{name:'Slot na předmět',icon:'🎒',max:2,cost:upgradePrice(100,150),desc:'+1 místo pro předmět z level-upu (začínáš se 3)',ap:(p,l)=>{p.pSlots+=l;}},
+  sance:{name:'Druhá šance',icon:'💖',max:2,cost:upgradePrice(150,150),desc:'Každá úroveň přidá jedno oživení s polovinou životů (max. 2)',ap:(p,l)=>{p.extraLives=l;}},
+  sporitelna:{name:'Spořitelna',icon:'🐷',max:5,cost:upgradePrice(40,40),desc:'+10 % zlatých knedlíků za hru',ap:()=>{}},
 };
+// Ladder score already includes tier.sc. Only tier.kn scales the payout.
+function runKnedliky(score,bosses,win,tier,bank){
+  const t=TIERS[tier-1],points=Math.max(0,score)/t.sc;
+  const base=32*Math.log2(1+points/6000)+8*Math.max(0,bosses|0)+(win?20:0);
+  return Math.round(base*t.kn*(1+0.1*clamp(bank|0,0,SHOP.sporitelna.max)));
+}
 const SAVE_KEY='megaknedlik-save';
 function loadSave(){let s={};try{s=JSON.parse(localStorage.getItem(SAVE_KEY)||'{}')||{};}catch(e){}
   const maps={};for(const k in(s.maps||{}))maps[k]=s.maps[k]===true?1:(s.maps[k]|0);
@@ -1975,7 +1998,7 @@ function newPlayer(id,name,heroId,i,meta,skin){
   const P={id,name,hero:h,x:i?Math.sin(a)*3:0,z:i?Math.cos(a)*3:0,y:0,vy:0,lastY:0,face:0,hp:100,maxHp:100,speed:8,armor:0,regen:0,magnet:3.5,dmgMult:1,cdMult:1,area:1,proj:0,crit:0.05,luck:0,xpMult:1,slowAura:0,lifesteal:0,leechBudget:0,
     rageT:0,kick:0,rad:0.45,back:0.9,inv:0,slideT:0,slideCd:0,sdx:0,sdz:1,moving:false,specT:6,quoteT:rand(5,9),stinkT:0,xp:0,level:1,pending:0,chests:0,choices:null,
     weapons:[],passives:{},kills:0,dead:false,revive:0,rerolls:2,bans:1,banned:[],extraLives:0,legend:0,
-    gold:0,goldMult:1,goldRemainder:0,chestDisc:0,energy:0,thorns:0,allowance:0,allowT:10,lvlHeal:0,dodge:0,boom:0,hasteT:0,items:{},opened:0,shr:0,wSlots:3,pSlots:3,
+    gold:0,goldMult:1,goldRemainder:0,chestDisc:0,energy:0,thorns:0,allowance:0,allowT:10,lvlHeal:0,dodge:0,boom:0,hasteT:0,items:{},opened:0,shr:0,wSlots:BASE_WEAPON_SLOTS,pSlots:3,
     shield:0,shieldUntil:0,shieldAbsorbed:0,waferAt:0,glassLast:-Infinity,
     noHitT:0,maxNoHit:0,elites:0,kc:{},evos:[],choiceType:null,landed:false,goldWarn:0};
   h.mods(P);
@@ -2177,7 +2200,13 @@ const addZone=(P,kind,x,z,r,life,tick,dmg,slow,op,extra)=>G.zones.push(Object.as
 /* Každý hráč a zbraň mají vlastní interval orbitálního zásahu. */
 function orbitReady(e,P,w,interval){const cd=e.orbitCds||(e.orbitCds=new Map()),key=P.id+':'+w.id;
   if((cd.get(key)||0)>G.time)return false;cd.set(key,G.time+interval);return true;}
+// The evolution uses the same weapon ID, including during late joins and rerolls.
+function canUseWeapon(P,id){
+  const w=WEAPONS[id];
+  return !!w&&(!w.owner||w.owner===P.hero.id);
+}
 function updateWeapon(P,w,dt){
+  if(!canUseWeapon(P,w.id))return;
   curOwner=P;curSrc=w.id;
   const lv=w.evo?9:w.lv,A=P.area*(w.evo?1.25:1),cdm=P.cdMult*(P.rageT>0?0.5:1)*(w.evo?0.8:1)*((P.teamAtkUntil||0)>G.time?.85:1)*((P.serveUntil||0)>G.time?1-.03*(P.serveStacks||0):1);w.cd-=dt;
   switch(w.id){
@@ -2325,14 +2354,14 @@ function rollItem(P){const r=rollRarity(P.luck,0);let pool=Object.keys(ITEMS).fi
 function giveItem(P,id){const it=ITEMS[id];if(!it)return;P.items[id]=(P.items[id]||0)+1;it.ap(P);if(it.r===3)P.legend++;emit({k:'item',p:P.id,id});emit({k:'s',n:it.r>=2?'lvl':'coin',p:P.id});}
 function rollChoices(P,exclude){
   const ex=new Set([...(P.banned||[]),...(exclude||[])]),o=[];
-  for(const w of P.weapons)if(!w.evo&&w.lv<WEAPONS[w.id].max&&!ex.has('w:'+w.id))o.push({kind:'w',id:w.id,cur:w.lv});
+  for(const w of P.weapons)if(canUseWeapon(P,w.id)&&!w.evo&&w.lv<WEAPONS[w.id].max&&!ex.has('w:'+w.id))o.push({kind:'w',id:w.id,cur:w.lv});
   if(P.choiceType==='shrine'){const r=[0,1,2].map(()=>{const rr=rollRarity(P.luck,1);return{kind:'s',id:'stat',cur:0,r:rr,st:rollStats(rr)};});return r;}
-  if(P.weapons.length<P.wSlots)for(const id in WEAPONS)if(!P.weapons.find(w=>w.id===id)&&!ex.has('w:'+id))o.push({kind:'w',id,cur:0});
+  if(P.weapons.length<P.wSlots)for(const id in WEAPONS)if(canUseWeapon(P,id)&&!P.weapons.find(w=>w.id===id)&&!ex.has('w:'+id))o.push({kind:'w',id,cur:0});
   const pFull=Object.keys(P.passives).length>=P.pSlots;
   for(const id in PASSIVES)if((P.passives[id]||0)<PASSIVES[id].max&&!ex.has('p:'+id)&&(!pFull||P.passives[id]))o.push({kind:'p',id,cur:P.passives[id]||0});
   for(let i=0;i<3;i++)o.push({kind:'s',id:'stat',cur:0});
   const r=shuffle(o).slice(0,3);
-  if(!exclude){const evo=P.weapons.find(w=>!w.evo&&w.lv>=WEAPONS[w.id].max&&EVOS[w.id]&&(P.passives[EVOS[w.id].need]||0)>0);
+  if(!exclude){const evo=P.weapons.find(w=>canUseWeapon(P,w.id)&&!w.evo&&w.lv>=WEAPONS[w.id].max&&EVOS[w.id]&&(P.passives[EVOS[w.id].need]||0)>0);
     if(evo){r.pop();r.unshift({kind:'e',id:evo.id,cur:evo.lv,r:3});}}
   if(!r.length)r.push({kind:'heal',id:'heal',cur:0});
   const minR=P.choiceType==='chest'?1:0;
@@ -2341,6 +2370,8 @@ function rollChoices(P,exclude){
 }
 function applyChoice(P,i){
   const c=P&&P.choices&&P.choices[i];if(!c)return;
+  if((c.kind==='w'||c.kind==='e')&&!canUseWeapon(P,c.id))return;
+  if(c.kind==='w'&&P.weapons.length>=P.wSlots&&!P.weapons.some(w=>w.id===c.id))return;
   const rr=RAR[c.r|0]||RAR[0];
   if(c.kind==='e'){const w=P.weapons.find(x=>x.id===c.id);if(w){w.evo=true;P.evos.push(w.id);w.lv=WEAPONS[w.id].max;emit({k:'ban',t:'EVOLUCE: '+EVOS[w.id].name.toUpperCase()+'!',d:2.5});emit({k:'s',n:'lvl',p:P.id});}}
   else if(c.kind==='w'){const w=P.weapons.find(x=>x.id===c.id),mx=WEAPONS[c.id].max;if(w)w.lv=Math.min(mx,w.lv+rr.lvls);else if(P.weapons.length<P.wSlots)P.weapons.push({id:c.id,lv:Math.min(mx,rr.lvls),cd:0.3,t:0,evo:false});}
@@ -2776,7 +2807,7 @@ function advanceRemotePlayers(dt){
 }
 
 /* ================= SÍŤ (PeerJS) ================= */
-const PEER_PREFIX='megaknedlik-v8-',CODE_CH='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+const PEER_PREFIX='megaknedlik-v9-',CODE_CH='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 let lobbyPvp=false,selPvp=false,lobbyTier=1,lobbyMap='sidliste',peer=null,hostConn=null,roomCode='',lobby=[],pidSeq=1,CS=null,netOut=[],netT=0,sendT=0;
 const conns=new Map();let partyPublic=false,partyOnline=false,partyTimer=null;
 const makeCode=()=>Array.from({length:5},()=>CODE_CH[(Math.random()*CODE_CH.length)|0]).join('');
@@ -2877,7 +2908,7 @@ function clientOnData(d){
    Hra samotná stále běží přes PeerJS. Každá skupina má vlastní spojení.
 */
 const SOC={active:false,channel:null,client:null,id:'',connected:false,players:[],poses:new Map(),emotes:new Map(),messages:[],lastSend:0,seen:new Map(),muted:new Set(),invite:null,lastInvite:0,epoch:0};
-const SOCIAL_TOPIC='megaknedlik-public-lobby-v7';
+const SOCIAL_TOPIC='megaknedlik-public-lobby-v8';
 const hub={x:0,z:12,y:0,vy:0,face:Math.PI,moving:false,mode:'coop',open:false,tab:'game',near:null,sendIn:0,heartbeat:0,lastSent:null};
 function hubPose(p){
   if(!p||![p.x,p.z,p.y,p.face].every(Number.isFinite)||Math.abs(p.x)>HUB_LIMIT+.1||Math.abs(p.z)>HUB_LIMIT+.1||p.y<0||p.y>4)return null;
@@ -3556,12 +3587,12 @@ function showOver(win,tm,st,mode){
   const R0={nh:st.nh|0,ch:st.ch|0,gr:st.gr|0,el:st.el|0,fk:+st.fk||0,en:st.en|0,k:st.k|0,w:!!win,t:tier};const done=SAVE.ch[M.id]||(SAVE.ch[M.id]=[]);let chKn=0;const chNew=[];
   const feat=HERO_FEATS[h.id];if(!st.pv&&!SAVE.feats[h.id]&&feat&&feat.ok({...R0,m:M.id,sec:Math.floor(tm),l:st.l|0,b:st.b|0,ev:st.ev||[],kc:st.kc||{},coop:mode==='coop'})){SAVE.feats[h.id]=true;chNew.push('Legenda sídliště: ' + feat.t+' – nový skin!');}
   for(const c of CHALLENGES[M.id]||[])if(!done.includes(c.id)&&c.ok(R0)){done.push(c.id);chKn+=c.kn;chNew.push(c.t);}
-  const kn=Math.round((st.s/150+(st.b|0)*10+(win?50:0))*TIERS[tier-1].kn*(1+0.1*(SAVE.up.sporitelna|0)))+chKn;SAVE.kn+=kn;writeSave();cloudSaveSoon();
+  const earnedKn=runKnedliky(st.s,st.b,win,tier,SAVE.up.sporitelna),kn=earnedKn+chKn;SAVE.kn+=kn;writeSave();cloudSaveSoon();
   const fresh=HEROES.filter(q=>heroUnlocked(q.id)&&!before.has(q.id)).map(q=>q.name).concat(MAPS.filter(m=>mapUnlocked(m.id)&&!before.has('map:'+m.id)).map(m=>'mapa '+m.name));
   $('overtitle').textContent=st.pv?(st.pw?'🏆 VYHRÁL JSI ARÉNU!':'VYŘAZEN!'):win?(MODE==='solo'?'VYHRÁL JSI!':'VYHRÁLI JSTE!'):'KONEC SMĚNY';
   $('overtext').textContent=st.pv?(st.pw?`Poslední přeživší! Vyřazení soupeři: ${st.pk|0}.`:`Vyřazení soupeři: ${st.pk|0}. Příště to vyjde!`):win?`${h.name} porazil bosse a ${M.name} má zase klid.`+((st.en|0)>5?` A pak vydržel ještě ${fmt(st.en)} proti Smrtce.`:''):pick(['Holubi vyhráli. Tentokrát.','Exekutor si odnesl i televizi.','Revizor chtěl vidět jízdenku.','Chybělo razítko.','Kuny sežraly kabely.']);
   $('overstats').innerHTML=[['Body',lastOver.score.toLocaleString('cs-CZ')],['Čas',fmt(tm)],['Zabito',lastOver.kills],['Úroveň',lastOver.level]].map(([a,b])=>`<div>${a}<b>${b}</b></div>`).join('');
-  $('overkn').innerHTML=`+${kn} 🥟 zlatých knedlíků <span>(celkem ${SAVE.kn})</span><div style="font-size:15px">${esc(h.name)}: +${hxpGain} XP hrdiny${lvA>lvB?` · <b style="color:#7dff8a">nová úroveň ${lvA}! Máš bod do dovedností 🌳</b>`:''}</div>`+(chNew.length?`<div class="unl">✅ Výzva splněna: ${chNew.map(esc).join(', ')}</div>`:'')+(fresh.length?`<div class="unl">🔓 Odemčeno: ${fresh.map(esc).join(', ')}</div>`:'');
+  $('overkn').innerHTML=`+${kn} 🥟 zlatých knedlíků <span>(celkem ${SAVE.kn})</span>${chKn?'<div style="font-size:15px">Za hru '+earnedKn+' 🥟 · za výzvy '+chKn+' 🥟</div>':''}<div style="font-size:15px">${esc(h.name)}: +${hxpGain} XP hrdiny${lvA>lvB?` · <b style="color:#7dff8a">nová úroveň ${lvA}! Máš bod do dovedností 🌳</b>`:''}</div>`+(chNew.length?`<div class="unl">✅ Výzva splněna: ${chNew.map(esc).join(', ')}</div>`:'')+(fresh.length?`<div class="unl">🔓 Odemčeno: ${fresh.map(esc).join(', ')}</div>`:'');
   $('overName').value=myName();$('saveBtn').disabled=false;$('saveBtn').textContent='Uložit do žebříčku';$('saveMsg').textContent='';
   $('againBtn').classList.toggle('hidden',MODE==='client');$('againBtn').textContent=MODE==='host'?'Další kolo (stejná parta)':'Znovu';$('menuBtn').textContent=SOC.active?'Zpět do lobby':'Do menu';publishSocial();
   typeof renderSummary==='function'&&renderSummary(st,tm,mode);typeof track==='function'&&track('run_end',{map:M.id,tier,hero:h.id,win:!!win,pvp:!!st.pv,mode,t:Math.floor(tm),k:st.k|0,l:st.l|0,s:st.s|0,b:st.b|0,ev:st.ev||[],it:st.it||[],wp:(st.sum&&st.sum.wp||[]).map(w=>w[0]+':'+w[1]+(w[2]?'e':'')),ps:st.sum&&st.sum.ps||{},dmg:Object.fromEntries(Object.entries(st.sum&&st.sum.dmg||{}).map(([k,v])=>[k,Math.round(v)])),pet:st.sum&&st.sum.pet||'',fps:fpsCnt?Math.round(fpsSum/fpsCnt):0,res:Math.round(resScale*100),q:SET.quality});fpsSum=0;fpsCnt=0;
@@ -3645,7 +3676,7 @@ const PEND_KEY='megaknedlik-pending';
    Hráč je může vypnout v nastavení. Tabulka public.events má povolený jen zápis, číst ji může jen správce. */
 const ANON_KEY='megaknedlik-anon';
 const anonId=(()=>{try{let v=localStorage.getItem(ANON_KEY);if(!v){v=(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2));localStorage.setItem(ANON_KEY,v);}return v;}catch(e){return'x';}})();
-const SESSION=Math.random().toString(36).slice(2,10);const GAME_VER='0.21';let evQueue=[],evTimer=0;
+const SESSION=Math.random().toString(36).slice(2,10);const GAME_VER='0.22';let evQueue=[],evTimer=0;
 function track(type,data){if(SIM_RUNNING||!online()||SET.telemetry===false)return;
   evQueue.push({anon_id:anonId,session:SESSION,type,ver:GAME_VER,name:(myName&&myName()||'').slice(0,16),data:data||{}});if(evQueue.length>30)evQueue=evQueue.slice(-30);clearTimeout(evTimer);evTimer=setTimeout(flushEvents,type==='run_end'?200:4000);}
 async function flushEvents(){if(!evQueue.length)return;const b=evQueue;evQueue=[];
@@ -3814,17 +3845,46 @@ function frame(now){
 
 /* ================= MENU ================= */
 // One art direction, one file for every playable hero. No mixed fallback set.
-const PORT=Object.fromEntries(HEROES.map(h=>[h.id,'assets/portraits-v0141/'+h.id+'.webp']));
+const PORT=Object.fromEntries(HEROES.map(h=>[h.id,'assets/portraits-v0141/'+h.id+'.webp'+(h.id==='jezisek'?'?v=22':'')]));
 function renderMenu(){renderHeroes();renderPets();$('knCount').textContent=SAVE.kn;}
+function remainingShopCost(){
+  let sum=0;
+  for(const [key,item] of Object.entries(SHOP)){
+    for(let i=clamp(SAVE.up[key]|0,0,item.max);i<item.max;i++)sum+=item.cost(i);
+  }
+  return sum;
+}
+function buyGranat(hero){
+  if(!heroUnlocked(hero)||skinOwned(hero,'granat')||remainingShopCost()||SAVE.kn<SKINS.granat.shopPrice)return false;
+  SAVE.kn-=SKINS.granat.shopPrice;
+  (SAVE.skins[hero]||=[]).push('granat');
+  SAVE.skinSel[hero]='granat';
+  return true;
+}
 function renderShop(){
   $('shopKn').textContent=SAVE.kn;
+  const left=remainingShopCost(),skin=SKINS.granat,owned=skinOwned(selHero,'granat');
+  $('shopProgress').textContent='Místa na zbraně '+weaponSlots(SAVE.up.slotZ)+' / '+weaponSlots(SHOP.slotZ.max)+' · '+(left?'Do vykoupení zbývá '+left.toLocaleString('cs-CZ')+' 🥟':'Všechna vylepšení odemčena');
   $('shopList').innerHTML=Object.entries(SHOP).map(([k,it])=>{const l=SAVE.up[k]|0,max=l>=it.max,c=max?0:it.cost(l);
     return`<div class="si"><span class="ic">${it.icon}</span><div><b>${it.name}</b> <span class="lvl">${l}/${it.max}</span><br><span class="ds">${it.desc}</span></div>
-      <button data-k="${k}" ${max||SAVE.kn<c?'disabled':''}>${max?'MAX':c+' 🥟'}</button></div>`;}).join('');
+      <button data-k="${k}" ${max||SAVE.kn<c?'disabled':''}>${max?'MAX':c+' 🥟'}</button></div>`;}).join('')+
+    `<div class="si granat"><span class="ic">${skin.icon}</span>
+      <div><b>${skin.name} · ${HERO_BY_ID[selHero].name}</b><br><span class="ds">${left?'Po vykoupení všech vylepšení. ':''}Granátově červený vzhled se zlatými detaily jen pro tohoto hrdinu. Bez bonusu ke statistikám.</span></div>
+      <button data-granat="${selHero}" ${left||owned||SAVE.kn<skin.shopPrice?'disabled':''}>${owned?'Koupeno':skin.shopPrice+' 🥟'}</button></div>`;
+
 }
-$('shopList').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;const k=b.dataset.k,it=SHOP[k],l=SAVE.up[k]|0;if(l>=it.max)return;const c=it.cost(l);
+$('shopList').addEventListener('click',e=>{
+  const gem=e.target.closest('button[data-granat]');
+  if(gem){
+    const hero=gem.dataset.granat;
+    if(hero!==selHero||gem.disabled)return;
+    if(!gem.dataset.confirm){gem.dataset.confirm='yes';gem.textContent='Potvrdit '+SKINS.granat.shopPrice+' 🥟';return;}
+    if(buyGranat(hero)){writeSave();sfx('chest');renderMenu();renderShop();toast('Český granát · '+HERO_BY_ID[hero].name);}
+    return;
+  }
+  const b=e.target.closest('button[data-k]');if(!b)return;const k=b.dataset.k,it=SHOP[k],l=SAVE.up[k]|0;if(l>=it.max)return;const c=it.cost(l);
   if(SAVE.kn<c)return;SAVE.kn-=c;SAVE.up[k]=l+1;writeSave();cloudSaveSoon();sfx('lvl');renderShop();$('knCount').textContent=SAVE.kn;});
-$('shopBtn').onclick=()=>{renderShop();$('shop').classList.remove('hidden');};
+$('shopBtn').onclick=()=>{renderShop();$('shop').classList.remove('hidden');$('shop').scrollTop=0;};
 function renderPets(){
   if(!petUnlocked(SAVE.petSel))SAVE.petSel='pes';
   $('pets').innerHTML='<span class="tierh">Mazlíček:</span>'+Object.entries(PETS).map(([k,p])=>{const ok=petUnlocked(k);
@@ -3929,6 +3989,7 @@ function renderHeroes(){
 }
 $('heroes').addEventListener('click',e=>{const pb=e.target.closest('.perkb');if(pb){e.stopPropagation();perkHero=pb.dataset.h;renderPerks();$('perkM').classList.remove('hidden');return;}
   const sb=e.target.closest('.skb');if(sb){e.stopPropagation();const h=sb.dataset.h,k=sb.dataset.s,sk=SKINS[k];
+    if(sk.shopPrice&&!skinOwned(h,k)){selHero=h;renderHeroes();$('shopBtn').click();$('shopList').querySelector('[data-granat]').scrollIntoView({block:'nearest'});return;}
     if(!skinOwned(h,k)){if(sk.price&&SAVE.kn>=sk.price){SAVE.kn-=sk.price;(SAVE.skins[h]=SAVE.skins[h]||[]).push(k);toast('Koupeno: '+sk.name+' skin');sfx('chest');}else{toast(sk.price?'Skin '+sk.name+' stojí '+sk.price+' 🥟':'🔒 '+sk.name+': '+sk.how);return;}}
     SAVE.skinSel[h]=k;selHero=h;writeSave();cloudSaveSoon();renderMenu();return;}
   const bb=e.target.closest('.buyh');if(bb){const id=bb.dataset.h;if(SAVE.kn>=HERO_PRICE&&!heroUnlocked(id)&&!(UNLOCK[id]&&UNLOCK[id].seasonal)){SAVE.kn-=HERO_PRICE;SAVE.unl.push(id);writeSave();cloudSaveSoon();sfx('lvl');selHero=id;renderMenu();toast('Odemčeno: '+HERO_BY_ID[id].name);}return;}
