@@ -25,7 +25,7 @@ const near=(x,y)=>assert(Math.abs(x-y)<1e-6,`${x} != ${y}`);
 const step=n=>{for(let i=0;i<n;i++)api.simUpdate(.05)};
 const damage=(p,d)=>{p.inv=0;api.damagePlayer(p,d)};
 const grant=(p,id,n=1)=>{for(let i=0;i<n;i++)api.giveItem(p,id)};
-assert.deepEqual([api.HEROES.length,...[api.WEAPONS,api.EVOS,api.ITEMS].map(x=>Object.keys(x).length)],[21,32,32,23]);
+assert.deepEqual([api.HEROES.length,...[api.WEAPONS,api.EVOS,api.ITEMS].map(x=>Object.keys(x).length)],[22,33,33,23]);
 assert.equal(api.HERO_PRICE,250);assert.equal(api.HEROES.find(h=>h.id==='jarda').classId,'support');
 for(const t of [0,1,2,3]){api.SAVE.maps.sidliste=t;assert.equal(api.heroUnlocked('jarda'),t>=2)}
 api.SAVE.maps.sidliste=0;api.SAVE.unl.push('jarda');assert(api.heroUnlocked('jarda'));

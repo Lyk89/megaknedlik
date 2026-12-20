@@ -29,6 +29,7 @@
 - [x] **v0.17**: propracovanější mapy – kopečky, textura trávy, tisíce trsů, lampy, lavičky, hřiště, balkony, pozadí s krajinou, sídlištěm, horami a mraky
 - [x] **v0.18**: souhrn na konci hry (poškození po zbraních, vylepšení, parta), anonymní statistiky pro autora, oprava pravého tlačítka myši, úprava kamery
 - [x] **v0.19**: filtr sprostých slov, nahlašování a blokování v chatu, tlačítko Nahlásit chybu, automatické hlášení pádů, FPS ve statistikách
+- [x] **v0.20**: sezónní hrdina Čert Bertík (jen o Vánocích za výhru na Vánočních trzích)
 - [x] GitHub Pages: https://lyk89.github.io/megaknedlik/
 
 ## Další kroky

@@ -25,7 +25,7 @@ const api=new Function([
 const near=(x,y)=>assert(Math.abs(x-y)<1e-6,`${x} != ${y}`);
 function scene(ids,pvp=false){const g=api.game(ids,pvp);for(const p of g.players){p.weapons=[];p.specT=1e6;}g.bossIdx=3;return g;}
 function cast(g,p){p.specT=0;api.simUpdate(.03);}
-assert.equal(api.HEROES.length,21);
+assert.equal(api.HEROES.length,22);
 assert.equal(api.HEROES[0].id,'kotlar');assert.equal(api.HEROES[0].name,'Král laviček');
 assert.equal(api.START_HEROES[0],'kotlar');
 assert(!api.HEROES.some(h=>h.id==='lavicky'||h.name==='Sekuriťák'));assert(!api.UNLOCK.kotlar);assert(api.heroUnlocked('kotlar'));

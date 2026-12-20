@@ -2,6 +2,13 @@
 
 3D akční roguelike hra do prohlížeče ve stylu Megabonk a Vampire Survivors, s českou memovou tematikou. Běháš po sídlišti, útoky se spouští samy a přežíváš vlny holubů, revizorů, turistů a exekutorů. Vydrž, dokud nepřijde Pan Domácí.
 
+## Verze 0.20 – sezónní hrdina Čert Bertík 🎄
+
+- **Čert Bertík** (DPS): hází žhavé uhlí, které nechá hořící místo; hořící nepřátelé od něj dostávají o 15 % víc poškození. Speciální schopnost **Do pytle!** stáhne okolní nepřátele k němu a na 1,5 s je omráčí. Evoluce: Pekelný kotel (Žhavé uhlí + Řízek). Osobní výzva: zabij 30 čertů v jedné hře.
+- **Odemyká se jen o Vánocích (prosinec–leden) výhrou na Vánočních trzích** (sólo i v partě). Mimo sezónu ho nejde odemknout ani koupit za knedlíky. Kdo ho jednou získá, má ho napořád. Kdo letos Vánoční trhy už vyhrál, dostane ho hned po načtení hry.
+- Simulace: Bertík je vyvážený kolem průměru ostatních hrdinů.
+- Opraven simulátor (audit/0.15/simulate.cjs), který od verze 0.17 nefungoval.
+
 ## Verze 0.19 – moderace, hlášení chyb
 
 - **Moderace veřejného chatu:** filtr sprostých slov (čeština i angličtina, pozná i „k.u.r.v.a“ a náhrady znaků jako 0→o) se dá zapnout a vypnout v ⚙️ nastavení. Zpráva se sprostým slovem se při zapnutém filtru vůbec neodešle a cizí zprávy i jména se zahvězdičkují. Každou zprávu jde nahlásit (⚑), nahlášený hráč se ti hned ztlumí. Autor hry může hráči zablokovat psaní do chatu. Stejnou zprávu nejde poslat znovu do 15 s.
@@ -150,6 +157,7 @@ Na začátku jsou odemčení 4 hrdinové, ostatní se odemykají výzvami nebo z
 | Instalatér Mirek | 🌀 Kontrola | Hasák | Odehraj 25 her |
 | Předseda SVJ | 💰 Ekonomika | Zápisy ze schůze | Od začátku |
 | Prodavačka z večerky | 💰 Ekonomika | Drobné | Vyhraj Tržnici |
+| Čert Bertík 🎄 | ⚔️ DPS | Žhavé uhlí | Jen o Vánocích: vyhraj Vánoční trhy |
 
 ### Classy hrdinů
 

@@ -4,9 +4,9 @@ const path = require('node:path');
 const crypto = require('node:crypto');
 const root = path.join(__dirname, '..');
 const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
-const { heroes } = JSON.parse(fs.readFileSync(path.join(root, 'audit/0.14.1/catalog.json'), 'utf8'));
+const heroes = JSON.parse(fs.readFileSync(path.join(root, 'audit/0.14.1/catalog.json'), 'utf8')).heroes.concat([{id:'bertik'}]); // 0.20: sezónní Čert Bertík
 const dir = path.join(root, 'assets/portraits-v0141');
-assert.equal(heroes.length,21);
+assert.equal(heroes.length,22);
 assert.deepEqual(fs.readdirSync(dir).sort(), heroes.map(h=>h.id+'.webp').sort());
 assert.ok(html.includes("const PORT=Object.fromEntries(HEROES.map(h=>[h.id,'assets/portraits-v0141/'+h.id+'.webp']));"));
 assert.ok(!html.includes('src="assets/portraits.js"'));
@@ -27,5 +27,5 @@ for (const h of heroes) {
   assert.equal(w,384,h.id+' width');assert.equal(hgt,384,h.id+' height');
   hashes.add(crypto.createHash('sha256').update(b).digest('hex'));
 }
-assert.equal(hashes.size,21);
+assert.equal(hashes.size,22);
 console.log('21 unique 384×384 WebP portraits, exact roster mapping: OK');
