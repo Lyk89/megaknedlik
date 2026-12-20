@@ -2,13 +2,15 @@
 
 3D akční roguelike hra do prohlížeče ve stylu Megabonk a Vampire Survivors, s českou memovou tematikou. Běháš po sídlišti, útoky se spouští samy a přežíváš vlny holubů, revizorů, turistů a exekutorů. Vydrž, dokud nepřijde Pan Domácí.
 
-## Verze 0.24.1 – Král laviček má český dabing
+## Verze 0.24.2 – český dabing všech 22 hrdinů
 
-Král má [devět českých hlášek](assets/voice/kral-lavicek-cs.mp3) vytvořených pomocí AI Voice Generator. Ozve se na náměstí, na začátku hry, při otevření truhly, zranění, útoku vozíkem, příchodu bosse i vítězství. Dvě další hlášky pronáší během hry. Mezi replikami jsou pauzy a hudba se při mluvení ztiší. V multiplayeru slyšíš jen svého hrdinu.
+Každý hrdina má devět nahraných hlášek. Jednu na náměstí, jednu na začátku hry, dvě průběžné a po jedné pro schopnost, truhlu, zranění, bosse a vítězství. Celkem je ve hře **198 českých replik**. Původní dabing Krále laviček z verze 0.24.1 zůstává. Nahrávky vznikly pomocí AI Voice Generator v šesti hlasových stylech s úpravami tempa a hlasitosti.
 
-V **Nastavení → Dabing Krále laviček** si vyber hlášku a klepni na **▶ Přehrát**. Hlasitost začíná na 80 %, nula dabing vypne. Klávesa **M** ztlumí celou hru. Čtení hlášek ostatních hrdinů prohlížečem má vlastní přepínač.
+V **Nastavení → Dabing hrdinů** si vyber postavu a situaci a klepni na **▶ Přehrát**. Poslechnout si můžeš i zamčené postavy. Výběr ukázky nemění hrdinu ve hře. Hlasitost začíná na 80 %, nula dabing vypne. Klávesa **M** ztlumí celou hru. Ostatní hlášky zůstávají v bublinách a na přání je může číst prohlížeč.
 
-Nahrávka se načte při prvním použití ze složky hry přes HTTP(S). Pokud se ji nepodaří načíst, hra pokračuje. Automatické testy spustíš příkazem `node tests/voice-0.24.1.cjs`.
+V multiplayeru se přehrává jen hlas vlastního hrdiny. Hlášky mají rozestupy, při řeči se ztiší hudba a boss i vítězství mají přednost. Hra načítá [nahrávky](assets/voice/) jednotlivě přes HTTP(S) až při použití. Při výpadku zvuku hra pokračuje.
+
+Testy spustíš příkazy `node tests/voice-0.24.1.cjs` a `node tests/voice-0.24.2.cjs`.
 
 ## Verze 0.24 – osobní talenty a synergie
 
@@ -150,7 +152,7 @@ Knedlíkov nad Labem pořádal Knedlíkovou slavnost, na které se příprava re
 
 Ve verzi 0.9 používá společné lobby Supabase Realtime (Presence pro přítomnost, Broadcast pro chat a pozvánky). Využívá existující URL projektu a veřejný klíč, nevyžaduje novou SQL tabulku. Supabase musí povolovat veřejné Realtime kanály. Chat obsahuje posledních 70 zpráv přijatých během aktuálního připojení a neukládá se do databáze. Jde o veřejnou komunikaci pod zvolenou přezdívkou, nikoli ověřený účet či moderovaný chat. Pokud Realtime není dostupné, lze dál použít soukromé hry.
 
-Samotné zápasy běží přes WebRTC (PeerJS) mezi prohlížeči. Hostitel simuluje zápas; při jeho odpojení zápas nebo skupina končí a ostatní se vrátí do veřejného lobby, pokud v něm byli. Od verze 0.11 hostitel vypočítává pohyb všech hráčů, klient posílá pouze směr a požadavky na skok/skluz. Pro společné 3D náměstí všichni obnovte hru na verzi 0.24.1. Používá vlastní místnosti PeerJS v11 a veřejné lobby v10, aby se nemísily verze s odlišným síťovým protokolem. GitHub Pages podporuje síťové spojení, některé náhledy v chatu ho mohou blokovat.
+Samotné zápasy běží přes WebRTC (PeerJS) mezi prohlížeči. Hostitel simuluje zápas; při jeho odpojení zápas nebo skupina končí a ostatní se vrátí do veřejného lobby, pokud v něm byli. Od verze 0.11 hostitel vypočítává pohyb všech hráčů, klient posílá pouze směr a požadavky na skok/skluz. Pro společné 3D náměstí všichni obnovte hru na verzi 0.24.2. Používá vlastní místnosti PeerJS v11 a veřejné lobby v10, aby se nemísily verze s odlišným síťovým protokolem. GitHub Pages podporuje síťové spojení, některé náhledy v chatu ho mohou blokovat.
 
 Otevři `index.html` v prohlížeči spolu se složkou `assets/`. Herní kód je v HTML, aktuální ilustrace hrdinů jsou v samostatných WebP souborech ve složce `assets/portraits-v0141/` a 3D knihovna Three.js se načítá z internetu.
 
@@ -342,7 +344,7 @@ Holub, revizor, turista, exekutor, kuna (rychlá), pes bez vodítka (skáče), d
 ## Skíny, nastavení, hudba
 
 - **Skíny hrdinů:** 🥇 Zlatý (vyhraj za daného hrdinu), 🌙 Noční a 🕹️ Retro (120 🥟). Skíny vidí i ostatní v online hře.
-- **⚙️ Nastavení:** hlasitost hudby a zvuků, kvalita grafiky, citlivost kamery, částice, čísla poškození, minimapa, hlášky nahlas.
+- **⚙️ Nastavení:** hlasitost hudby a zvuků, kvalita grafiky, citlivost kamery, částice, čísla poškození, minimapa, dabing hrdinů a čtení ostatních hlášek.
 - Procedurální hudba pro každou mapu a bosse, částice, minimapa a **❓ návod** pro nové hráče.
 
 ## Výzvy a sbírka

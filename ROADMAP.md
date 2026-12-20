@@ -35,6 +35,7 @@
 - [x] **v0.23** – oprava zásahů Udice, viditelný vlasec, přitahování, plošná Vlečná síť, návnada, zpomalení a statistiky pasivních schopností
 - [x] **v0.24** – [110 osobních talentů pro 22 hrdinů a 30 synergií](docs/TALENTY-A-SYNERGIE-0.24.md), nápověda na kartách a sbírka kombinací
 - [x] **v0.24.1** – Král laviček má devět českých hlášek, vlastní hlasitost a přehrávač v nastavení
+- [x] **v0.24.2** – český dabing všech 22 hrdinů a výběr ze 198 hlášek v nastavení
 - [x] GitHub Pages: https://lyk89.github.io/megaknedlik/
 
 ## Další kroky
@@ -53,7 +54,6 @@
 ### Hratelnost
 - [ ] Nový portrét Třídního učitele s křídou místo mobilu
 - [ ] Delší simulace na vyšších stupních obtížnosti a na ostatních mapách
-- [ ] Dabing zbývajících 21 hrdinů
 
 ### Online co-op (peer-to-peer)
 - [ ] Předání role hostitele, když hostitel odejde

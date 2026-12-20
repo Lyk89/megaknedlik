@@ -25,7 +25,7 @@ const api=new Function('$',[
   part('let choiceRR=','function showChoices('),
   'const PORT={};function renderHeroes(){}',
   part("let perkHero=","$('perkClose').onclick"),
-  'const myName=()=>"Pepa",SOC={},kingDub={end(){}};function setMusic(){}function resetInput(){}function publishSocial(){}function broadcast(){}',
+  'const myName=()=>"Pepa",SOC={},heroDub={end(){}};function setMusic(){}function resetInput(){}function publishSocial(){}function broadcast(){}',
   part("let lastOver=null;","function togglePause()"),
   part('function renderStats()', '/* ---- nastavení'),
   `return {HEROES,TALENTS,heroTalents,SYNERGIES,WEAPONS,ITEMS,SAVE,writeSave,loadSave,levelForXP,perkRanks,

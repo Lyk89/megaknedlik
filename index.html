@@ -64,7 +64,9 @@ input{font:600 16px Rubik,sans-serif;min-height:44px;padding:8px 12px;border-rad
 #settings{align-items:flex-start}#settings .box{margin-block:auto}
 #dubPanel{background:#242d50;border:1px solid #495581;border-radius:12px;padding:4px 12px 12px;margin:6px 0}
 #dubPanel>div{display:flex;align-items:center;gap:8px;margin-top:8px}
-#dubPanel select{flex:1;min-width:0;width:0}#dubPanel button{font-size:15px;padding:8px 12px;min-height:40px}
+#dubPanel select{flex:1;min-width:0;width:0}
+#dubPanel #dubHero{display:block;width:100%;margin-top:8px}
+#dubText{margin:8px 0 0;font-size:15px;line-height:1.35;color:#ffe488;text-align:left}#dubPanel button{font-size:15px;padding:8px 12px;min-height:40px}
 #settings label{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.12);text-align:left;font-weight:600}
 #settings input[type=range]{width:min(220px,45vw);min-height:30px;padding:0}#settings input[type=checkbox]{width:24px;height:24px;min-height:0}
 #settings select{font:600 16px Rubik;min-height:40px;border-radius:10px;border:3px solid #000;padding:4px 8px}
@@ -82,7 +84,7 @@ kbd{background:#000;border-radius:5px;padding:1px 6px;font:700 13px Rubik}
 <div id="menu">
   <h1>MEGAKNEDLÍK</h1>
   <div class="sub">Survivors po česku: přežij sídliště, chaty, nádraží, tržnici, školu i koupaliště.</div>
-  <div class="note">Verze 0.24.1 · Legendy českého sídliště</div><div id="netStatus" class="net wait">⏳ Připojuji databázi…</div><div class="note">Knedlíkov nad Labem: slavnost obřího knedlíku skončila katastrofou. Holubi rostou, ulicemi vládne Pan Domácí. Sejděte se na náměstí a zachraňte město.</div>
+  <div class="note">Verze 0.24.2 · Legendy českého sídliště</div><div id="netStatus" class="net wait">⏳ Připojuji databázi…</div><div class="note">Knedlíkov nad Labem: slavnost obřího knedlíku skončila katastrofou. Holubi rostou, ulicemi vládne Pan Domácí. Sejděte se na náměstí a zachraňte město.</div>
   <div id="bar">
     <label>Jméno <input id="nameIn" maxlength="16" placeholder="Tvoje jméno" autocomplete="nickname"></label>
     <span class="sel">Hrdina: <b id="selName"></b></span>
@@ -360,8 +362,10 @@ tr.me td{background:rgba(255,212,0,.18)}
 <div id="settings" class="modal hidden"><div class="box" style="max-width:520px"><h2>⚙️ NASTAVENÍ</h2>
   <label>🎵 Hudba <input id="setMusic" type="range" min="0" max="1" step="0.05"></label>
   <label>🔊 Zvuky <input id="setSfx" type="range" min="0" max="1" step="0.05"></label>
-  <div id="dubPanel"><label>🎙️ Dabing Krále laviček <input id="setDub" type="range" min="0" max="1" step="0.05"></label>
-    <div><select id="dubLine" aria-label="Hláška Krále laviček"></select><button id="dubTest" type="button">▶ Přehrát</button></div></div>
+  <div id="dubPanel"><label>🎙️ Dabing hrdinů <input id="setDub" type="range" min="0" max="1" step="0.05"></label>
+    <select id="dubHero" aria-label="Hrdina pro ukázku dabingu"></select>
+    <div><select id="dubLine" aria-label="Situace ve hře"></select><button id="dubTest" type="button">▶ Přehrát</button></div>
+    <p id="dubText" aria-live="polite"></p></div>
   <label>🖥️ Kvalita grafiky <select id="setQuality"><option value="low">Nízká (rychlejší)</option><option value="mid">Střední</option><option value="high">Vysoká</option></select></label>
   <label><input type="checkbox" id="setShadows"> 🌗 Skutečné stíny (při vysoké kvalitě)</label>
   <label><input type="checkbox" id="setAutoRes"> ⚡ Automaticky snížit rozlišení, když hra laguje</label>
@@ -372,7 +376,7 @@ tr.me td{background:rgba(255,212,0,.18)}
   <label>✨ Částice <input id="setParts" type="checkbox"></label>
   <label>💥 Čísla poškození <input id="setDmg" type="checkbox"></label>
   <label>🗺️ Minimapa <input id="setMini" type="checkbox"></label>
-  <label>🗣️ Ostatní hrdinové (čte prohlížeč) <input id="setVoice" type="checkbox"></label>
+  <label>🗣️ Číst i ostatní hlášky hlasem prohlížeče <input id="setVoice" type="checkbox"></label>
   <div class="row" style="margin-top:14px"><button id="setClose">Hotovo</button></div></div></div>
 <div id="tut" class="modal hidden"><div class="box" style="max-width:560px"><div id="tutBody"></div><div class="row"><button id="tutNext">Další →</button><button id="tutSkip" class="btn2">Přeskočit</button></div></div></div>
 <div id="bug" class="modal hidden"><div class="box" style="max-width:560px"><h2>🐞 NAHLÁSIT CHYBU</h2>
@@ -415,24 +419,265 @@ let AC=null,muted=false,sfxBus=null,musBus=null;
 const SET_KEY='megaknedlik-settings';
 const SET=Object.assign({music:0.5,sfx:0.8,dub:0.8,quality:'mid',cam:1,dmgNums:true,minimap:true,voice:false,particles:true,autoRes:true,fps:false,shadows:true,camDist:14,telemetry:true,chatFilter:true},(()=>{try{return JSON.parse(localStorage.getItem(SET_KEY)||'{}')||{};}catch(e){return{};}})());
 function saveSet(){try{localStorage.setItem(SET_KEY,JSON.stringify(SET));}catch(e){}applyVolumes();}
-function applyVolumes(){if(sfxBus)sfxBus.gain.value=muted?0:SET.sfx;kingDub.sync();}
+function applyVolumes(){if(sfxBus)sfxBus.gain.value=muted?0:SET.sfx;heroDub.sync();}
 function ensureAudio(){if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)();sfxBus=AC.createGain();musBus=AC.createGain();sfxBus.connect(AC.destination);musBus.connect(AC.destination);applyVolumes();}catch(e){}}
   if(AC&&AC.state==='suspended')AC.resume().catch(()=>{});}
-/* Král laviček · one decoded local MP3, nine cuts in the pauses between lines.
-   Speech is a local presentation effect. No timers or files enter the simulation. */
-const KING_LINES={
-  start:[0,2.20,'Já tu nespím. Já držím místo.'],
-  bench:[2.20,3.72,'Tahle lavička je moje!'],
-  find:[3.84,5.08,'To se ještě bude hodit!'],
-  change:[5.08,6.24,'Nemáš pár drobnejch?'],
-  hurt:[6.24,8.65,'Bacha na ty flašky! Ty jsou vratný!'],
-  cart:[8.65,11.35,'Vozík je můj! Mám v něm desetikorunu!'],
-  boss:[11.35,13.93,'Takovej velkej chlap… a taky nemá kam jít.'],
-  lobby:[13.93,18.14,'Klidně si sedni. Ale tu igelitku nech. Ta tu bydlí dýl než ty.'],
-  win:[18.14,20.23,'Tak. A teď bych si konečně sednul.']
+/* Czech dub. Each entry is [start in seconds, end in seconds, subtitle].
+   Only a local player or a settings preview requests a recording. */
+const HERO_LINES={
+  kotlar:{
+    start:[0.0, 2.2, "Já tu nespím. Já držím místo."],
+    quip1:[2.2, 3.72, "Tahle lavička je moje!"],
+    find:[3.84, 5.08, "To se ještě bude hodit!"],
+    quip2:[5.08, 6.24, "Nemáš pár drobnejch?"],
+    hurt:[6.24, 8.65, "Bacha na ty flašky! Ty jsou vratný!"],
+    special:[8.65, 11.35, "Vozík je můj! Mám v něm desetikorunu!"],
+    boss:[11.35, 13.93, "Takovej velkej chlap… a taky nemá kam jít."],
+    lobby:[13.93, 18.14, "Klidně si sedni. Ale tu igelitku nech. Ta tu bydlí dýl než ty."],
+    win:[18.14, 20.23, "Tak. A teď bych si konečně sednul."]
+  },
+  babicka:{
+    start:[0.0, 1.054, "Ještě si přidej!"],
+    quip1:[1.054, 2.5445, "Vždyť jsi celej hubenej!"],
+    quip2:[2.5445, 3.8264, "Dostaneš válečkem!"],
+    special:[3.8264, 4.9362, "Nedělní oběd!"],
+    find:[4.9362, 6.7816, "Jé, tuhle dózu jsem hledala!"],
+    hurt:[6.7816, 9.056, "Au! A kdo teď zadělá těsto?"],
+    boss:[9.056, 10.9797, "Na tebe vytáhnu velkej pekáč!"],
+    lobby:[10.9797, 14.2054, "Sedni si, zlatíčko. Vezmeš si to s sebou v kastrůlku."],
+    win:[14.2054, 16.7011, "A je to. Ruce umýt a ke stolu!"]
+  },
+  rybar:{
+    start:[0.0, 1.5914, "Ticho, ryby se plaší!"],
+    quip1:[1.5914, 3.0097, "Ten byl takhle velkej!"],
+    quip2:[3.0097, 4.1583, "Dneska to nebere."],
+    special:[4.1583, 5.0378, "Nahazuju!"],
+    find:[5.0378, 6.4762, "Jé, tady je můj splávek!"],
+    hurt:[6.4762, 7.9472, "Au, háček v palci!"],
+    boss:[7.9472, 9.9697, "Na tohle mi podběrák stačit nebude!"],
+    lobby:[9.9697, 13.329, "Pojď blíž. Ale kam chodím na ryby, to ti nepovím."],
+    win:[13.329, 15.5086, "Vyfotit, zvážit a pustit!"]
+  },
+  urednice:{
+    start:[0.0, 1.1641, "Přijďte zítra."],
+    quip1:[1.1641, 2.3807, "Chybí vám razítko."],
+    quip2:[2.3807, 3.702, "To je jiné okýnko."],
+    special:[3.702, 4.6954, "Zamítnuto!"],
+    find:[4.6954, 6.1123, "A hele, originál!"],
+    hurt:[6.1123, 8.0311, "Nestrkejte se, máte číslo!"],
+    boss:[8.0311, 10.0947, "Vy jste tady všichni na jednu žádost?"],
+    lobby:[10.0947, 12.8811, "Kdo je tu na občanky, ten už tu dneska být nemusí."],
+    win:[12.8811, 14.6758, "Vyřízeno. Další, prosím!"]
+  },
+  jarda:{
+    start:[0.0, 1.0479, "To se spraví!"],
+    quip1:[1.0479, 2.6664, "Tady stačí kousek pěny."],
+    quip2:[2.6664, 4.1423, "Metr sem, metr tam."],
+    special:[4.1423, 5.3167, "To ještě vydrží!"],
+    find:[5.3167, 6.7235, "Tohle se už nevyrábí!"],
+    hurt:[6.7235, 8.2783, "Sakra, zase do palce!"],
+    boss:[8.2783, 10.4695, "Na tohle už budu potřebovat souseda."],
+    lobby:[10.4695, 14.56, "Vrtačku ti půjčím. Ale tu minulou bych už docela rád viděl."],
+    win:[14.56, 16.4812, "Drží to? Tak na to nesahej!"]
+  },
+  ucitel:{
+    start:[0.0, 1.1812, "Pozor při hodině!"],
+    quip1:[1.1812, 2.5836, "To bude do žákovské!"],
+    quip2:[2.5836, 3.5097, "Sedni si!"],
+    special:[3.5097, 4.3971, "K tabuli!"],
+    find:[4.3971, 6.0945, "A kdo mi sem schoval třídnici?"],
+    hurt:[6.0945, 7.2067, "Kdo to hodil?"],
+    boss:[7.2067, 9.245, "Ty už jsi tady propadnul třikrát!"],
+    lobby:[9.245, 11.9923, "Do dvojic, prosím. A kdo zbyde, jde se mnou."],
+    win:[11.9923, 15.0971, "Za jedna. Ať vám to rodiče podepíšou!"]
+  },
+  vrchni:{
+    start:[0.0, 1.8896, "Na stojáka, nebo ke stolu?"],
+    quip1:[1.8896, 2.7876, "Ještě jedno?"],
+    quip2:[2.7876, 4.1055, "Kuchyně už nevaří!"],
+    special:[4.1055, 5.3855, "Hospoda zavírá!"],
+    find:[5.3855, 6.4917, "Hele, dýško!"],
+    hurt:[6.4917, 7.8245, "Bacha, nesu plný!"],
+    boss:[7.8245, 9.8815, "Pro pána budeme muset srazit dva stoly."],
+    lobby:[9.8815, 12.6588, "Volno je u výčepu. Tamten stůl je štamgastů."],
+    win:[12.6588, 14.2197, "Tak, a kdo to celý zatáhne?"]
+  },
+  instalater:{
+    start:[0.0, 1.4089, "To vám teče už dlouho."],
+    quip1:[1.4089, 3.2475, "Bez faktury je to levnější."],
+    quip2:[3.2475, 4.4372, "Kdo tam lil olej?"],
+    special:[4.4372, 5.7991, "Prasklá stoupačka!"],
+    find:[5.7991, 7.2298, "Hele, desítka klíč!"],
+    hurt:[7.2298, 8.3304, "Au, to je vařící!"],
+    boss:[8.3304, 10.2158, "Takovou ucpávku jsem ještě neviděl!"],
+    lobby:[10.2158, 13.1365, "Zavřel jste vodu? Myslím tu dole. Teď už je to jedno."],
+    win:[13.1365, 14.7222, "Hotovo. Hadr máte?"]
+  },
+  jezkova:{
+    start:[0.0, 1.5379, "Nebojte, oni nekoušou!"],
+    quip1:[1.5379, 2.8685, "Flek a Buřtík, ke mně!"],
+    quip2:[2.8685, 3.9695, "Kdo chce kostičku?"],
+    special:[3.9695, 5.1753, "Jezevčíci, do nich!"],
+    find:[5.1753, 6.3682, "A hele, piškoty!"],
+    hurt:[6.3682, 7.716, "Fleku, to je moje noha!"],
+    boss:[7.716, 9.4575, "Buřtíku, toho mi domů netahej!"],
+    lobby:[9.4575, 12.6704, "Tady si klidně sedněte. Oni vás nejdřív musejí očuchat."],
+    win:[12.6704, 14.0197, "A teď hezky k noze, kluci!"]
+  },
+  ridic:{
+    start:[0.0, 1.1519, "Nastupovat!"],
+    quip1:[1.1519, 2.8145, "Přední dveře, prosím!"],
+    quip2:[2.8145, 4.0622, "Jízdenku máte?"],
+    special:[4.0622, 6.3615, "Náhradní autobusová doprava!"],
+    find:[6.3615, 8.185, "Jé, ztráty a nálezy."],
+    hurt:[8.185, 9.5922, "Nestůjte mi na noze!"],
+    boss:[9.5922, 11.4676, "S tímhle musíte do zadních dveří!"],
+    lobby:[11.4676, 14.7419, "Já tu mám konečnou. Vy jste měl vystoupit na poště."],
+    win:[14.7419, 16.3223, "Konečná, vystupovat!"]
+  },
+  postarka:{
+    start:[0.0, 1.0143, "Máte tu balík!"],
+    quip1:[1.0143, 2.2742, "Podpis tady a tady."],
+    quip2:[2.2742, 3.7275, "Přijďte si pro něj na poštu."],
+    special:[3.7275, 5.3061, "Expresní zásilka!"],
+    find:[5.3061, 6.3197, "Jé, to je na mě!"],
+    hurt:[6.3197, 7.3142, "Pozor, křehké!"],
+    boss:[7.3142, 9.2271, "Tak tohle vám do schránky nenarvu!"],
+    lobby:[9.2271, 12.7393, "Zvonila jsem třikrát. To, že nemáte zvonek, mi neříkejte."],
+    win:[12.7393, 14.3696, "Doručeno do vlastních rukou!"]
+  },
+  jezisek:{
+    start:[0.0, 1.3256, "Já vám dám tichou noc!"],
+    quip1:[1.3256, 2.5638, "Kdo nezlobil, uhne!"],
+    quip2:[2.5638, 4.0923, "Letos bude nadílka bolet!"],
+    special:[4.0923, 5.7967, "A teď přijde Štědrý večer!"],
+    find:[5.7967, 7.4595, "Ty jsi chtěl ponožky? Tak chytej!"],
+    hurt:[7.4595, 9.1425, "Au, přímo do svatozáře!"],
+    boss:[9.1425, 11.0031, "Ani zlatý prase tě nezachrání!"],
+    lobby:[11.0031, 14.1598, "Seznam hodnejch mám tady. Na ten druhej jsem si vzal vozík."],
+    win:[14.1598, 15.9565, "Šťastný a veselý, vy hovada!"]
+  },
+  misa:{
+    start:[0.0, 1.453, "Ber to z druhý strany!"],
+    quip1:[1.453, 3.061, "Vejde se to tam, věř mi!"],
+    quip2:[3.061, 4.516, "Uhni, nesu skříň!"],
+    special:[4.516, 5.736, "Bacha, skříň!"],
+    find:[5.736, 7.2233, "Ještě jedna krabice?"],
+    hurt:[7.2233, 8.5165, "Au, moje záda!"],
+    boss:[8.5165, 10.6713, "Tohle ponesem minimálně ve čtyřech!"],
+    lobby:[10.6713, 14.304, "Říkal jste do osmýho. O tom výtahu jste mi ale lhal."],
+    win:[14.304, 16.6164, "A teď tu skříň otočíme zpátky!"]
+  },
+  prodavacka:{
+    start:[0.0, 0.961, "Máte drobné?"],
+    quip1:[0.961, 1.9378, "Tašku chcete?"],
+    quip2:[1.9378, 3.1608, "Kartou, nebo hotově?"],
+    special:[3.1608, 4.0758, "Akce týdne!"],
+    find:[4.0758, 5.4473, "Jé, poslední kus!"],
+    hurt:[5.4473, 6.8155, "Nemačkejte mi rohlíky!"],
+    boss:[6.8155, 8.9525, "Na vás budu muset otevřít druhou kasu."],
+    lobby:[8.9525, 11.9026, "Jestli chcete na sekyru, tak nejdřív zaplaťte tu minulou."],
+    win:[11.9026, 13.7455, "Zavíráme. Účtenku chcete?"]
+  },
+  frantisek:{
+    start:[0.0, 2.175, "Kdo je pro? Kdo je proti?"],
+    quip1:[2.175, 4.3575, "To půjde z fondu oprav."],
+    quip2:[4.3575, 5.9334, "Zapište to do zápisu!"],
+    special:[5.9334, 7.4276, "Mimořádná schůze!"],
+    find:[7.4276, 9.5352, "A hele, klíče od sušárny!"],
+    hurt:[9.5352, 11.291, "Tohle dám na nástěnku!"],
+    boss:[11.291, 13.1898, "Kolik vy máte vlastně podílů?"],
+    lobby:[13.1898, 16.7494, "Podepište se mi tady. Jinak tu úředně vůbec nejste."],
+    win:[16.7494, 18.7222, "Jednomyslně schváleno!"]
+  },
+  libso:{
+    start:[0.0, 0.8751, "Uhni, jedu!"],
+    quip1:[0.8751, 2.087, "Benzín je drahej!"],
+    quip2:[2.087, 3.674, "Tohle auto přežije i tebe!"],
+    special:[3.674, 5.1036, "Turbo bez technický!"],
+    find:[5.1036, 6.5803, "Jé, původní chrom!"],
+    hurt:[6.5803, 7.6412, "To bylo do laku!"],
+    boss:[7.6412, 9.465, "Tak tebe jedině na odtahovce!"],
+    lobby:[9.465, 12.9605, "Nasedni si. A těma dveřma musíš pořádně prásknout."],
+    win:[12.9605, 14.8633, "A prej to neprojde technickou!"]
+  },
+  filda:{
+    start:[0.0, 1.353, "Venku je to jak ve hře!"],
+    quip1:[1.353, 2.2169, "To byl lag!"],
+    quip2:[2.2169, 3.6249, "Kdo mi vypnul internet?"],
+    special:[3.6249, 4.6964, "Přetaktováno!"],
+    find:[4.6964, 5.7436, "Jé, legendárka!"],
+    hurt:[5.7436, 7.192, "Já to zmáčknul včas!"],
+    boss:[7.192, 8.9365, "Kolik má tenhle týpek životů?"],
+    lobby:[8.9365, 12.1165, "Počkej chvilku, máma mi přestěhovala počítač do obýváku."],
+    win:[12.1165, 14.1262, "Lehký. Dáme ještě jednu?"]
+  },
+  adam:{
+    start:[0.0, 0.916, "Rozcvička!"],
+    quip1:[0.916, 1.7265, "Tužme se!"],
+    quip2:[1.7265, 2.9069, "Ještě jedna série!"],
+    special:[2.9069, 4.2265, "Sokolský výpad!"],
+    find:[4.2265, 5.362, "Moje starý cvičky!"],
+    hurt:[5.362, 6.6606, "Pod pás se nehraje!"],
+    boss:[6.6606, 8.9561, "Ty půjdeš dělat spodní patro pyramidy!"],
+    lobby:[8.9561, 12.4635, "Na parkety jenom v přezůvkách. I kdybys měl černej pás."],
+    win:[12.4635, 13.9849, "Nazdar! A teď do sprch!"]
+  },
+  jidelna:{
+    start:[0.0, 1.2833, "Dneska je koprovka!"],
+    quip1:[1.2833, 2.5438, "Sníst všechno!"],
+    quip2:[2.5438, 3.8913, "Polívka je zdravá!"],
+    special:[3.8913, 4.9749, "Oběd zdarma!"],
+    find:[4.9749, 6.6096, "Hele, čistá naběračka!"],
+    hurt:[6.6096, 8.0403, "Pozor, to tě opaří!"],
+    boss:[8.0403, 9.548, "Ty si rovnou přines hrnec!"],
+    lobby:[9.548, 12.4775, "Přidám ti, až se nají druhá směna. A vrať mi ten tác."],
+    win:[12.4775, 14.6466, "Vydáno. Zbyl jenom kompot!"]
+  },
+  hasic:{
+    start:[0.0, 1.3262, "Voda, hadice, jedem!"],
+    quip1:[1.3262, 2.0243, "Hoří?!"],
+    quip2:[2.0243, 3.1541, "Pivo po zásahu!"],
+    special:[3.1541, 4.1893, "Hasiči jedou!"],
+    find:[4.1893, 5.4304, "Á, rozdělovač!"],
+    hurt:[5.4304, 6.6024, "Kdo mi zavřel proud?"],
+    boss:[6.6024, 8.315, "Kluci, rozviňte druhou hadici!"],
+    lobby:[8.315, 10.9584, "Na bále hraju na basu. Dneska mám ale službu."],
+    win:[10.9584, 13.329, "Uhašeno. A kdo smotá hadice?"]
+  },
+  trener:{
+    start:[0.0, 0.9565, "Hlavu nahoru!"],
+    quip1:[0.9565, 1.8865, "Střídání!"],
+    quip2:[1.8865, 3.3448, "Kdo neběhá, nehraje!"],
+    special:[3.3448, 4.5279, "Oddechový čas!"],
+    find:[4.5279, 5.9032, "Konečně celej míček!"],
+    hurt:[5.9032, 7.3539, "Faul! Dvě minuty!"],
+    boss:[7.3539, 8.8393, "Tohohle si hlídejte ve dvou!"],
+    lobby:[8.8393, 11.9627, "Přišli jste si zahrát, nebo tady čekáte na autobus?"],
+    win:[11.9627, 14.6941, "Vyhráli jsme! Zítra v šest výběh!"]
+  },
+  uklizecka:{
+    start:[0.0, 2.1263, "Domovní řád platí pro všechny!"],
+    quip1:[2.1263, 3.5962, "Kdo to tu zase nezametl?"],
+    quip2:[3.5962, 5.444, "Kočárky nepatří na chodbu!"],
+    special:[5.444, 7.4723, "Svolávám schůzi nájemníků!"],
+    find:[7.4723, 9.0553, "Tak tady je ten klíč od sklepa!"],
+    hurt:[9.0553, 10.3805, "Vždyť jsem tu vytřela!"],
+    boss:[10.3805, 12.1825, "To vy dupete nahoře po desátý?"],
+    lobby:[12.1825, 14.9627, "Rohožka je od toho, abyste si o ni utřeli boty."],
+    win:[14.9627, 17.7455, "Tak. A teď mi sem nikdo nechoďte!"]
+  },
 };
-const kingDub=(()=>{
-  let bank=null,bus=null,source=null,request=0,pending=false,quietUntil=0,retryAt=0;
+// Match the existing special ability events, also from 0.24 clients.
+const DUB_ALIASES={
+  kotlar:['Vozík je můj!'],libso:['Turbo bez STK!'],filda:['OVERCLOCK!'],
+  postarka:['Expresní zásilka: léky!','Expresní zásilka: posila!'],
+  urednice:['ZAMÍTNUTO!'],ucitel:['K TABULI!'],
+  jezisek:['A TEĎ PŘIJDE ŠTĚDRÝ VEČER!','VE JMÉNU OTCE, SYNA A BRAMBOROVÝHO SALÁTU!']
+};
+const heroDub=(()=>{
+  const banks=new Map(),retryAt=new Map();
+  let bus=null,source=null,request=0,pending=false,quietUntil=0,reading=false;
   let previous=null,won=false,active=null;
   const repeats=new Map();
   function volume(){
@@ -441,6 +686,7 @@ const kingDub=(()=>{
   }
   function stop(){
     ++request;pending=false;active=null;
+    if(reading){window.speechSynthesis?.cancel();reading=false;}
     if(source){
       source.onended=null;
       try{source.stop();}catch{}
@@ -451,24 +697,34 @@ const kingDub=(()=>{
   function reset(){
     stop();quietUntil=0;repeats.clear();previous=null;won=false;
   }
-  function load(){
-    if(!bank)bank=fetch('assets/voice/kral-lavicek-cs.mp3').then(r=>{
+  function load(hero){
+    if(banks.has(hero))return banks.get(hero);
+    // Keep at most two decoded recordings, even when previewing every hero.
+    if(banks.size>=2)banks.delete(banks.keys().next().value);
+    const file=hero==='kotlar'?'kral-lavicek':hero;
+    const bank=fetch('assets/voice/'+file+'-cs.mp3').then(r=>{
       if(!r.ok)throw Error('Dabing '+r.status);
       return r.arrayBuffer();
     }).then(bytes=>AC.decodeAudioData(bytes)).then(buf=>{
-      if(buf.duration<KING_LINES.win[1])throw Error('Neúplná nahrávka');
+      if(buf.duration+.002<HERO_LINES[hero].win[1])throw Error('Neúplná nahrávka');
+      retryAt.delete(hero);
       return buf;
-    }).catch(err=>{bank=null;retryAt=performance.now()+30000;throw err;});
+    }).catch(err=>{
+      if(banks.get(hero)===bank){banks.delete(hero);retryAt.set(hero,performance.now()+30000);}
+      throw err;
+    });
+    banks.set(hero,bank);
     return bank;
   }
-  function show(id){
+  function show(hero,id){
     const o=VP.get(myId);
-    if(state!=='play'||o?.hero!=='kotlar')return;
-    const [from,to,text]=KING_LINES[id];
+    if(state!=='play'||o?.hero!==hero)return;
+    const [from,to,text]=HERO_LINES[hero][id];
     o.bub.textContent=text;o.bub.style.opacity=1;o.bubT=Math.max(2.4,to-from);
   }
-  async function play(id,preview=false){
-    const [from,to]=KING_LINES[id],now=performance.now();
+  async function play(hero,id,preview=false){
+    if(!HERO_LINES[hero]?.[id])return;
+    const [from,to]=HERO_LINES[hero][id],now=performance.now();
     const priority=preview||id==='win'||id==='boss';
     if(document.hidden)return;
     if(!priority&&(pending||source||now<quietUntil||now<(repeats.get(id)||0)))return;
@@ -476,14 +732,14 @@ const kingDub=(()=>{
       if(preview)toast(muted?'Nejdřív zapni zvuk klávesou M.':'Zvyš hlasitost dabingu.');
       return;
     }
-    if(!preview&&now<retryAt)return;
+    if(!preview&&now<(retryAt.get(hero)||0))return;
     stop();
     const ticket=request;pending=true;active=id;
     try{
       ensureAudio();
       if(!AC)throw Error('AudioContext');
       if(!bus){bus=AC.createGain();bus.connect(AC.destination);}
-      const [buffer]=await Promise.all([load(),AC.state==='suspended'?AC.resume():null]);
+      const [buffer]=await Promise.all([load(hero),AC.state==='suspended'?AC.resume():null]);
       if(ticket!==request)return;
       pending=false;
       if(document.hidden||muted||!SET.dub||AC.state!=='running'||(!preview&&performance.now()-now>4500))return;
@@ -497,8 +753,8 @@ const kingDub=(()=>{
       if(!preview){
         const t=performance.now();
         quietUntil=t+5000;
-        repeats.set(id,t+({cart:26000,hurt:36000,find:22000,bench:30000,change:30000}[id]||0));
-        show(id);
+        repeats.set(id,t+({special:26000,hurt:36000,find:22000,quip1:30000,quip2:30000,start:30000}[id]||0));
+        show(hero,id);
       }
     }catch{
       if(ticket!==request)return;
@@ -506,24 +762,34 @@ const kingDub=(()=>{
       if(preview)toast('Nahrávku se nepodařilo přehrát. Zkus obnovit stránku.');
     }
   }
-  function speech(text){
-    const id=(text===KING_LINES.cart[2]||text==='Vozík je můj!')?'cart':text===KING_LINES.bench[2]?'bench':text===KING_LINES.change[2]?'change':null;
-    if(id)play(id);
+  function speech(hero,text){
+    const lines=HERO_LINES[hero];
+    if(!lines||document.hidden||muted)return;
+    const id=DUB_ALIASES[hero]?.includes(text)?'special':
+      ['special','quip1','quip2','start'].find(k=>lines[k][2]===text);
+    if(id){play(hero,id);return;}
+    if(!SET.voice||pending||source||!window.speechSynthesis)return;
+    try{
+      const u=new SpeechSynthesisUtterance(text);u.lang='cs-CZ';u.rate=1.1;
+      window.speechSynthesis.cancel();reading=true;window.speechSynthesis.speak(u);
+    }catch{}
   }
   function update(me,S){
-    if(me[1]!=='kotlar')return;
+    const hero=me[1];
+    if(!HERO_LINES[hero])return;
+    if(previous&&previous.hero!==hero)reset();
     const last=previous;
-    previous={hp:me[6],chests:me[20],boss:S.B?.[0]};
+    previous={hero,hp:me[6],chests:me[20],boss:S.B?.[0]};
     if(me[11]&8){if(!last||last.hp>0)stop();return;}
-    if(S.wn&&!won){won=true;play('win');}
-    else if(S.B&&S.B[0]!==last?.boss)play('boss');
-    else if(!last)play('start');
-    else if(me[20]>last.chests)play('find');
-    else if(me[6]<last.hp)play('hurt');
+    if(S.wn&&!won){won=true;play(hero,'win');}
+    else if(S.B&&S.B[0]!==last?.boss)play(hero,'boss');
+    else if(!last)play(hero,'start');
+    else if(me[20]>last.chests)play(hero,'find');
+    else if(me[6]<last.hp)play(hero,'hurt');
   }
   function end(hero,victory){
-    if(hero==='kotlar'&&victory){
-      if(!won){won=true;play('win');}
+    if(HERO_LINES[hero]&&victory){
+      if(!won){won=true;play(hero,'win');}
       else if(active!=='win')stop();
     }else stop();
   }
@@ -532,7 +798,7 @@ const kingDub=(()=>{
   }
   return {play,speech,update,reset,stop,sync,end};
 })();
-document.addEventListener('visibilitychange',()=>{if(document.hidden)kingDub.stop();});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)heroDub.stop();});
 
 /* Originální instrumentální rock: power akordy, baskytara, bicí a střídající se riffy.
    Osminky jsou děleny na dvě šestnáctiny. Hudba nezávisí na herní simulaci. */
@@ -1037,7 +1303,7 @@ const HEROES=[
   {id:'urednice',name:'Paní Úřednice',role:'Úřad',weapon:'razitko',desc:'Chybí vám formulář B-12. Nepřátelé poblíž jsou o 35 % pomalejší.',
    quotes:['Přijďte zítra.','Chybí vám razítko.','Máme polední pauzu.','To je jiné okýnko.','Kolek máte?'],mods:p=>{p.slowAura=0.35;}},
   {id:'filda',name:'Fílda s dobrým účesem',role:'Školák',weapon:'klavesnice',desc:'Hraje hry do rána. +10 % rychlost. Každých 12 s RAGE QUIT: na 3 s útočí dvakrát rychleji.',
-   quotes:['GG EZ!','Lag! To byl lag!','Venku je to open world!','Tohle je boss fight!','OVERCLOCK!'],mods:p=>{p.speed*=1.1;p.dodge+=0.12;}},
+   quotes:['GG EZ!','Lag! To byl lag!','To byl lag!','Kdo mi vypnul internet?','Venku je to open world!','Tohle je boss fight!','OVERCLOCK!'],mods:p=>{p.speed*=1.1;p.dodge+=0.12;}},
   {id:'misa',name:'Míša Kulička',role:'Stěhovák',weapon:'lednice',desc:'Velký a nezastavitelný. +70 % životů, +3 brnění, -3 % rychlost. Po skoku dopadne s rázovou vlnou.',
    quotes:['Vejde se to tam, věř mi!','Ber to z druhý strany!','Uhni, nesu skříň!','Do osmýho bez výtahu.','Teď to bouchne!'],mods:p=>{p.maxHp*=1.7;p.hp=p.maxHp;p.armor+=4;p.speed*=0.97;p.rad=0.65;}},
   {id:'adam',name:'Kungfu Adam',role:'Mistr',weapon:'kopy',desc:'Černý pás ze všeho. +15 % rychlost, +8 % kritické zásahy, rychlé kopy s prodlouženým dosahem.',
@@ -3763,9 +4029,8 @@ function itemPop(it){const rr=RAR[it.r]||RAR[0],el=$('loot');el.style.setPropert
 function lootPop(r,t){const rr=RAR[r]||RAR[0],el=$('loot');el.style.setProperty('--rc',rr.color);el.querySelector('b').textContent=rr.name.toUpperCase()+' VYLEPŠENÍ';el.querySelector('span').textContent=t;el.style.opacity=1;lootT=r>=2?3.2:2.2;}
 function banner(t,dur){const b=$('banner');b.textContent=t;b.style.opacity=1;bannerT=dur||3;}
 function sayView(pid,t){const o=VP.get(pid);if(!o)return;
-  if(o.hero==='kotlar'){
-    if(pid===myId)kingDub.speech(t);
-  }else if(SET.voice&&!muted&&pid===myId&&window.speechSynthesis){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='cs-CZ';u.rate=1.1;speechSynthesis.speak(u);}catch(e){}}o.bub.textContent=t;o.bub.style.opacity=1;o.bubT=2.4;}
+  if(pid===myId)heroDub.speech(o.hero,t);
+  o.bub.textContent=t;o.bub.style.opacity=1;o.bubT=2.4;}
 /* částice: jiskry při zásahu a kousky při smrti */
 const PN=700,partPos=new Float32Array(PN*3),partCol=new Float32Array(PN*3),partVel=new Float32Array(PN*3),partLife=new Float32Array(PN);let partI=0;
 const partGeo=new THREE.BufferGeometry();partGeo.setAttribute('position',new THREE.BufferAttribute(partPos,3));partGeo.setAttribute('color',new THREE.BufferAttribute(partCol,3));
@@ -3969,7 +4234,7 @@ function drawMinimap(S,dt){
 let invKey='';
 function hud(S){
   const me=S.P.find(q=>q[0]===myId);if(!me)return;
-  kingDub.update(me,S);
+  heroDub.update(me,S);
   $('timer').textContent=fmt(S.tm);$('kills').textContent='💀 '+S.k;$('gold').textContent='💵 '+(me[21]|0);
   $('hpfill').style.width=(me[6]/me[7]*100)+'%';$('hptext').textContent=me[6]+' / '+me[7]+((me[11]&8)?' · padl jsi, čekej na oživení':'');
   $('xpfill').style.width=Math.min(100,me[9]/me[10]*100)+'%';$('lvtext').textContent='Úroveň '+me[8];
@@ -3993,7 +4258,7 @@ function dropHubAvatar(o){scene.remove(o.g);scene.remove(o.sh);o.tag.remove();o.
 function clearHub(){for(const o of hubViews.values())dropHubAvatar(o);hubViews.clear();hub.near=null;hub.lastSent=null;$('touchUI').classList.remove('hub');$('hubPrompt').classList.add('hidden');}
 function initHub(){
   if(curMap?.id!=='hub'){
-    clearHub();buildWorld('hub',4242);if(selHero==='kotlar')kingDub.play('lobby');applyEnv(null,1);rain.visible=false;
+    clearHub();buildWorld('hub',4242);heroDub.play(selHero,'lobby');applyEnv(null,1);rain.visible=false;
     const a=rand(0,Math.PI*2);hub.x=Math.sin(a)*1.8;hub.z=12+Math.cos(a)*1.8;hub.y=hub.vy=0;hub.face=Math.PI;hub.moving=false;hub.sendIn=0;yaw=0;
   }
 }
@@ -4083,12 +4348,12 @@ function tickHub(dt){hubMovement(dt);sendHubPose(dt);updateHubAvatars(dt);}
 let selHero='kotlar',selMap='sidliste',selTier=1,lastChoices=null;
 const myName=()=>cleanName($('nameIn').value);
 function toast(m){const t=$('toast');t.textContent=m;t.classList.remove('hidden');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.add('hidden'),5000);}
-function hideAll(){kingDub.reset();resetInput();inputFrozen=false;['menu','lobby','levelup','pause','over','board','hud','shop','statsM','settings','tut','cloud','perkM'].forEach(i=>$(i).classList.add('hidden'));uiChoice=false;paused=false;}
+function hideAll(){heroDub.reset();resetInput();inputFrozen=false;['menu','lobby','levelup','pause','over','board','hud','shop','statsM','settings','tut','cloud','perkM'].forEach(i=>$(i).classList.add('hidden'));uiChoice=false;paused=false;}
 function enterPlay(){camT.fresh=true;hideAll();clearView();clearHub();invKey='';$('touchUI').classList.toggle('hidden',!IS_TOUCH);ensureAudio();setMusic(curMap?curMap.id:'sidliste',true);$('hud').classList.remove('hidden');$('help').textContent=MODE==='solo'?'Mezerník 2× = dvojskok · P pauza · M zvuk':'Mezerník 2× = dvojskok · při výběru vylepšení se hra všem zastaví · stůj u padlého kámoše 3 s a oživíš ho · M zvuk';}
 function toMenu(){clearHub();G=null;LP=null;MODE='solo';myId='p0';state='menu';$('touchUI').classList.add('hidden');setMusic('sidliste',false);hideAll();clearView();applyEnv(null,1);buildWorld(selMap,4242);renderMenu();$('menu').classList.remove('hidden');}
 function startSolo(hero){if(!SIM_RUNNING)setTimeout(()=>typeof track==='function'&&track('run_start',{map:selMap,tier:selTier,hero:selHero,mode:'solo',pet:SAVE.petSel}),0);if(hero)selHero=hero;if(!heroUnlocked(selHero))selHero='kotlar';if(!MAP_BY_ID[selMap]||!mapUnlocked(selMap))selMap='sidliste';if(SOC.active)leavePartyNet();else leaveNet();MODE='solo';myId='p0';
   if(!tierUnlocked(selMap,selTier))selTier=1;buildWorld(selMap,(Math.random()*1e9)|0);newGame([{id:'p0',name:myName(),hero:selHero,meta:myMeta(),skin:mySkin()}],selMap,selTier);state='play';enterPlay();publishSocial();
-  emit({k:'ban',t:'PŘEŽIJ: '+MAP_BY_ID[selMap].name.toUpperCase()+'!',d:2});if(selHero!=='kotlar')say(G.players[0],G.players[0].hero.quotes[0]);}
+  emit({k:'ban',t:'PŘEŽIJ: '+MAP_BY_ID[selMap].name.toUpperCase()+'!',d:2});}
 function partyCanStart(){
   return MODE==='host'&&partyOnline&&state==='lobby'&&lobby.length>=(selPvp||partyPublic?2:1)&&lobby.every(q=>q.ready);
 }
@@ -4195,7 +4460,7 @@ $('rerollBtn').onclick=reroll;
 let lastOver=null;
 let lastAllSt=null;
 function showOver(win,tm,st,mode){
-  kingDub.end(st.h,st.pv?st.pw:win);
+  heroDub.end(st.h,st.pv?st.pw:win);
   $('touchUI').classList.add('hidden');
   setMusic('sidliste',false);
   resetInput();state='over';uiChoice=false;['hud','levelup','pause'].forEach(i=>$(i).classList.add('hidden'));
@@ -4304,7 +4569,7 @@ const PEND_KEY='megaknedlik-pending';
    Hráč je může vypnout v nastavení. Tabulka public.events má povolený jen zápis, číst ji může jen správce. */
 const ANON_KEY='megaknedlik-anon';
 const anonId=(()=>{try{let v=localStorage.getItem(ANON_KEY);if(!v){v=(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2));localStorage.setItem(ANON_KEY,v);}return v;}catch(e){return'x';}})();
-const SESSION=Math.random().toString(36).slice(2,10);const GAME_VER='0.24.1';let evQueue=[],evTimer=0;
+const SESSION=Math.random().toString(36).slice(2,10);const GAME_VER='0.24.2';let evQueue=[],evTimer=0;
 function track(type,data){if(SIM_RUNNING||!online()||SET.telemetry===false)return;
   evQueue.push({anon_id:anonId,session:SESSION,type,ver:GAME_VER,name:(myName&&myName()||'').slice(0,16),data:data||{}});if(evQueue.length>30)evQueue=evQueue.slice(-30);clearTimeout(evTimer);evTimer=setTimeout(flushEvents,type==='run_end'?200:4000);}
 async function flushEvents(){if(!evQueue.length)return;const b=evQueue;evQueue=[];
@@ -4563,11 +4828,17 @@ function renderStats(){
   <h3>Výhry hrdinů</h3><div class="grid">${HEROES.map(h=>`<div>${esc(h.name)}<b>${SAVE.hw[h.id]|0}</b></div>`).join('')}</div>`;
 }
 /* ---- nastavení ---- */
-for(const [id,line] of Object.entries(KING_LINES))$('dubLine').add(new Option(line[2],id));
-$('dubTest').onclick=()=>kingDub.play($('dubLine').value,true);
+const DUB_LABELS={start:'Začátek hry',quip1:'Hláška 1',quip2:'Hláška 2',special:'Schopnost',find:'Truhla',hurt:'Zranění',boss:'Boss',lobby:'Náměstí',win:'Vítězství'};
+for(const h of HEROES)$('dubHero').add(new Option(h.name,h.id));
+for(const [id,label] of Object.entries(DUB_LABELS))$('dubLine').add(new Option(label,id));
+function dubCaption(){
+  $('dubText').textContent='„'+HERO_LINES[$('dubHero').value][$('dubLine').value][2]+'“';
+}
+$('dubHero').onchange=$('dubLine').onchange=()=>{heroDub.stop();dubCaption();};
+$('dubTest').onclick=()=>heroDub.play($('dubHero').value,$('dubLine').value,true);
 $('setDub').oninput=()=>{SET.dub=+$('setDub').value;saveSet();};
 function renderSettings(){
-  $('setDub').value=SET.dub;
+  $('setDub').value=SET.dub;$('dubHero').value=selHero;dubCaption();
   $('setTele').checked=SET.telemetry!==false;$('setFilter').checked=SET.chatFilter!==false;$('setAutoRes').checked=SET.autoRes!==false;$('setFps').checked=!!SET.fps;$('setShadows').checked=SET.shadows!==false;
   $('setMusic').value=SET.music;$('setSfx').value=SET.sfx;$('setQuality').value=SET.quality;$('setCam').value=SET.cam;
   $('setDmg').checked=SET.dmgNums;$('setMini').checked=SET.minimap;$('setVoice').checked=SET.voice;$('setParts').checked=SET.particles;
@@ -4578,7 +4849,7 @@ function readSettings(){const oldQ=SET.quality;SET.telemetry=$('setTele').checke
 for(const id of['setMusic','setSfx','setQuality','setCam','setDmg','setMini','setVoice','setParts','setAutoRes','setFps','setShadows','setTele','setFilter'])$(id).addEventListener('change',readSettings);
 for(const id of['setMusic','setSfx'])$(id).addEventListener('input',readSettings);
 $('setBtn').onclick=$('pauseSetBtn').onclick=()=>{ensureAudio();renderSettings();$('settings').classList.remove('hidden');};
-$('setClose').onclick=()=>{kingDub.stop();$('settings').classList.add('hidden');};
+$('setClose').onclick=()=>{heroDub.stop();$('settings').classList.add('hidden');};
 /* ---- návod ---- */
 const TUT=[
   ['🏃','Pohyb','<b>WASD</b> nebo šipky. <b>Mezerník</b> = skok, zmáčkni 2× pro dvojskok. <b>Shift</b> = skluz. Kameru otáčíš tahem myši nebo <b>Q/E</b>.'],

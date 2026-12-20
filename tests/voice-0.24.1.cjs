@@ -29,19 +29,19 @@ const env={window:{AudioContext,speechSynthesis},speechSynthesis,SpeechSynthesis
     return {ok:true,arrayBuffer:()=>fs.readFileSync(path.join(root,file))};
   }};
 const {dub,lines,say,settings,mute,music}=vm.runInNewContext(code+
-  '\n;({dub:kingDub,lines:KING_LINES,say:sayView,settings:SET,mute(v){muted=v;applyVolumes()},music:()=>musBus.gain.value})',env);
+  '\n;({dub:heroDub,lines:HERO_LINES.kotlar,say:sayView,settings:SET,mute(v){muted=v;applyVolumes()},music:()=>musBus.gain.value})',env);
 const last=()=>played.at(-1),isClip=id=>assert.equal(last().offset,lines[id][0]);
 (async()=>{
   assert.equal(settings.dub,.8);
-  await dub.play('lobby');
-  await dub.play('start');
+  await dub.play('kotlar','lobby');
+  await dub.play('kotlar','start');
   assert.equal(loads,1);assert.equal(played.length,0); // Missing file backs off.
   fail=false;now=31000;
-  const delayed=dub.play('lobby');dub.reset();await delayed;
+  const delayed=dub.play('kotlar','lobby');dub.reset();await delayed;
   assert.equal(played.length,0); // Leaving while loading cancels playback.
   let end=0;
   for(const [id,[from,to]] of Object.entries(lines)){
-    const old=last();await dub.play(id,true);
+    const old=last();await dub.play('kotlar',id,true);
     if(old)assert(old.stopped);
     assert(from>=end&&to>from&&to<=last().buffer.duration);
     isClip(id);assert.equal(last().len,to-from);end=to;
@@ -49,11 +49,11 @@ const last=()=>played.at(-1),isClip=id=>assert.equal(last().offset,lines[id][0])
   assert.equal(played.length,9);assert.equal(loads,2);
   assert.equal(music(),.5*.17);last().onended();assert.equal(music(),.5*.35);
   settings.voice=true;
-  say('remote',lines.cart[2]);await flush();assert.equal(played.length,9);
-  assert.equal(VP.get('remote').bub.textContent,lines.cart[2]);
+  say('remote',lines.special[2]);await flush();assert.equal(played.length,9);
+  assert.equal(VP.get('remote').bub.textContent,lines.special[2]);
   VP.get('me').hero='adam';say('me','Ahoj');assert.equal(tts,1);
-  VP.get('me').hero='kotlar';say('me',lines.cart[2]);await flush();isClip('cart');assert.equal(tts,1);
-  last().onended();now+=10000;say('me',lines.cart[2]);await flush();assert.equal(played.length,10);
+  VP.get('me').hero='kotlar';say('me',lines.special[2]);await flush();isClip('special');assert.equal(tts,1);
+  last().onended();now+=10000;say('me',lines.special[2]);await flush();assert.equal(played.length,10);
   dub.reset();
   const me=[];me[1]='kotlar';me[6]=100;me[20]=0;
   async function frame(s={}){dub.update(me,s);await flush()}
@@ -69,13 +69,13 @@ const last=()=>played.at(-1),isClip=id=>assert.equal(last().offset,lines[id][0])
   dub.reset();assert(victory.stopped);
   await frame();me[11]=8;me[6]=0;await frame();assert(last().stopped);
   dub.reset();dub.end('kotlar',false);await flush();assert(last().stopped);
-  await dub.play('bench',true);mute(true);assert(last().stopped);assert.equal(music(),0);
-  const count=played.length;await dub.play('change',true);
-  mute(false);settings.dub=0;dub.sync();await dub.play('change',true);
+  await dub.play('kotlar','quip1',true);mute(true);assert(last().stopped);assert.equal(music(),0);
+  const count=played.length;await dub.play('kotlar','quip2',true);
+  mute(false);settings.dub=0;dub.sync();await dub.play('kotlar','quip2',true);
   assert.equal(played.length,count);
-  settings.dub=.5;await dub.play('lobby',true);assert.equal(last().bus.gain.value,.5*1.65);
+  settings.dub=.5;await dub.play('kotlar','lobby',true);assert.equal(last().bus.gain.value,.5*1.65);
   document.hidden=true;listeners.visibilitychange();assert(last().stopped);
-  await dub.play('start',true);assert.equal(played.length,count+1);
+  await dub.play('kotlar','start',true);assert.equal(played.length,count+1);
   assert.equal(loads,2);
   console.log('OK: 9 clips, cancellation, retry/cache, local hero, priorities, cooldowns, volume and visibility.');
 })().catch(err=>{console.error(err);process.exitCode=1});
